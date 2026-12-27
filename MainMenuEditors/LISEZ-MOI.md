@@ -1,6 +1,6 @@
 # [Aetherion] Main Menu Editors
 
-**RimWorld 1.7 · Prototype 0.1.0 · Harmony requis**
+**RimWorld 1.7 · Prototype 0.1.1 · Harmony requis**
 
 Ouvre **Éditeurs** dans le menu principal du jeu. Les boutons dépendent des extensions actives.
 
@@ -18,6 +18,12 @@ Ouvre **Éditeurs** dans le menu principal du jeu. Les boutons dépendent des ex
 3. Utilise d’abord un profil jetable. Donne un nom inédit à chaque création pour conserver tes anciens fichiers.
 
 Si Weather Reimagined prépare ses textures au démarrage, sa fenêtre peut masquer tout le menu principal. Attends sa fermeture pour accéder à **Éditeurs**.
+
+## Thème LFS des idéoligions
+
+Si tu utilises [LFS] UI Rethemed – Core et Ideology, place Main Menu Editors après ces deux mods. Dans les réglages de LFS Ideology, active **Themed ideoligion windows** et **Themed when starting a game**. Les pages de choix et de configuration reprennent alors le thème de la création de colonie. La liste des raccourcis **Éditeurs** conserve sa présentation.
+
+Le thème est facultatif. Si LFS est absent ou désactivé, le jeu garde son rendu classique. Le mod respecte tes réglages. Une mise à jour des interfaces internes de LFS peut nécessiter une adaptation.
 
 ## Utilisation
 

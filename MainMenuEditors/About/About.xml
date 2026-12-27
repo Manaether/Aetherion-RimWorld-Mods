@@ -3,7 +3,7 @@
   <name>[Aetherion] Main Menu Editors</name>
   <author>Manaether</author>
   <packageId>manaether.aetherion.mainmenueditors</packageId>
-  <modVersion>0.1.0</modVersion>
+  <modVersion>0.1.1</modVersion>
   <supportedVersions><li>1.7</li></supportedVersions>
   <description>Open native scenario, xenotype, ideoligion and VRE Android editors from the title screen. Optional editors appear only with their dependencies. Experimental.</description>
   <modDependencies>
@@ -15,5 +15,6 @@
     <li>Ludeon.RimWorld.Ideology</li>
     <li>Ludeon.RimWorld.Biotech</li>
     <li>vanillaracesexpanded.android</li>
+    <li>LazyFridayStudio.UIRethemed.Ideology</li>
   </loadAfter>
 </ModMetaData>

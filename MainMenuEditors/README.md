@@ -2,7 +2,7 @@
 
 [Guide en français](LISEZ-MOI.md)
 
-Standalone prototype **0.1.0** for **RimWorld 1.7.5041 rev1065** and **Harmony**. Open **Editors** from the title screen (**Éditeurs** in French). The picker uses RimWorld buttons and the existing menu listing. There is no ColonyTogether dependency, multiplayer action or in-game menu shortcut.
+Standalone prototype **0.1.1** for **RimWorld 1.7.5041 rev1065** and **Harmony**. Open **Editors** from the title screen (**Éditeurs** in French). The picker uses RimWorld buttons and the existing menu listing. There is no ColonyTogether dependency, multiplayer action or in-game menu shortcut.
 
 | Shortcut | Required content | Native output under the current RimWorld data folder |
 | --- | --- | --- |
@@ -24,13 +24,19 @@ Standalone prototype **0.1.0** for **RimWorld 1.7.5041 rev1065** and **Harmony**
 - **Ideoligions.** Choose a preset, load an existing file or start a custom ideoligion. Use the native save control before going back. Back on the configuration page returns to presets. Back from presets returns to the title screen. An extension that draws a separate footer may still show Next. It cannot proceed into colony creation through this shortcut.
 - Save dialogs write to the current profile. Choose unique names to avoid overwriting existing creations. A future game needs the DLC and mod definitions used by the creation. Saving an ordinary custom xenotype does not automatically replace a named `XenotypeDef` referenced by an older scenario.
 
+## Optional LFS Ideology theme
+
+With [LFS] UI Rethemed – Core and Ideology installed, place this add-on after UI Rethemed – Ideology. Enable both **Themed ideoligion windows** and **Themed when starting a game** in the LFS settings. The preset picker and the editor then use the same theme as New Colony. The **Editors** shortcut list keeps its own layout.
+
+The optional integration registers the two shortcut page types with LFS when the corresponding native pages are supported. It leaves the global theme settings and other windows alone. If LFS is absent or disabled, the native editor remains available. The integration uses internal LFS APIs and may require review after an LFS update.
+
 ## What gets generated
 
 The xenotype, Android and scenario paths open native windows with no temporary game. Ideology uses a temporary game, a copy of the scenario with starting-pawn generation removed, a storyteller, a player faction, an empty world grid and the managers needed by the editor. It skips simulation updates on the temporary objects. No planet tiles or playable map are requested in this mode.
 
 If a mod needs real planet tiles, check **Ideoligion compatibility mode** in the picker before opening that editor. Only this action generates a temporary world at 5% coverage and minimum population. It can take substantially longer with world-generation mods. The checkbox starts off each time. The add-on never retries generation automatically.
 
-On close, the session disposes the temporary world, restores the prior game and entry state, releases temporary selection and audio references and clears relevant caches. Opening and drawing failures are logged with the editor name. The session returns to the title screen on the next entry update. Third-party mods can run their own components, caches, previews and deferred actions. Exact-type theme patches may leave a native page unthemed. A mod that replaces the main menu listing entirely may hide the shortcut.
+On close, the session disposes the temporary world, restores the prior game and entry state, releases temporary selection and audio references and clears relevant caches. Opening and drawing failures are logged with the editor name. The session returns to the title screen on the next entry update. Third-party mods can run their own components, caches, previews and deferred actions. Other exact-type theme patches may leave a native page unthemed. A mod that replaces the main menu listing entirely may hide the shortcut.
 
 ## Testing
 

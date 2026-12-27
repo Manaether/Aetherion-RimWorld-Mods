@@ -85,6 +85,7 @@ internal static class IdeologyEditor
         if (!ModsConfig.IdeologyActive)
             throw new InvalidOperationException("Ideology is not active.");
 
+        RegisterThemedPages();
         PreserveEditorState(session);
         Game game = session.NewGame();
         game.InitData.startedFromEntry = true;
@@ -97,6 +98,46 @@ internal static class IdeologyEditor
         parts.RemoveAll(part => !(part is ScenPart_PlanetLayer));
         game.storyteller = new Storyteller(StorytellerDefOf.Cassandra, DifficultyDefOf.Rough);
         return game;
+    }
+
+    private static bool checkedTheme;
+
+    // LFS only recognizes exact window types. Register these two private subclasses
+    // after mod startup, before Window.PreOpen and InitialSize run. LFS retains
+    // control of its settings, animations and fallback if drawing fails.
+    private static void RegisterThemedPages()
+    {
+        if (checkedTheme) return;
+        checkedTheme = true;
+        var pack = LoadedModManager.RunningMods.FirstOrDefault(m =>
+            string.Equals(m.PackageIdPlayerFacing, "LazyFridayStudio.UIRethemed.Ideology",
+                StringComparison.OrdinalIgnoreCase));
+        if (pack == null) return;
+
+        try
+        {
+            var windows = pack.assemblies.loadedAssemblies
+                .Select(a => a.GetType("UIRethemed.Ideology.IdeoWindows")).FirstOrDefault(t => t != null);
+            var registered = windows?.GetField("types", BindingFlags.Static | BindingFlags.NonPublic)
+                ?.GetValue(null) as HashSet<Type>;
+            var add = windows?.GetMethod("Add", BindingFlags.Public | BindingFlags.Static,
+                null, new[] { typeof(Type) }, null);
+            if (registered == null || add == null || add.ReturnType != typeof(void))
+            {
+                Log.Warning("[Aetherion] LFS Ideology window registration unavailable. Using native pages.");
+                return;
+            }
+
+            // Do not enable a page that LFS skipped on this game version.
+            if (registered.Contains(typeof(Page_ChooseIdeoPreset)))
+                add.Invoke(null, new object[] { typeof(Presets) });
+            if (registered.Contains(typeof(Page_ConfigureIdeo)))
+                add.Invoke(null, new object[] { typeof(EditPreset) });
+        }
+        catch (Exception ex)
+        {
+            Log.Warning("[Aetherion] Optional LFS Ideology theme unavailable: " + ex.GetBaseException().Message);
+        }
     }
 
     private static void PreserveEditorState(EditorSession session)

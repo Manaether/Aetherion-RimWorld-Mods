@@ -4,7 +4,7 @@ Standalone RimWorld mods by Manaether. Each top-level mod folder contains a read
 
 | Mod | RimWorld | Requirements | Documentation |
 | --- | --- | --- | --- |
-| [Aetherion] Main Menu Editors 0.1.0 | 1.7 | Harmony. Optional Biotech, Ideology and VRE Android. | [English](MainMenuEditors/README.md) · [Français](MainMenuEditors/LISEZ-MOI.md) · [Tests](MainMenuEditors/Tests/README.md) |
+| [Aetherion] Main Menu Editors 0.1.1 | 1.7 | Harmony. Optional Biotech, Ideology and VRE Android. | [English](MainMenuEditors/README.md) · [Français](MainMenuEditors/LISEZ-MOI.md) · [Tests](MainMenuEditors/Tests/README.md) |
 
 ## Installation
 

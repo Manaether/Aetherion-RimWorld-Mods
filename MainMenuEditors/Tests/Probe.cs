@@ -19,6 +19,20 @@ internal static class Probe
     static readonly string dir = GenFilePaths.SaveDataFolderPath;
     static int delay = 50, worlds, maps, draws, errors, step;
     static int injectedErrors;
+    static bool expectTheme, checkTheme;
+    static Window lastThemedPage;
+    static void ThemeDrawn(Window __0)
+    {
+        if (EditorSession.Running) lastThemedPage = __0;
+    }
+    static void CheckTheme(Window page)
+    {
+        if (!checkTheme) return;
+        Assert(page != null && (lastThemedPage == page) == expectTheme &&
+            page.doWindowBackground != expectTheme,
+            (expectTheme ? "LFS" : "native") + " renderer " + page?.GetType().Name);
+        lastThemedPage = null;
+    }
     static bool stopped, menuSeen, requestedDraw;
     static ListableOption realOption;
     static int listings;
@@ -47,6 +61,16 @@ internal static class Probe
             Write("Ready " + VersionControl.CurrentVersionString);
             var harmony = new Harmony("aetherion.editortests");
             HarmonyMethod Hook(string id) => new(typeof(Probe), id);
+            expectTheme = GenCommandLine.CommandLineArgPassed("TestLfs");
+            checkTheme = expectTheme || GenCommandLine.CommandLineArgPassed("TestNative");
+            if (checkTheme)
+            {
+                var pages = AppDomain.CurrentDomain.GetAssemblies()
+                    .Select(a => a.GetType("UIRethemed.Ideology.NewGamePages")).FirstOrDefault(t => t != null);
+                if (pages != null)
+                    foreach (var name in new[] { "DrawChoose", "DrawConfigure" })
+                        harmony.Patch(AccessTools.Method(pages, name), postfix: Hook(nameof(ThemeDrawn)));
+            }
             harmony.Patch(AccessTools.Method(typeof(OptionListingUtility), "DrawOptionListing"), prefix: Hook(nameof(Listing)));
             harmony.Patch(AccessTools.Method(typeof(UIRoot_Entry), "UIRootUpdate"), postfix: Hook(nameof(Tick)));
             harmony.Patch(AccessTools.Method(typeof(UIRoot_Play), "UIRootUpdate"), postfix: Hook(nameof(CheckPlay)));
@@ -83,7 +107,11 @@ internal static class Probe
             actions.Enqueue(Inspect);
             foreach (var kind in Menu.AvailableNow())
                 for (int i = 0; i < 2; i++) AddCase(kind, false, i);
-            if (ModsConfig.IdeologyActive) AddCustom();
+            if (ModsConfig.IdeologyActive)
+            {
+                AddCustom(false);
+                AddCustom(true);
+            }
             if (GenCommandLine.CommandLineArgPassed("TestFailure") && ModsConfig.IdeologyActive) AddFailure();
             if (GenCommandLine.CommandLineArgPassed("TestPlanet") && ModsConfig.IdeologyActive)
                 AddCase(EditorKind.Ideo, true, 2);
@@ -132,7 +160,12 @@ internal static class Probe
     }
     static void Tick()
     {
-        if (delay == 50 && !LongEventHandler.AnyEventNowOrWaiting) Write("First frame");
+        // A visible test window may lose focus while the harness runs.
+        if (delay == 50 && !LongEventHandler.AnyEventNowOrWaiting)
+        {
+            UnityEngine.Application.runInBackground = true;
+            Write("First frame");
+        }
         if (stopped || LongEventHandler.AnyEventNowOrWaiting || --delay > 0) return;
         if (actions.Count == 0)
         {
@@ -179,20 +212,32 @@ internal static class Probe
         });
     }
 
-    static void AddCustom()
+    static void AddCustom(bool fluid)
     {
         actions.Enqueue(() => EditorSession.Open(EditorKind.Ideo));
         actions.Enqueue(() =>
         {
             var p = Stack.WindowOfType<Page_ChooseIdeoPreset>();
-            AccessTools.Method(typeof(Page_ChooseIdeoPreset), "DoCustomize").Invoke(p, new object[] { false });
-            Stack.WindowOfType<Page_ConfigureIdeo>().SelectOrMakeNewIdeo();
+            CheckTheme(p);
+            AccessTools.Method(typeof(Page_ChooseIdeoPreset), "DoCustomize").Invoke(p, new object[] { fluid });
+            if (!fluid) Stack.WindowOfType<Page_ConfigureIdeo>().SelectOrMakeNewIdeo();
         });
         actions.Enqueue(() =>
         {
             Assert(Stack.WindowOfType<Dialog_ChooseMemes>() != null, "custom meme chooser");
             Stack.WindowOfType<Dialog_ChooseMemes>().Close(false);
-            Stack.WindowOfType<Page_ConfigureIdeo>().Close(false);
+            var config = Stack.WindowOfType<Page_ConfigureIdeo>();
+            Assert((config is Page_ConfigureFluidIdeo) == fluid && IdeologyEditor.IsEditorPage(config),
+                fluid ? "fluid page" : "fixed page");
+            CheckTheme(config);
+            AccessTools.Method(typeof(Page), "DoBack").Invoke(config, null);
+        });
+        actions.Enqueue(() =>
+        {
+            var page = Stack.WindowOfType<Page_ChooseIdeoPreset>();
+            Assert(page != null && page.next?.prev == page, "Back restored preset navigation");
+            CheckTheme(page);
+            AccessTools.Method(typeof(Page), "DoBack").Invoke(page, null);
         });
         actions.Enqueue(() => Assert(!EditorSession.Running && Current.Game == null && Current.CreatingWorld == null, "custom cleanup"));
     }
@@ -255,6 +300,7 @@ internal static class Probe
             else if (kind == EditorKind.Ideo)
             {
                 var p = Stack.WindowOfType<Page_ChooseIdeoPreset>();
+                CheckTheme(p);
                 var def = GenCommandLine.CommandLineArgPassed("TestExtended")
                     ? DefDatabase<IdeoPresetDef>.GetNamed(idx == 0 ? "VME_Astrological_Corruptors" : "VME_Human_Hive")
                     : DefDatabase<IdeoPresetDef>.AllDefsListForReading.First(x => x.memes.Any(m => m.category == MemeCategory.Normal));
@@ -297,6 +343,8 @@ internal static class Probe
         {
             var config = Stack.WindowOfType<Page_ConfigureIdeo>();
             Assert(draws > 0 && config?.ideo != null && IdeologyEditor.IsEditorPage(config), "configured preset drawn");
+            CheckTheme(config);
+            Assert(!(bool)AccessTools.Method(config.GetType(), "CanDoNext").Invoke(config, null), "colony navigation blocked");
             var path = GenFilePaths.AbsPathForIdeo(key);
             GameDataSaveLoader.SaveIdeo(config.ideo, path);
             Assert(GameDataSaveLoader.TryLoadIdeo(path, out var copy) && copy != null, key + " .rid");

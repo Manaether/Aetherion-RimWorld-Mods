@@ -2,7 +2,13 @@
 
 The tests use a second installation directory, a separate `-savedatafolder`, fresh preferences, the real RimWorld UI and the Harmony assemblies from Workshop item 2009463077. The probe opens actual windows from the entry screen, waits for GUI frames, calls native methods, and compares reloaded presets. It does not simulate mouse input, compare screenshots or validate every field of every mod.
 
-## Results
+## 0.1.1 · LFS Ideology
+
+On a disposable 1.7.5041 installation with UI Rethemed Ideology 1.6.0, Core, all DLC, VEF, VRE Android, Alpha Memes and Vanilla Ideology Expanded, the test observed the LFS drawing methods on both preset visits and both configuration pages. Both modded presets saved and reloaded. Fixed and fluid custom pages used LFS, opened their meme picker and returned to the themed preset page with Back. The shortcut blocked colony progression. Disabling the LFS window theme or removing LFS restored native rendering. The default runs generated zero worlds and maps, with no errors recorded by the probe.
+
+Use `-TestLfs` for a themed profile or `-TestNative` for the native fallback. Both options check which renderer ran on the actual page instance. The probe allows its disposable window to keep updating in the background. A startup message covered the title menu on these profiles, so the test used the real off-screen drawer fallback. These checks cover drawing and navigation, not a visual comparison of every control or a new full-modpack run.
+
+## Earlier 0.1.0 results
 
 - **Core + Harmony only.** Only Scenario appeared. Two native windows rendered, saved and read back a local scenario, and returned to the title. No world or map calls.
 - **All DLC, VEF and VRE Android.** All four windows rendered twice. The gene dialogs used index −1 and the native accept implementation. The saved names and genes matched on reload. The scenario and ideoligion cases used their native serialization methods. The custom meme chooser opened and closed. The separate 5% compatibility case generated exactly one planet, zero maps. Afterward the normal scenario selection opened and a disposable developer quick start reached the Playing state with three colonists and one map.
