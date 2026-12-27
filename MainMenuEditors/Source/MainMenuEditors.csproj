@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputPath>..\Assemblies\</OutputPath>
+    <AssemblyName>Aetherion.MainMenuEditors</AssemblyName>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+</Project>

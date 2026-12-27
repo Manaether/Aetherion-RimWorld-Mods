@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>[Aetherion] Main Menu Editors</name>
+  <author>Manaether</author>
+  <packageId>manaether.aetherion.mainmenueditors</packageId>
+  <modVersion>0.1.0</modVersion>
+  <supportedVersions><li>1.7</li></supportedVersions>
+  <description>Open native scenario, xenotype, ideoligion and VRE Android editors from the title screen. Optional editors appear only with their dependencies. Experimental.</description>
+  <modDependencies>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld</li>
+    <li>Ludeon.RimWorld.Ideology</li>
+    <li>Ludeon.RimWorld.Biotech</li>
+    <li>vanillaracesexpanded.android</li>
+  </loadAfter>
+</ModMetaData>

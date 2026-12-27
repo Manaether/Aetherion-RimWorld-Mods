@@ -1,0 +1,11 @@
+<LanguageData>
+  <AEM_Editors>Éditeurs</AEM_Editors>
+  <AEM_Xenotype>Éditeur de xénotypes</AEM_Xenotype>
+  <AEM_Ideo>Éditeur d’idéoligions</AEM_Ideo>
+  <AEM_Android>Éditeur d’androïdes</AEM_Android>
+  <AEM_Scenario>Éditeur de scénarios</AEM_Scenario>
+  <AEM_Compat>Compatibilité des idéoligions</AEM_Compat>
+  <AEM_CompatHint>Pour les mods qui exigent une planète. Génère un monde temporaire, ce qui peut prendre du temps.</AEM_CompatHint>
+  <AEM_Retry>Si une extension exige une planète, essayez le mode de compatibilité des idéoligions.</AEM_Retry>
+  <AEM_Error>{0} a rencontré une erreur. Revenez au menu principal et vérifiez vos mods.\n\n{1}</AEM_Error>
+</LanguageData>

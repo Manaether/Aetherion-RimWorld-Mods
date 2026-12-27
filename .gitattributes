@@ -1,0 +1,4 @@
+* text=auto
+*.dll binary
+*.xml text eol=lf
+*.json text eol=lf

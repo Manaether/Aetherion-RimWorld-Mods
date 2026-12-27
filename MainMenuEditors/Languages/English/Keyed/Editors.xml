@@ -1,0 +1,11 @@
+<LanguageData>
+  <AEM_Editors>Editors</AEM_Editors>
+  <AEM_Xenotype>Xenotype Editor</AEM_Xenotype>
+  <AEM_Ideo>Ideoligion Editor</AEM_Ideo>
+  <AEM_Android>Android Editor</AEM_Android>
+  <AEM_Scenario>Scenario Editor</AEM_Scenario>
+  <AEM_Compat>Ideoligion compatibility mode</AEM_Compat>
+  <AEM_CompatHint>Only for mods that need a real planet. Generates a temporary world and may take some time.</AEM_CompatHint>
+  <AEM_Retry>If an extension needs a planet, try ideoligion compatibility mode.</AEM_Retry>
+  <AEM_Error>{0} could not continue. Return to the title screen and check your mods.\n\n{1}</AEM_Error>
+</LanguageData>
