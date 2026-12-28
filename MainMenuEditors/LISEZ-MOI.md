@@ -13,7 +13,7 @@ Ouvre **Éditeurs** dans le menu principal du jeu. Les boutons dépendent des ex
 
 ## Installation manuelle
 
-1. Ferme RimWorld. Extrais l’archive dans le dossier local `Mods`. Vérifie que le chemin obtenu se termine par `Mods/MainMenuEditors/About/About.xml`.
+1. Ferme RimWorld. Extrais l’archive dans le dossier local `Mods`. Si tu utilises directement le dépôt, copie uniquement `About`, `Assemblies` et `Languages` depuis `MainMenuEditors` dans `Mods/MainMenuEditors`. Vérifie que le chemin obtenu se termine par `Mods/MainMenuEditors/About/About.xml`.
 2. Active le mod après Harmony, le jeu de base, les DLC et VRE Android si tu l’utilises. ColonyTogether n’est pas requis.
 3. Utilise d’abord un profil jetable. Donne un nom inédit à chaque création pour conserver tes anciens fichiers.
 
