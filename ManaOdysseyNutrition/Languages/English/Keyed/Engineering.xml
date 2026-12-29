@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Aetherion_MONutrition_JumpstartEnabled>Jumpstart and its variants</Aetherion_MONutrition_JumpstartEnabled>
+  <Aetherion_MONutrition_JumpstartEnergy>Jumpstart · base energy</Aetherion_MONutrition_JumpstartEnergy>
+  <Aetherion_MONutrition_JumpstartCooldown>Jumpstart · base cooldown</Aetherion_MONutrition_JumpstartCooldown>
+  <Aetherion_MONutrition_FieldWeldEnabled>Field Weld and its variants</Aetherion_MONutrition_FieldWeldEnabled>
+  <Aetherion_MONutrition_FieldWeldHealing>Field Weld · base healing</Aetherion_MONutrition_FieldWeldHealing>
+  <Aetherion_MONutrition_FieldWeldCooldown>Field Weld · base cooldown</Aetherion_MONutrition_FieldWeldCooldown>
+  <Aetherion_MONutrition_FieldWeldRecentHours>Field Weld · maximum injury age (game hours)</Aetherion_MONutrition_FieldWeldRecentHours>
+  <Aetherion_MONutrition_ChargeEnabled>Charge and its variants</Aetherion_MONutrition_ChargeEnabled>
+  <Aetherion_MONutrition_ChargeEnergy>Charge · base energy per pulse</Aetherion_MONutrition_ChargeEnergy>
+  <Aetherion_MONutrition_ArcWeldEnabled>Arc Weld and its variants</Aetherion_MONutrition_ArcWeldEnabled>
+  <Aetherion_MONutrition_ArcWeldRepair>Arc Weld · base repairs per pulse</Aetherion_MONutrition_ArcWeldRepair>
+  <Aetherion_MONutrition_MendStoneEnabled>Mend Stone and its variants</Aetherion_MONutrition_MendStoneEnabled>
+  <Aetherion_MONutrition_MendStoneRepair>Mend Stone · base repair points</Aetherion_MONutrition_MendStoneRepair>
+  <Aetherion_MONutrition_ReinforceEnabled>Reinforce and its variants</Aetherion_MONutrition_ReinforceEnabled>
+  <Aetherion_MONutrition_ReinforceWard>Reinforce · base protection points</Aetherion_MONutrition_ReinforceWard>
+  <Aetherion_MONutrition_TurnTheVanesEnabled>Turn the Vanes and its variants</Aetherion_MONutrition_TurnTheVanesEnabled>
+  <Aetherion_MONutrition_TurnTheVanesDuration>Turn the Vanes · base duration</Aetherion_MONutrition_TurnTheVanesDuration>
+  <Aetherion_MONutrition_JumpstartSummary>Restores up to {ENERGY} energy to one mech.</Aetherion_MONutrition_JumpstartSummary>
+  <Aetherion_MONutrition_FieldWeldSummary>Repairs only non-permanent injuries up to {HOURS} game hours old.</Aetherion_MONutrition_FieldWeldSummary>
+  <Aetherion_MONutrition_ChargeSummary>Each pulse gives {ENERGY} energy before efficiency and capacity to each battery in a {RADIUS}-cell radius.</Aetherion_MONutrition_ChargeSummary>
+  <Aetherion_MONutrition_ArcWeldSummary>Each pulse repairs up to {BUILDING} HP per structure and {MECH} HP per mech in a {RADIUS}-cell radius.</Aetherion_MONutrition_ArcWeldSummary>
+  <Aetherion_MONutrition_MendStoneSummary>Repairs up to {HP} HP per eligible stone object in a {RADIUS}-cell radius.</Aetherion_MONutrition_MendStoneSummary>
+  <Aetherion_MONutrition_ReinforceSummary>Grants up to {POINTS} protection per building for {SECONDS} s in a {RADIUS}-cell radius.</Aetherion_MONutrition_ReinforceSummary>
+  <Aetherion_MONutrition_TurnTheVanesSummary>Drives each wind turbine in a {RADIUS}-cell radius at full power for {SECONDS} s.</Aetherion_MONutrition_TurnTheVanesSummary>
+</LanguageData>

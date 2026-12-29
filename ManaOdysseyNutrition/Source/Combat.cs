@@ -1,3 +1,4 @@
+using Aetherion.ManaOdysseyRebalance.Nutrition;
 using System;
 using HarmonyLib;
 using ManaOdyssey;
@@ -17,7 +18,7 @@ internal static class DamageScale
 {
     private static void Postfix(SpellContext __instance, ref float __result)
     {
-        if (!Options.Enabled || __instance.spell == null) return;
+        if (!Options.CombatActive || __instance.spell == null) return;
         int percent = __instance.spell.tier switch
         {
             SpellTier.Novice => Options.Novice,
@@ -38,7 +39,7 @@ internal static class LineAttacks
 {
     private static void Prefix(SpellProjectile projectile)
     {
-        if (!Options.Enabled || !Options.LimitPierce || projectile?.run == null || projectile.pierce <= 0) return;
+        if (!Options.CombatActive || !Options.LimitPierce || projectile?.run == null || projectile.pierce <= 0) return;
         var run = projectile.run;
         if (Family.Is(run.spell, "_StoneFangs"))
             projectile.pierce = Math.Min(projectile.pierce, run.level >= 5 ? 8 : 2);
@@ -52,7 +53,7 @@ internal static class BombReach
 {
     private static void Postfix(SpellContext __instance, ref float __result)
     {
-        if (Options.Enabled && Options.LimitBomb && Family.Is(__instance.spell, "_ManaBomb"))
+        if (Options.CombatActive && Options.LimitBomb && Family.Is(__instance.spell, "_ManaBomb"))
             __result = Math.Min(__result, Options.BombReach);
     }
 }

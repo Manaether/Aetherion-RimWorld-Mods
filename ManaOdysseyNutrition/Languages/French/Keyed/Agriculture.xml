@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Aetherion_MONutrition_RipenEnabled>Équilibrage de Ripen</Aetherion_MONutrition_RipenEnabled>
+  <Aetherion_MONutrition_RipenDaysPercent>Croissance par sort (% d’un jour)</Aetherion_MONutrition_RipenDaysPercent>
+  <Aetherion_MONutrition_RipenRadius>Rayon de base (cases)</Aetherion_MONutrition_RipenRadius>
+  <Aetherion_MONutrition_RipenCooldown>Recharge de base</Aetherion_MONutrition_RipenCooldown>
+  <Aetherion_MONutrition_FastForwardEnabled>Équilibrage de Fast Forward</Aetherion_MONutrition_FastForwardEnabled>
+  <Aetherion_MONutrition_FastForwardDaysPercent>Croissance par impulsion (% d’un jour)</Aetherion_MONutrition_FastForwardDaysPercent>
+  <Aetherion_MONutrition_GroveEnabled>Équilibrage de Raise Grove</Aetherion_MONutrition_GroveEnabled>
+  <Aetherion_MONutrition_GroveGrowthPercent>Croissance initiale des arbres</Aetherion_MONutrition_GroveGrowthPercent>
+  <Aetherion_MONutrition_PreserveEnabled>Équilibrage de Preserve</Aetherion_MONutrition_PreserveEnabled>
+  <Aetherion_MONutrition_PreserveDuration>Durée de conservation de base</Aetherion_MONutrition_PreserveDuration>
+  <Aetherion_MONutrition_PreserveCooldown>Recharge de base</Aetherion_MONutrition_PreserveCooldown>
+  <Aetherion_MONutrition_RipenDescription>Fait avancer la croissance des plantes dans une zone d’une fraction de leur temps de pousse habituel.</Aetherion_MONutrition_RipenDescription>
+  <Aetherion_MONutrition_FastForwardDescription>Chaque impulsion fait pousser les plantes d’une fraction de jour et ajoute un jour entier de dégradation aux aliments et aux corps proches.</Aetherion_MONutrition_FastForwardDescription>
+  <Aetherion_MONutrition_GroveDescription>Fait pousser de jeunes arbres sur un terrain nu et propice. Les plantes déjà en place sont protégées.</Aetherion_MONutrition_GroveDescription>
+  <Aetherion_MONutrition_PreserveDescription>Recouvre de glace les aliments et les corps proches. Leur dégradation naturelle s’arrête à son niveau actuel.</Aetherion_MONutrition_PreserveDescription>
+  <Aetherion_MONutrition_RipenSummary>Avance les plantes de {DAYS} jour(s) de croissance dans un rayon de {RADIUS} cases.</Aetherion_MONutrition_RipenSummary>
+  <Aetherion_MONutrition_FastForwardSummary>Par impulsion, avance les plantes de {DAYS} jour(s) de croissance dans un rayon de {RADIUS} cases autour de l’impact. Ajoute un jour de dégradation dans la zone habituelle du sort.</Aetherion_MONutrition_FastForwardSummary>
+  <Aetherion_MONutrition_GroveSummary>Plante jusqu’à {COUNT} arbres à {GROWTH} de leur croissance sur les cases nues dans un rayon de {RADIUS} cases.</Aetherion_MONutrition_GroveSummary>
+  <Aetherion_MONutrition_PreserveSummary>Suspend la dégradation naturelle dans un rayon de {RADIUS} cases pendant {SECONDS} s.</Aetherion_MONutrition_PreserveSummary>
+</LanguageData>

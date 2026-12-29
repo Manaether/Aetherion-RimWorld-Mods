@@ -10,7 +10,7 @@ All five profiles start off. You can enable each independently of drafted autoca
 
 - **Stanch** prioritizes bleeding that can be tended. It can also restore blood from 10% blood loss.
 - **Mend** tends bleeding even on small wounds. It also treats at least 10% blood loss or five points of eligible injury.
-- **Healing Sap** requires five points of eligible injury. Hunger alone cannot trigger a cast. The separate Healing Sap module controls its food gain.
+- **Healing Sap** requires five points of eligible injury. Hunger alone cannot trigger a cast. Spell Balance controls its food gain on the Healing Sap tab.
 - **Quicken** looks for stationary research, construction and crafting work underway for 180 ticks. It skips an existing buff.
 - **Cheer** needs at least two awake, undrafted colonists at 50% recreation or lower without a recent Cheer memory. The caster can count. The native effect can reach other colonists too, so the entire scaled area must pass ownership checks.
 
@@ -18,7 +18,7 @@ Idle mages can cast while waiting or wandering. They leave active jobs, queued o
 
 The [SmartAutoCast Workshop description](https://steamcommunity.com/sharedfiles/filedetails/?id=3856532344) inspired the healing priorities, spell explanations and recreation support. Use one peaceful autocast system at a time to avoid competing decisions. We have not tested running both together.
 
-For ColonyTogether, pair with **MPCompat Mana Odyssey OwnClocks 1.3.2** on every seat before testing. The optional bridge checks host authority and requires matching positive colony owners, including all of Cheer’s possible recipients. Manual allied orders still use the separate Care rules. Without the bridge, the mod can only check faction membership.
+For ColonyTogether, pair with **MPCompat Mana Odyssey OwnClocks 1.3.3** on every seat before testing. The optional bridge checks host authority and requires matching positive colony owners, including all of Cheer’s possible recipients. Manual allied orders still use the separate Care rules. Without the bridge, the mod can only check faction membership.
 
 ## Multiplayer and development
 

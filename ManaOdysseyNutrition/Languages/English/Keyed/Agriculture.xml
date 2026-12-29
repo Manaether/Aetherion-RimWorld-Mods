@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Aetherion_MONutrition_RipenEnabled>Ripen balance</Aetherion_MONutrition_RipenEnabled>
+  <Aetherion_MONutrition_RipenDaysPercent>Growth per cast (% of one day)</Aetherion_MONutrition_RipenDaysPercent>
+  <Aetherion_MONutrition_RipenRadius>Base radius (tiles)</Aetherion_MONutrition_RipenRadius>
+  <Aetherion_MONutrition_RipenCooldown>Base cooldown</Aetherion_MONutrition_RipenCooldown>
+  <Aetherion_MONutrition_FastForwardEnabled>Fast Forward balance</Aetherion_MONutrition_FastForwardEnabled>
+  <Aetherion_MONutrition_FastForwardDaysPercent>Growth per pulse (% of one day)</Aetherion_MONutrition_FastForwardDaysPercent>
+  <Aetherion_MONutrition_GroveEnabled>Raise Grove balance</Aetherion_MONutrition_GroveEnabled>
+  <Aetherion_MONutrition_GroveGrowthPercent>Initial tree growth</Aetherion_MONutrition_GroveGrowthPercent>
+  <Aetherion_MONutrition_PreserveEnabled>Preserve balance</Aetherion_MONutrition_PreserveEnabled>
+  <Aetherion_MONutrition_PreserveDuration>Base preservation duration</Aetherion_MONutrition_PreserveDuration>
+  <Aetherion_MONutrition_PreserveCooldown>Base cooldown</Aetherion_MONutrition_PreserveCooldown>
+  <Aetherion_MONutrition_RipenDescription>Advances the growth of plants in an area by a fraction of their usual growing time.</Aetherion_MONutrition_RipenDescription>
+  <Aetherion_MONutrition_FastForwardDescription>Each pulse advances nearby plants through part of a growing day and adds a full day of spoilage to nearby food and bodies.</Aetherion_MONutrition_FastForwardDescription>
+  <Aetherion_MONutrition_GroveDescription>Raises young trees on suitable bare ground. Existing plants are protected.</Aetherion_MONutrition_GroveDescription>
+  <Aetherion_MONutrition_PreserveDescription>Coats nearby food and bodies in ice, pausing natural spoilage at its current amount.</Aetherion_MONutrition_PreserveDescription>
+  <Aetherion_MONutrition_RipenSummary>Advance plants by {DAYS} growth-days within {RADIUS} tiles.</Aetherion_MONutrition_RipenSummary>
+  <Aetherion_MONutrition_FastForwardSummary>Per pulse, advance plants by {DAYS} growth-days within {RADIUS} tiles of the strike. Add one day of spoilage within the original rot radius.</Aetherion_MONutrition_FastForwardSummary>
+  <Aetherion_MONutrition_GroveSummary>Plant up to {COUNT} trees at {GROWTH} growth on bare ground within {RADIUS} tiles.</Aetherion_MONutrition_GroveSummary>
+  <Aetherion_MONutrition_PreserveSummary>Pause natural spoilage within {RADIUS} tiles for {SECONDS} s.</Aetherion_MONutrition_PreserveSummary>
+</LanguageData>

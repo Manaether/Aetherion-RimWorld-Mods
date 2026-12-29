@@ -1,3 +1,4 @@
+using Aetherion.ManaOdysseyRebalance.Nutrition;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -26,14 +27,13 @@ public static class TimberTests
             check(Math.Abs(ManaCastUtility.Cooldown(null, spell) * 60f - 20000f) < 0.01f,
                 affinity + " timber cooldown is exactly eight game hours");
             check(ManaCastUtility.ManaCost(spell) == 24f, affinity + " timber keeps its 24 base mana");
-            int[] expected = affinity == "Blossom" ? new[] { 8, 8, 10, 10, 12 } : new[] { 6, 6, 8, 8, 10 };
-            for (int level = 1; level <= 5; level++)
+            int bonusWood = affinity == "Blossom" ? 2 : 0;
+            foreach (var (level, power, expected) in new[] {
+                (1, .01f, 1), (1, 1f, 5), (2, 1f, 6), (3, 1f, 7), (4, 1f, 8),
+                (5, 1f, 9), (5, 2f, 18), (5, 10f, 90), (1, .5f, 2) })
             {
-                var ctx = new SpellContext { spell = spell, level = level, potency = 0.01f };
-                int lowPotency = Timber.Yield(ctx);
-                ctx.potency = 500f;
-                check(lowPotency == expected[level - 1] && Timber.Yield(ctx) == lowPotency,
-                    affinity + " L" + level + " produces the same amount at low and high potency");
+                var ctx = new SpellContext { spell = spell, level = level, potency = power };
+                check(Timber.Yield(ctx) == expected + bonusWood, affinity + " timber at L" + level + " potency " + power);
             }
         }
 
@@ -53,6 +53,8 @@ public static class TimberTests
         bool enabled = Options.Enabled;
         int hours = Options.WaitHours;
         int early = Options.EarlyYield;
+        bool scale = Options.ScaleTimber;
+        int wood = Options.TimberBase;
         int bonus = Options.BlossomBonus;
         try
         {
@@ -61,16 +63,27 @@ public static class TimberTests
                 "Disabling Resources restores native timber cooldown and repetition");
             Options.Enabled = true;
             Options.WaitHours = 4;
+            Options.ScaleTimber = false;
             Options.EarlyYield = 3;
             Options.BlossomBonus = 1;
             var custom = new SpellContext { spell = Spell("Blossom"), level = 2 };
             check(Math.Abs(ManaCastUtility.Cooldown(null, custom.spell) * 60f - 10000f) < 0.01f
                 && Timber.Yield(custom) == 4, "Resources settings feed both the runtime yield and cooldown");
+            Options.ScaleTimber = true;
+            Options.TimberBase = 7;
+            custom.potency = 2f;
+            check(Timber.Yield(custom) == 18, "configured yield scales before the flat Blossom bonus");
+            Options.Timber = false;
+            check(ManaCastUtility.Cooldown(null, custom.spell) == 90f && repeat.Invoke(harvest, null) is true,
+                "disabling only timber restores native cooldown and repeats");
         }
         finally
         {
             Options.Enabled = enabled;
             Options.WaitHours = hours;
+            Options.ScaleTimber = scale;
+            Options.Timber = true;
+            Options.TimberBase = wood;
             Options.EarlyYield = early;
             Options.BlossomBonus = bonus;
         }

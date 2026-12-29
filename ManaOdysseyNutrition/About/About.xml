@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ModMetaData>
-  <name>[Aetherion] Mana Odyssey Rebalance – Healing Sap</name>
+  <name>[Aetherion] Mana Odyssey Rebalance – Spell Balance</name>
   <author>Manaether</author>
   <packageId>manaether.aetherion.manaodysseynutrition</packageId>
-  <modVersion>0.2.1</modVersion>
+  <modVersion>0.3.0</modVersion>
   <supportedVersions><li>1.7</li></supportedVersions>
-  <description>Healing Sap restores 10% food at normal rank-one power and scales with spell potency and rank without a per-cast cap. Applies to all four Wood variants and Sproutlings. Standalone module with its own settings. Requires Harmony, Royalty and Mana Odyssey. Experimental.</description>
+  <description>One settings page for combat, resources, agriculture, engineering, healing and recreation. Replaces the old Combat and Resources modules. Update Healing Sap in place and disable both older modules. Experimental.</description>
+  <incompatibleWith>
+    <li>manaether.aetherion.manaodysseycombat</li>
+    <li>manaether.aetherion.manaodysseyresources</li>
+  </incompatibleWith>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
     <li><packageId>Ludeon.RimWorld.Royalty</packageId><displayName>Royalty</displayName></li>

@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <Aetherion_MONutrition_Name>Sève curative</Aetherion_MONutrition_Name>
-  <Aetherion_MONutrition_Intro>Par défaut, Healing Sap remplit 10 % de la barre de nourriture au rang 1 à puissance normale. Le rang et la puissance, équipement compris, augmentent ce gain sans plafond par sort.</Aetherion_MONutrition_Intro>
-  <Aetherion_MONutrition_Help>Réglez la base à zéro pour supprimer le gain. Désactivez la modulation pour retrouver l’effet d’origine. Les Sproutlings héritent de la puissance du sort d’invocation.</Aetherion_MONutrition_Help>
+  <Aetherion_MONutrition_Name>Équilibrage des sorts</Aetherion_MONutrition_Name>
   <Aetherion_MONutrition_Note>Redémarrez RimWorld après modification. En multijoueur, utilisez les mêmes modules et valeurs sur chaque machine.</Aetherion_MONutrition_Note>
-  <Aetherion_MONutrition_Reset>Valeurs par défaut</Aetherion_MONutrition_Reset>
+  <Aetherion_MONutrition_Reset>Réinitialiser tout</Aetherion_MONutrition_Reset>
   <Aetherion_MONutrition_Running>Actif pour cette session</Aetherion_MONutrition_Running>
   <Aetherion_MONutrition_Inactive>Désactivé pour cette session</Aetherion_MONutrition_Inactive>
   <Aetherion_MONutrition_Pending>Modifications en attente · redémarrez RimWorld</Aetherion_MONutrition_Pending>
   <Aetherion_MONutrition_Failed>Échec du chargement · consultez le journal</Aetherion_MONutrition_Failed>
-  <Aetherion_MONutrition_Enabled>Activer les règles de ce mod</Aetherion_MONutrition_Enabled>
+  <Aetherion_MONutrition_Enabled>Activer l’équilibrage sur tous les onglets</Aetherion_MONutrition_Enabled>
   <Aetherion_MONutrition_ScaleFood>Moduler l’apport alimentaire selon la puissance du sort</Aetherion_MONutrition_ScaleFood>
   <Aetherion_MONutrition_LimitSummons>Limiter le soin du Sproutling aux blessures récentes</Aetherion_MONutrition_LimitSummons>
   <Aetherion_MONutrition_SummonHeal>Soin maximal par traitement</Aetherion_MONutrition_SummonHeal>
@@ -17,4 +15,57 @@
   <Aetherion_MONutrition_ManualCureOnly>Exiger un lancer manuel payé pour guérir une intoxication</Aetherion_MONutrition_ManualCureOnly>
   <Aetherion_MONutrition_BaseFood>Gain de nourriture de base</Aetherion_MONutrition_BaseFood>
   <Aetherion_MONutrition_Gain>Nourriture gagnée · {PERCENT} % de la barre</Aetherion_MONutrition_Gain>
+  <Aetherion_MONutrition_SapIntro>Par défaut, Healing Sap remplit 10 % de la barre de nourriture au rang 1 à puissance normale. Le rang et la puissance, équipement compris, augmentent ce gain sans plafond par sort.</Aetherion_MONutrition_SapIntro>
+  <Aetherion_MONutrition_SapHelp>Réglez la base à zéro pour supprimer le gain. Désactivez la modulation pour retrouver l’effet d’origine. Les Sproutlings héritent de la puissance du sort d’invocation.</Aetherion_MONutrition_SapHelp>
+  <Aetherion_MONutrition_Novice>Novice</Aetherion_MONutrition_Novice>
+  <Aetherion_MONutrition_Adept>Adepte</Aetherion_MONutrition_Adept>
+  <Aetherion_MONutrition_Expert>Expert</Aetherion_MONutrition_Expert>
+  <Aetherion_MONutrition_Saint>Saint</Aetherion_MONutrition_Saint>
+  <Aetherion_MONutrition_King>Roi</Aetherion_MONutrition_King>
+  <Aetherion_MONutrition_Emperor>Empereur</Aetherion_MONutrition_Emperor>
+  <Aetherion_MONutrition_God>Divin</Aetherion_MONutrition_God>
+  <Aetherion_MONutrition_LimitPierce>Limiter les perforations de Stone Fangs et Crescent Wave</Aetherion_MONutrition_LimitPierce>
+  <Aetherion_MONutrition_LimitBomb>Limiter la portée finale de Mana Bomb</Aetherion_MONutrition_LimitBomb>
+  <Aetherion_MONutrition_BombReach>Portée maximale en cases</Aetherion_MONutrition_BombReach>
+  <Aetherion_MONutrition_EarlyYield>Bois aux niveaux 1–2</Aetherion_MONutrition_EarlyYield>
+  <Aetherion_MONutrition_MidYield>Bois aux niveaux 3–4</Aetherion_MONutrition_MidYield>
+  <Aetherion_MONutrition_MasterYield>Bois au niveau 5</Aetherion_MONutrition_MasterYield>
+  <Aetherion_MONutrition_BlossomBonus>Bois supplémentaire pour Blossom</Aetherion_MONutrition_BlossomBonus>
+  <Aetherion_MONutrition_WaitHours>Délai entre récoltes en heures de jeu</Aetherion_MONutrition_WaitHours>
+  <Aetherion_MONutrition_TabHarvest>Ressources</Aetherion_MONutrition_TabHarvest>
+  <Aetherion_MONutrition_TabFarms>Agriculture</Aetherion_MONutrition_TabFarms>
+  <Aetherion_MONutrition_TabEngineering>Ingénierie</Aetherion_MONutrition_TabEngineering>
+  <Aetherion_MONutrition_TabSap>Sève curative</Aetherion_MONutrition_TabSap>
+  <Aetherion_MONutrition_TabCare>Vie quotidienne</Aetherion_MONutrition_TabCare>
+  <Aetherion_MONutrition_TabCombat>Combat</Aetherion_MONutrition_TabCombat>
+  <Aetherion_MONutrition_HarvestIntro>Timber Harvest crée du bois. Smelt consomme des débris pour produire de l’acier. Les bases indiquées valent par lancer ou par débris au rang 1 avec une puissance normale.</Aetherion_MONutrition_HarvestIntro>
+  <Aetherion_MONutrition_HarvestHelp>Le bois suit la puissance totale. Le bonus de Blossom s’ajoute après arrondi. Les quatre variantes partagent le même délai par mage. L’acier suit le rang et la racine carrée de la puissance car le rayon augmente aussi.</Aetherion_MONutrition_HarvestHelp>
+  <Aetherion_MONutrition_FarmsIntro>Ajustez la croissance, la plantation et la conservation. Les pourcentages de Ripen et Fast Forward représentent une fraction de jour de croissance par plante.</Aetherion_MONutrition_FarmsIntro>
+  <Aetherion_MONutrition_FarmsHelp>Preserve suspend la dégradation naturelle. Fast Forward ajoute toujours un jour de dégradation par impulsion et consomme du mana pendant la canalisation. La croissance dépend du rang et de la racine carrée de la puissance.</Aetherion_MONutrition_FarmsHelp>
+  <Aetherion_MONutrition_EngineeringIntro>Ajustez les valeurs de base par cible. Les bonus de puissance, de durée et de zone restent actifs. Les délais sont en secondes de simulation.</Aetherion_MONutrition_EngineeringIntro>
+  <Aetherion_MONutrition_EngineeringHelp>Charge et Arc Weld produisent deux impulsions par seconde. Chaque cible dans la zone en bénéficie. Field Weld ignore les séquelles permanentes. Jumpstart nécessite un méca consommant de l’énergie.</Aetherion_MONutrition_EngineeringHelp>
+  <Aetherion_MONutrition_CareIntro>Les loisirs suivent la puissance avant tolérance. Les souvenirs restent inchangés. La récupération de sang ne modifie ni les soins aux blessures ni les pansements.</Aetherion_MONutrition_CareIntro>
+  <Aetherion_MONutrition_CareHelp>Une base de 50‰ retire 0,050 de perte de sang avant les bonus de puissance et de soin. Une base de 25‰ retire 0,025. Les ordres automatiques restent dans Colony Autocast.</Aetherion_MONutrition_CareHelp>
+  <Aetherion_MONutrition_CombatIntro>Chaque palier multiplie une seule fois les dégâts magiques. Les armes et les soins restent indépendants. À 100 %, les dégâts sont inchangés.</Aetherion_MONutrition_CombatIntro>
+  <Aetherion_MONutrition_CombatHelp>Stone Fangs traverse au plus deux cibles avant la maîtrise et huit à la maîtrise. Crescent Wave en traverse une, deux ou trois selon le rang. La limite facultative de Mana Bomb ne peut pas augmenter sa portée.</Aetherion_MONutrition_CombatHelp>
+  <Aetherion_MONutrition_Timber>Rééquilibrer Timber Harvest et ses variantes</Aetherion_MONutrition_Timber>
+  <Aetherion_MONutrition_ScaleTimber>Adapter le bois au rang et à la puissance</Aetherion_MONutrition_ScaleTimber>
+  <Aetherion_MONutrition_TimberBase>Bois de base par lancer</Aetherion_MONutrition_TimberBase>
+  <Aetherion_MONutrition_Smelt>Adapter Smelt au rang et à la puissance</Aetherion_MONutrition_Smelt>
+  <Aetherion_MONutrition_SmeltBase>Acier de base par débris</Aetherion_MONutrition_SmeltBase>
+  <Aetherion_MONutrition_SapRules>Activer les changements de Healing Sap</Aetherion_MONutrition_SapRules>
+  <Aetherion_MONutrition_CombatRules>Activer les changements de combat</Aetherion_MONutrition_CombatRules>
+  <Aetherion_MONutrition_Cheer>Adapter les loisirs de Cheer à la puissance</Aetherion_MONutrition_Cheer>
+  <Aetherion_MONutrition_Firework>Adapter les loisirs de Firework à la puissance</Aetherion_MONutrition_Firework>
+  <Aetherion_MONutrition_CheerBase>Cheer · loisirs de base</Aetherion_MONutrition_CheerBase>
+  <Aetherion_MONutrition_FireworkBase>Firework · loisirs de base</Aetherion_MONutrition_FireworkBase>
+  <Aetherion_MONutrition_Stanch>Adapter la récupération de sang de Stanch</Aetherion_MONutrition_Stanch>
+  <Aetherion_MONutrition_Mend>Adapter la récupération de sang de Mend</Aetherion_MONutrition_Mend>
+  <Aetherion_MONutrition_StanchBase>Stanch · perte de sang retirée</Aetherion_MONutrition_StanchBase>
+  <Aetherion_MONutrition_MendBase>Mend · perte de sang retirée</Aetherion_MONutrition_MendBase>
+  <Aetherion_MONutrition_SteelYield>Produit {STEEL} aciers par débris compatible.</Aetherion_MONutrition_SteelYield>
+  <Aetherion_MONutrition_BloodGain>Réduit la gravité de la perte de sang de {AMOUNT} au maximum.</Aetherion_MONutrition_BloodGain>
+  <Aetherion_MONutrition_JumpDescription>Transfère de l’énergie magique à un méca allié dont la charge est incomplète.</Aetherion_MONutrition_JumpDescription>
+  <Aetherion_MONutrition_TimberYield>{WOOD} bois par récolte. Attendez {HOURS} heures en jeu entre deux récoltes.</Aetherion_MONutrition_TimberYield>
+  <Aetherion_MONutrition_TimberWait>Prochaine récolte de bois dans {TIME}.</Aetherion_MONutrition_TimberWait>
 </LanguageData>

@@ -47,7 +47,7 @@ internal static class Probe
     static void Verify()
     {
         var mods = LoadedModManager.ModHandles.Where(m => m.GetType().Namespace?.StartsWith("Aetherion.ManaOdysseyRebalance") == true).ToArray();
-        Check(mods.Length == 5 && mods.Select(m => m.SettingsCategory()).Distinct().Count() == 5, "five independent settings categories");
+        Check(mods.Length == 3 && mods.Select(m => m.SettingsCategory()).Distinct().Count() == 3, "three independent settings categories");
         foreach (var m in mods)
         {
             var type = m.GetType();
@@ -55,9 +55,9 @@ internal static class Probe
             string id = (string)AccessTools.Field(options, "Id").GetValue(null);
             var expected = type.Name switch {
                 "CoreMod" => new Dictionary<string, int> { ["Enabled"] = 0 },
-                "CombatMod" => new Dictionary<string, int> { ["Novice"] = 73, ["LimitBomb"] = 1 },
-                "ResourcesMod" => new Dictionary<string, int> { ["EarlyYield"] = 11 },
-                "NutritionMod" => new Dictionary<string, int> { ["ScaleFood"] = 0, ["BaseFood"] = 7, ["LimitSummons"] = 1 },
+                "NutritionMod" => new Dictionary<string, int> {
+                    ["Novice"] = 73, ["LimitBomb"] = 1, ["TimberBase"] = 11, ["ScaleFood"] = 0,
+                    ["BaseFood"] = 7, ["LimitSummons"] = 1, ["RipenDaysPercent"] = 55, ["JumpstartEnergy"] = 7, ["CheerBase"] = 9 },
                 "ColonyMod" => new Dictionary<string, int> { ["Stanch"] = 1, ["Mend"] = 1, ["HealingSap"] = 1, ["Quicken"] = 1, ["Cheer"] = 1 },
                 _ => throw new Exception(type.Name)
             };
@@ -73,6 +73,40 @@ internal static class Probe
             }
             m.DoSettingsWindowContents(new Rect(-1200, 0, 760, 536));
             Write("PASS drew " + m.SettingsCategory());
+            if (type.Name == "NutritionMod")
+            {
+                Check(m.SettingsCategory().Contains(Reload ? "Équilibrage des sorts" : "Spell Balance"), "expected language");
+                var tabs = Field(m, "tabs");
+                foreach (string tab in (string[])AccessTools.Field(tabs.GetType(), "Names").GetValue(null))
+                {
+                    AccessTools.Property(tabs.GetType(), "Section").SetValue(tabs, tab);
+                    m.DoSettingsWindowContents(new Rect(-1200, 0, 760, 536));
+                    Write("PASS drew tab " + tab);
+                }
+                var defs = DefDatabase<SpellDef>.AllDefsListForReading;
+                foreach (string suffix in new[] { "_Ripen", "_FastForward", "_RaiseGrove", "_Preserve", "_Jumpstart",
+                    "_FieldWeld", "_Charge", "_ArcWeld", "_MendStone", "_Reinforce", "_TurnTheVanes", "_Cheer", "_Firework",
+                    "_HealingSap", "_Smelt", "_Mend", "_Stanch", "_TimberHarvest" })
+                {
+                    var matches = defs.Where(d => d.defName.EndsWith(suffix, StringComparison.Ordinal)).ToList();
+                    Check(matches.Count >= 4, "base spell and variants present " + suffix);
+                    foreach (var spell in matches)
+                    {
+                        var ctx = new SpellContext { spell = spell, level = 5, potency = 2f, damage = 1f };
+                        var lines = SpellSummary.Lines(ctx);
+                        Check(lines != null && lines.Any() && lines.All(l => !l.Contains("Aetherion_")), "localized values " + spell.defName);
+                        if (suffix == "_Ripen")
+                        {
+                            var grow = spell.cast.effects.OfType<SpellEffect_Grow>().Single();
+                            Check(!grow.harvestable && Math.Abs(grow.days - (Reload ? .55f : .4f)) < .001f, "Ripen without floor " + spell.defName);
+                        }
+                        if (spell.defName == "MO_Spell_Metal_Jumpstart")
+                            Check(spell.cast.effects.OfType<SpellEffect_MechPower>().Single().energy == (Reload ? 7f : 5f), "Jumpstart energy");
+                        if (spell.defName == "MO_Spell_Love_Cheer")
+                            Check(lines.Any(l => l.Contains(Reload ? "32" : "18")), "Cheer tooltip uses calculated power");
+                    }
+                }
+            }
             if (!Reload)
             {
                 foreach (var rule in (IEnumerable)Field(settings, "fields"))

@@ -1,8 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <AssemblyName>Aetherion.TimberTests</AssemblyName>
-  </PropertyGroup>
-  <ItemGroup><Compile Remove="Probe/**/*.cs"/></ItemGroup>
-  <ItemGroup><ProjectReference Include="../Source/ManaOdysseyResources.csproj" Private="false"/></ItemGroup>
-</Project>

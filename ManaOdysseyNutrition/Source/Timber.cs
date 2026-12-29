@@ -1,3 +1,4 @@
+using Aetherion.ManaOdysseyRebalance.Nutrition;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,11 +19,11 @@ internal static class Timber
         "MO_Spell_Mycelium_TimberHarvest" or
         "MO_Spell_Blossom_TimberHarvest";
 
-    internal static bool AppliesTo(SpellDef spell) => Options.Enabled && IsFamily(spell);
+    internal static bool AppliesTo(SpellDef spell) => Options.TimberActive && IsFamily(spell);
 
     internal static int Yield(SpellContext context)
     {
-        int amount = context.level switch
+        int amount = Options.ScaleTimber ? UtilityAmounts.Goods(context.Power(Options.TimberBase)) : context.level switch
         {
             <= 2 => Options.EarlyYield,
             <= 4 => Options.MidYield,
@@ -76,6 +77,7 @@ public sealed class TimberCooldowns : GameComponent
     public override void ExposeData()
     {
         base.ExposeData();
+        if (Options.OldResources) return;
         Scribe_Collections.Look(ref readyAt, "aetherionTimberReadyAt", LookMode.Value, LookMode.Value);
         if (Scribe.mode == LoadSaveMode.PostLoadInit) readyAt ??= new();
     }
@@ -209,7 +211,7 @@ internal static class TimberWoodPlacement
     private static bool Prefix(SpellEffect_Make __instance, SpellRun run)
     {
         if (!Timber.IsFamily(run.spell) || __instance.thing?.defName != "WoodLog") return true;
-        if (!Options.Enabled)
+        if (!Options.TimberActive)
         {
             Timber.Cooldowns?.ClearReservation(run);
             return true;
@@ -272,7 +274,7 @@ internal static class TimberCastPermission
         if (!Timber.AppliesTo(spell)) return true;
         int left = Timber.Remaining(pawn);
         if (left == 0) return true;
-        why = "Aetherion_MOR_TimberWait".Translate(left.ToStringTicksToPeriod().Named("TIME"));
+        why = "Aetherion_MONutrition_TimberWait".Translate(left.ToStringTicksToPeriod().Named("TIME"));
         __result = false;
         return false;
     }
@@ -285,6 +287,6 @@ internal static class TimberSpellSummary
     {
         if (!Timber.AppliesTo(ctx?.spell)) return;
         __result ??= new();
-        __result.Add("- " + "Aetherion_MOR_TimberYield".Translate(Timber.Yield(ctx).Named("WOOD"), Options.WaitHours.Named("HOURS")));
+        __result.Add("- " + "Aetherion_MONutrition_TimberYield".Translate(Timber.Yield(ctx).Named("WOOD"), Options.WaitHours.Named("HOURS")));
     }
 }

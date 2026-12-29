@@ -2,6 +2,6 @@
   "mod": "RimWorld",
   "packageId": "manaether.aetherion.manaodysseynutrition",
   "status": "experimental",
-  "covers": "Healing Sap restores 10% food at normal rank-one power and scales with spell potency and rank without a per-cast cap. Applies to all four Wood variants and Sproutlings.",
-  "missing": "Requires Harmony, Royalty and Mana Odyssey. No other Aetherion module is required. Leave the optional patient timer off with independent multiplayer clocks. Live testing is pending."
+  "covers": "Spell Balance combines damage, line attacks, timber, salvage, agriculture, mech and infrastructure support, Healing Sap, blood loss and recreation. Update the former Healing Sap package in place.",
+  "missing": "Disable the retired Combat and Resources modules. Requires Harmony, Royalty and Mana Odyssey. Use identical settings on every client. Live multiplayer validation pending."
 }

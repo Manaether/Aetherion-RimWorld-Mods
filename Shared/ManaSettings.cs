@@ -7,10 +7,6 @@ using Verse;
 
 #if AE_Core
 namespace Aetherion.ManaOdysseyRebalance;
-#elif AE_Combat
-namespace Aetherion.ManaOdysseyRebalance.Combat;
-#elif AE_Resources
-namespace Aetherion.ManaOdysseyRebalance.Resources;
 #elif AE_Nutrition
 namespace Aetherion.ManaOdysseyRebalance.Nutrition;
 #elif AE_Colony
@@ -23,6 +19,9 @@ namespace Aetherion.ManaOdysseyRebalance.Colony;
 internal sealed class Rule
 {
     internal readonly string key, unit, parent;
+#if AE_Nutrition
+    internal string section;
+#endif
     internal readonly int min, max, initial;
     internal readonly bool toggle;
     internal int value;
@@ -86,6 +85,9 @@ public abstract class StandaloneMod : Mod
     private readonly int[] running;
     private Vector2 scroll;
     private bool failed;
+#if AE_Nutrition
+    private readonly SpellTabs tabs = new();
+#endif
 
     protected StandaloneMod(ModContentPack pack) : base(pack)
     {
@@ -126,14 +128,30 @@ public abstract class StandaloneMod : Mod
             if (Widgets.ButtonText(new Rect(rect.xMax - 178f, rect.y, 178f, 32f), Label("Reset")))
                 settings.Reset();
 
+#if AE_Nutrition
+            tabs.Draw(ref rect, ref scroll, Label);
+#endif
             var area = new Rect(rect.x, rect.y + 50f, rect.width, rect.height - 50f);
             float width = area.width - 22f;
+#if AE_Nutrition
+            string intro = Label(tabs.Section + "Intro"), help = Label(tabs.Section + "Help"), note = Label("Note");
+            bool Visible(Rule rule) => tabs.Visible(rule, settings.fields);
+#else
             string intro = Label("Intro"), help = Label("Help"), note = Label("Note");
+            bool Visible(Rule rule) => rule.parent == null || settings.fields.Find(f => f.key == rule.parent).value != 0;
+#endif
             float first = Text.CalcHeight(intro, width) + 14f;
             float last = Text.CalcHeight(help, width) + 14f;
             float footer = Text.CalcHeight(note, width) + 10f;
-            bool Visible(Rule rule) => rule.parent == null || settings.fields.Find(f => f.key == rule.parent).value != 0;
-            float Height(Rule rule) => rule.toggle ? Math.Max(38f, Text.CalcHeight(Label(rule.key), width - 58f) + 10f) : 44f;
+            float Height(Rule rule)
+            {
+                if (rule.toggle) return Math.Max(38f, Text.CalcHeight(Label(rule.key), width - 58f) + 10f);
+#if AE_Nutrition
+                return Math.Max(44f, Text.CalcHeight(Label(rule.key), width * .50f - 14f) + 14f);
+#else
+                return 44f;
+#endif
+            }
             float total = first + last + footer + 34f;
             foreach (var field in settings.fields)
                 if (Visible(field)) total += Height(field);
@@ -160,10 +178,10 @@ public abstract class StandaloneMod : Mod
                     {
                         float start = width * .50f;
                         Widgets.Label(new Rect(10f, y + 7f, start - 14f, h), text);
-                        var bar = new Rect(start, y + 6f, width - start - 72f, 32f);
+                        var bar = new Rect(start, y + h / 2 - 16f, width - start - 72f, 32f);
                         field.value = Mathf.RoundToInt(Widgets.HorizontalSlider(bar, field.value,
                             field.min, field.max, middleAlignment: true, roundTo: 1f));
-                        Widgets.Label(new Rect(width - 58f, y + 10f, 56f, 28f), field.value + field.unit);
+                        Widgets.Label(new Rect(width - 58f, y + h / 2 - 12f, 56f, 28f), field.value + field.unit);
                     }
                     y += h;
                 }

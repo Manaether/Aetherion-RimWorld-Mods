@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
-  <Aetherion_MONutrition_Name>Healing Sap</Aetherion_MONutrition_Name>
-  <Aetherion_MONutrition_Intro>Healing Sap restores 10% of the food bar at normal rank-one power by default. Rank and potency, including equipment bonuses, scale the gain without a per-cast cap.</Aetherion_MONutrition_Intro>
-  <Aetherion_MONutrition_Help>Set the base to zero to remove food gain. Turn off scaling for original feeding. Sproutlings inherit the power of their summoning spell.</Aetherion_MONutrition_Help>
+  <Aetherion_MONutrition_Name>Spell Balance</Aetherion_MONutrition_Name>
   <Aetherion_MONutrition_Note>Restart RimWorld after changing these settings. In multiplayer, use the same modules and values on every machine.</Aetherion_MONutrition_Note>
-  <Aetherion_MONutrition_Reset>Restore defaults</Aetherion_MONutrition_Reset>
+  <Aetherion_MONutrition_Reset>Reset all tabs</Aetherion_MONutrition_Reset>
   <Aetherion_MONutrition_Running>Active this session</Aetherion_MONutrition_Running>
   <Aetherion_MONutrition_Inactive>Disabled this session</Aetherion_MONutrition_Inactive>
   <Aetherion_MONutrition_Pending>Changes pending · restart RimWorld</Aetherion_MONutrition_Pending>
   <Aetherion_MONutrition_Failed>Failed to load · check the log</Aetherion_MONutrition_Failed>
-  <Aetherion_MONutrition_Enabled>Enable this mod’s rules</Aetherion_MONutrition_Enabled>
+  <Aetherion_MONutrition_Enabled>Enable Spell Balance on all tabs</Aetherion_MONutrition_Enabled>
   <Aetherion_MONutrition_ScaleFood>Scale Healing Sap food with spell power</Aetherion_MONutrition_ScaleFood>
   <Aetherion_MONutrition_LimitSummons>Limit Sproutling healing to recent injuries</Aetherion_MONutrition_LimitSummons>
   <Aetherion_MONutrition_SummonHeal>Maximum healing per treatment</Aetherion_MONutrition_SummonHeal>
@@ -17,4 +15,57 @@
   <Aetherion_MONutrition_ManualCureOnly>Require a paid manual cast to cure food poisoning</Aetherion_MONutrition_ManualCureOnly>
   <Aetherion_MONutrition_BaseFood>Base food gain</Aetherion_MONutrition_BaseFood>
   <Aetherion_MONutrition_Gain>Food gain · {PERCENT}% of a full bar</Aetherion_MONutrition_Gain>
+  <Aetherion_MONutrition_SapIntro>Healing Sap restores 10% of the food bar at normal rank-one power by default. Rank and potency, including equipment bonuses, scale the gain without a per-cast cap.</Aetherion_MONutrition_SapIntro>
+  <Aetherion_MONutrition_SapHelp>Set the base to zero to remove food gain. Turn off scaling for original feeding. Sproutlings inherit the power of their summoning spell.</Aetherion_MONutrition_SapHelp>
+  <Aetherion_MONutrition_Novice>Novice</Aetherion_MONutrition_Novice>
+  <Aetherion_MONutrition_Adept>Adept</Aetherion_MONutrition_Adept>
+  <Aetherion_MONutrition_Expert>Expert</Aetherion_MONutrition_Expert>
+  <Aetherion_MONutrition_Saint>Saint</Aetherion_MONutrition_Saint>
+  <Aetherion_MONutrition_King>King</Aetherion_MONutrition_King>
+  <Aetherion_MONutrition_Emperor>Emperor</Aetherion_MONutrition_Emperor>
+  <Aetherion_MONutrition_God>God</Aetherion_MONutrition_God>
+  <Aetherion_MONutrition_LimitPierce>Limit Stone Fangs and Crescent Wave pass-throughs</Aetherion_MONutrition_LimitPierce>
+  <Aetherion_MONutrition_LimitBomb>Limit Mana Bomb’s final reach</Aetherion_MONutrition_LimitBomb>
+  <Aetherion_MONutrition_BombReach>Maximum reach in cells</Aetherion_MONutrition_BombReach>
+  <Aetherion_MONutrition_EarlyYield>Wood at levels 1–2</Aetherion_MONutrition_EarlyYield>
+  <Aetherion_MONutrition_MidYield>Wood at levels 3–4</Aetherion_MONutrition_MidYield>
+  <Aetherion_MONutrition_MasterYield>Wood at level 5</Aetherion_MONutrition_MasterYield>
+  <Aetherion_MONutrition_BlossomBonus>Extra wood for Blossom</Aetherion_MONutrition_BlossomBonus>
+  <Aetherion_MONutrition_WaitHours>Wait between harvests in game hours</Aetherion_MONutrition_WaitHours>
+  <Aetherion_MONutrition_TabHarvest>Resources</Aetherion_MONutrition_TabHarvest>
+  <Aetherion_MONutrition_TabFarms>Agriculture</Aetherion_MONutrition_TabFarms>
+  <Aetherion_MONutrition_TabEngineering>Engineering</Aetherion_MONutrition_TabEngineering>
+  <Aetherion_MONutrition_TabSap>Healing Sap</Aetherion_MONutrition_TabSap>
+  <Aetherion_MONutrition_TabCare>Colony care</Aetherion_MONutrition_TabCare>
+  <Aetherion_MONutrition_TabCombat>Combat</Aetherion_MONutrition_TabCombat>
+  <Aetherion_MONutrition_HarvestIntro>Timber Harvest creates wood. Smelt consumes slag for steel. The values below are per cast or per chunk at rank 1 with normal potency.</Aetherion_MONutrition_HarvestIntro>
+  <Aetherion_MONutrition_HarvestHelp>Timber scales with full power. Blossom adds its bonus after rounding. All four variants share one wait per mage. Smelt scales with rank and the square root of potency because the radius also grows.</Aetherion_MONutrition_HarvestHelp>
+  <Aetherion_MONutrition_FarmsIntro>Adjust growth, tree planting and food preservation. The percentages for Ripen and Fast Forward represent fractions of one growth-day per plant.</Aetherion_MONutrition_FarmsIntro>
+  <Aetherion_MONutrition_FarmsHelp>Preserve pauses natural rot. Fast Forward still adds one day of spoilage per pulse and consumes mana throughout the channel. Growth scales with rank and the square root of potency.</Aetherion_MONutrition_FarmsHelp>
+  <Aetherion_MONutrition_EngineeringIntro>Set the base amount per target. Native power, duration and area bonuses still apply. Cooldowns use simulation seconds.</Aetherion_MONutrition_EngineeringIntro>
+  <Aetherion_MONutrition_EngineeringHelp>Charge and Arc Weld pulse twice per second. Clustered targets receive separate pulses. Field Weld ignores permanent damage. Jumpstart requires a mech with an energy need.</Aetherion_MONutrition_EngineeringHelp>
+  <Aetherion_MONutrition_CareIntro>Recreation scales with spell power before tolerance. Mood memories stay unchanged. Blood recovery affects only blood loss. Injury healing and tending keep their normal values.</Aetherion_MONutrition_CareIntro>
+  <Aetherion_MONutrition_CareHelp>A base of 50‰ removes 0.050 blood loss severity before power and healing bonuses. A base of 25‰ removes 0.025. Colony Autocast controls automatic orders separately.</Aetherion_MONutrition_CareHelp>
+  <Aetherion_MONutrition_CombatIntro>Each tier scales native spell damage once. Weapon damage and healing are independent. At 100% the original damage stays intact.</Aetherion_MONutrition_CombatIntro>
+  <Aetherion_MONutrition_CombatHelp>Stone Fangs passes through at most two targets before mastery and eight at mastery. Crescent Wave allows one, two or three as the spell advances. The optional Mana Bomb limit never extends its range.</Aetherion_MONutrition_CombatHelp>
+  <Aetherion_MONutrition_Timber>Rebalance Timber Harvest and all variants</Aetherion_MONutrition_Timber>
+  <Aetherion_MONutrition_ScaleTimber>Scale wood with rank and potency</Aetherion_MONutrition_ScaleTimber>
+  <Aetherion_MONutrition_TimberBase>Base wood per cast</Aetherion_MONutrition_TimberBase>
+  <Aetherion_MONutrition_Smelt>Scale Smelt with rank and potency</Aetherion_MONutrition_Smelt>
+  <Aetherion_MONutrition_SmeltBase>Base steel per slag chunk</Aetherion_MONutrition_SmeltBase>
+  <Aetherion_MONutrition_SapRules>Enable Healing Sap changes</Aetherion_MONutrition_SapRules>
+  <Aetherion_MONutrition_CombatRules>Enable combat changes</Aetherion_MONutrition_CombatRules>
+  <Aetherion_MONutrition_Cheer>Scale Cheer recreation</Aetherion_MONutrition_Cheer>
+  <Aetherion_MONutrition_Firework>Scale Firework recreation</Aetherion_MONutrition_Firework>
+  <Aetherion_MONutrition_CheerBase>Cheer · base recreation</Aetherion_MONutrition_CheerBase>
+  <Aetherion_MONutrition_FireworkBase>Firework · base recreation</Aetherion_MONutrition_FireworkBase>
+  <Aetherion_MONutrition_Stanch>Scale Stanch blood recovery</Aetherion_MONutrition_Stanch>
+  <Aetherion_MONutrition_Mend>Scale Mend blood recovery</Aetherion_MONutrition_Mend>
+  <Aetherion_MONutrition_StanchBase>Stanch · blood loss removed</Aetherion_MONutrition_StanchBase>
+  <Aetherion_MONutrition_MendBase>Mend · blood loss removed</Aetherion_MONutrition_MendBase>
+  <Aetherion_MONutrition_SteelYield>Produces {STEEL} steel per eligible slag chunk.</Aetherion_MONutrition_SteelYield>
+  <Aetherion_MONutrition_BloodGain>Removes up to {AMOUNT} blood loss severity.</Aetherion_MONutrition_BloodGain>
+  <Aetherion_MONutrition_JumpDescription>Transfers magical power to an allied mech with room for more energy.</Aetherion_MONutrition_JumpDescription>
+  <Aetherion_MONutrition_TimberYield>{WOOD} wood per harvest. Wait {HOURS} in-game hours between harvests.</Aetherion_MONutrition_TimberYield>
+  <Aetherion_MONutrition_TimberWait>Next timber harvest in {TIME}.</Aetherion_MONutrition_TimberWait>
 </LanguageData>

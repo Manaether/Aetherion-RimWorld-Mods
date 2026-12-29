@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Aetherion_MONutrition_JumpstartEnabled>Redémarrage et ses variantes</Aetherion_MONutrition_JumpstartEnabled>
+  <Aetherion_MONutrition_JumpstartEnergy>Redémarrage · énergie de base</Aetherion_MONutrition_JumpstartEnergy>
+  <Aetherion_MONutrition_JumpstartCooldown>Redémarrage · recharge de base</Aetherion_MONutrition_JumpstartCooldown>
+  <Aetherion_MONutrition_FieldWeldEnabled>Soudure de terrain et ses variantes</Aetherion_MONutrition_FieldWeldEnabled>
+  <Aetherion_MONutrition_FieldWeldHealing>Soudure de terrain · soin de base</Aetherion_MONutrition_FieldWeldHealing>
+  <Aetherion_MONutrition_FieldWeldCooldown>Soudure de terrain · recharge de base</Aetherion_MONutrition_FieldWeldCooldown>
+  <Aetherion_MONutrition_FieldWeldRecentHours>Soudure de terrain · âge maximal des blessures (heures en jeu)</Aetherion_MONutrition_FieldWeldRecentHours>
+  <Aetherion_MONutrition_ChargeEnabled>Charge électrique et ses variantes</Aetherion_MONutrition_ChargeEnabled>
+  <Aetherion_MONutrition_ChargeEnergy>Charge électrique · énergie de base par impulsion</Aetherion_MONutrition_ChargeEnergy>
+  <Aetherion_MONutrition_ArcWeldEnabled>Soudure à l’arc et ses variantes</Aetherion_MONutrition_ArcWeldEnabled>
+  <Aetherion_MONutrition_ArcWeldRepair>Soudure à l’arc · réparation de base par impulsion</Aetherion_MONutrition_ArcWeldRepair>
+  <Aetherion_MONutrition_MendStoneEnabled>Réparation de la pierre et ses variantes</Aetherion_MONutrition_MendStoneEnabled>
+  <Aetherion_MONutrition_MendStoneRepair>Réparation de la pierre · PV de base</Aetherion_MONutrition_MendStoneRepair>
+  <Aetherion_MONutrition_ReinforceEnabled>Renfort et ses variantes</Aetherion_MONutrition_ReinforceEnabled>
+  <Aetherion_MONutrition_ReinforceWard>Renfort · protection de base</Aetherion_MONutrition_ReinforceWard>
+  <Aetherion_MONutrition_TurnTheVanesEnabled>Vent dans les pales et ses variantes</Aetherion_MONutrition_TurnTheVanesEnabled>
+  <Aetherion_MONutrition_TurnTheVanesDuration>Vent dans les pales · durée de base</Aetherion_MONutrition_TurnTheVanesDuration>
+  <Aetherion_MONutrition_JumpstartSummary>Rend jusqu’à {ENERGY} unités d’énergie à un méca.</Aetherion_MONutrition_JumpstartSummary>
+  <Aetherion_MONutrition_FieldWeldSummary>Répare les blessures non permanentes datant de {HOURS} heures en jeu au plus.</Aetherion_MONutrition_FieldWeldSummary>
+  <Aetherion_MONutrition_ChargeSummary>Chaque impulsion fournit {ENERGY} unités d’énergie à chaque batterie dans un rayon de {RADIUS} cases, avant rendement et limite de capacité.</Aetherion_MONutrition_ChargeSummary>
+  <Aetherion_MONutrition_ArcWeldSummary>Chaque impulsion rend jusqu’à {BUILDING} PV par structure et {MECH} PV par méca dans un rayon de {RADIUS} cases.</Aetherion_MONutrition_ArcWeldSummary>
+  <Aetherion_MONutrition_MendStoneSummary>Rend jusqu’à {HP} PV par objet en pierre compatible dans un rayon de {RADIUS} cases.</Aetherion_MONutrition_MendStoneSummary>
+  <Aetherion_MONutrition_ReinforceSummary>Accorde jusqu’à {POINTS} points de protection par bâtiment pendant {SECONDS} s dans un rayon de {RADIUS} cases.</Aetherion_MONutrition_ReinforceSummary>
+  <Aetherion_MONutrition_TurnTheVanesSummary>Fait tourner à pleine puissance pendant {SECONDS} s chaque éolienne dans un rayon de {RADIUS} cases.</Aetherion_MONutrition_TurnTheVanesSummary>
+</LanguageData>

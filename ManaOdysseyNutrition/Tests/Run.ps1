@@ -22,4 +22,4 @@ $runner = Join-Path $PSScriptRoot 'bin\Release\Aetherion.NutritionTests.dll'
 $paths = @($RimWorldDir,$HarmonyDir,$OdysseyDir)
 if (!$Baseline) { $paths += (Join-Path $root 'Assemblies\Aetherion.ManaOdysseyNutrition.dll') }
 dotnet $runner @paths
-if ($LASTEXITCODE -ne 0) { throw 'Nutrition checks failed.' }
+if ($LASTEXITCODE -ne 0) { throw 'Spell Balance checks failed.' }

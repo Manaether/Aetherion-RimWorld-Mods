@@ -36,12 +36,21 @@ internal static class Program
         }
         else Console.WriteLine("Running against the installed unpatched game assemblies.");
         int failures = 0, checks = 0;
-        NutritionTests.Run((pass, name) =>
+        void Check(bool pass, string name)
         {
             checks++;
             if (!pass) { Console.Error.WriteLine("FAIL " + name); failures++; }
-        });
-        Console.WriteLine($"Nutrition · {checks} checks, {failures} failures.");
+        }
+        var settings = new ModuleSettings();
+        settings.Activate();
+        NutritionTests.Run(Check);
+        UtilityTests.Run(Check);
+        Aetherion.ManaOdysseyRebalance.Resources.TimberTests.Run(Check);
+        EngineeringTests.Run(Check);
+        AgricultureTests.Run(Check);
+        CombatTests.Run(Check);
+        settings.Activate();
+        Console.WriteLine($"Spell Balance · {checks} checks, {failures} failures.");
         return failures == 0 ? 0 : 1;
     }
 }

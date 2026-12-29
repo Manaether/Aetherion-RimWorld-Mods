@@ -1,8 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup>
-    <OutputType>Exe</OutputType>
-    <AssemblyName>Aetherion.CombatTests</AssemblyName>
-  </PropertyGroup>
-  <ItemGroup><Compile Remove="Probe/**/*.cs"/></ItemGroup>
-  <ItemGroup><ProjectReference Include="../Source/ManaOdysseyCombat.csproj" Private="false"/></ItemGroup>
-</Project>

@@ -30,7 +30,7 @@ internal static class SapNutrition
     // SpellContext.Power already combines effective rank and potency, including a summon's inheritance.
     internal static float Amount(float original, SpellContext context)
     {
-        if (!Options.Enabled || !Options.ScaleFood || !HealingSap.Matches(context) || original <= 0f)
+        if (!Options.SapActive || !Options.ScaleFood || !HealingSap.Matches(context) || original <= 0f)
             return original;
         float value = context.Power(Options.BaseFood / 100f);
         return float.IsFinite(value) ? Math.Max(0f, value) : 0f;
@@ -60,7 +60,7 @@ internal static class SapSummary
 {
     private static void Postfix(SpellContext ctx, ref List<string> __result)
     {
-        if (!Options.Enabled || !Options.ScaleFood || !HealingSap.Matches(ctx)) return;
+        if (!Options.SapActive || !Options.ScaleFood || !HealingSap.Matches(ctx)) return;
         var feed = ctx.Cast?.effects?.Find(e => e is SpellEffect_Feed) as SpellEffect_Feed;
         if (feed == null) return;
         __result ??= new();
@@ -93,7 +93,11 @@ internal static class SapHealing
 
     private static void HealOne(SpellEffect_Heal effect, Pawn patient, float points, float factor, SpellRun run)
     {
-        if (!Options.Enabled || !HealingSap.Matches(run))
+        // Use the original per-patient routine on a local copy. Do not change the shared
+        // definition, the HP budget, tending quality or the native healing passive.
+        if (effect.bloodLoss > 0f)
+            effect = UtilityAmounts.ForPatient(effect, run);
+        if (!Options.SapActive || !HealingSap.Matches(run))
         {
             effect.HealOne(patient, points, factor);
             return;

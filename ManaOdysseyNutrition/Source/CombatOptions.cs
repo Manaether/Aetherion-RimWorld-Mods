@@ -1,21 +1,10 @@
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
-using Verse;
 
-[assembly: InternalsVisibleTo("Aetherion.CombatTests")]
+namespace Aetherion.ManaOdysseyRebalance.Nutrition;
 
-namespace Aetherion.ManaOdysseyRebalance.Combat;
-
-public sealed class CombatMod : StandaloneMod
+internal static partial class Options
 {
-    public CombatMod(ModContentPack pack) : base(pack) { }
-}
-
-internal static class Options
-{
-    internal const string Id = "manaether.aetherion.manaodysseycombat";
-    internal const string Prefix = "Aetherion_MOCombat_";
-    internal static bool Enabled { get; set; } = true;
+    internal static bool CombatRules { get; set; } = true;
     internal static int Novice { get; set; } = 100;
     internal static int Adept { get; set; } = 100;
     internal static int Expert { get; set; } = 100;
@@ -27,9 +16,9 @@ internal static class Options
     internal static bool LimitBomb { get; set; } = false;
     internal static int BombReach { get; set; } = 58;
 
-    internal static List<Rule> Create() => new()
+    internal static List<Rule> CombatOptions() => new()
     {
-        new("Enabled", true, v => Enabled = v),
+        new("CombatRules", true, v => CombatRules = v),
         new("Novice", 100, 25, 200, v => Novice = v, "%"),
         new("Adept", 100, 25, 200, v => Adept = v, "%"),
         new("Expert", 100, 25, 200, v => Expert = v, "%"),

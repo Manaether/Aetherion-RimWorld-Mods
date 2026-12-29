@@ -1,3 +1,4 @@
+using Aetherion.ManaOdysseyRebalance.Nutrition;
 using System;
 using ManaOdyssey;
 using Aetherion.ManaOdysseyRebalance.Combat;

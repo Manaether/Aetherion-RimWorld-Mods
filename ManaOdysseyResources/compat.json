@@ -1,7 +1,0 @@
-{
-  "mod": "RimWorld",
-  "packageId": "manaether.aetherion.manaodysseyresources",
-  "status": "experimental",
-  "covers": "Timber Harvest and its variants give a fixed amount per successful cast. Each mage shares one recovery period across the entire family.",
-  "missing": "Requires Harmony, Royalty and Mana Odyssey. No other Aetherion module is required. Multiplayer synchronization and live playtests are pending."
-}

@@ -31,6 +31,7 @@ public static class NutritionTests
             Options.ManualCureOnly = false;
             Options.SummonHeal = 3;
             Options.PatientSeconds = 20;
+            TestUtilitySpells(check);
             TestNutrition(check);
             TestVariants(check);
             TestSummonHealing(check);
@@ -42,6 +43,57 @@ public static class NutritionTests
                 Options.SummonHeal, Options.PatientSeconds, Options.BaseFood) = oldOptions;
             Current.Game = oldGame;
         }
+    }
+
+    private static void TestUtilitySpells(Action<bool, string> check)
+    {
+        var menu = new ModuleSettings();
+        foreach (var key in new[] { "Novice", "TimberBase", "BaseFood", "SmeltBase", "CheerBase", "FireworkBase",
+                     "StanchBase", "MendBase", "RipenDaysPercent", "JumpstartEnergy" })
+            check(menu.fields.Exists(f => f.key == key), "Shared spell settings include " + key);
+
+        foreach (var (id, rank, potency, original, expected) in new[] {
+            ("Love_Cheer", 1, 1f, .15f, .05f), ("Love_Cheer", 5, 2f, .15f, .18f),
+            ("Explosion_Firework", 1, 1f, .25f, .10f), ("Hanabi_Firework", 5, 2f, .25f, .36f),
+            ("Explosion_Firework", 5, 8f, .25f, 1.44f), ("Wood_WorldTree", 5, 2f, .1f, .1f),
+            ("Metal_Smelt", 1, 1f, 12f, 6f), ("Gold_Smelt", 5, 2f, 12f, 15f),
+            ("Rust_Smelt", 5, 4f, 12f, 22f), ("Unrelated_Smelt", 5, 2f, 12f, 12f) })
+        {
+            var ctx = new SpellContext { spell = new SpellDef { defName = "MO_Spell_" + id }, level = rank, potency = potency };
+            bool steel = id.EndsWith("_Smelt", StringComparison.Ordinal);
+            var result = steel ? UtilityAmounts.Steel(original, ctx) : UtilityAmounts.Joy(original, ctx);
+            check(Near(result, expected), id + " scales only the targeted effect at rank " + rank + " potency " + potency);
+        }
+        var old = HediffDefOf.BloodLoss;
+        try
+        {
+            HediffDefOf.BloodLoss = new HediffDef { defName = "BloodLoss" };
+            foreach (var (spell, before, rank, potency, expected) in new[] {
+                ("Blood_Stanch", .10f, 1, 1f, .05f), ("Blood_Stanch", .10f, 5, 2f, .18f),
+                ("Light_Mend", .05f, 1, 1f, .025f), ("Light_Mend", .05f, 5, 2f, .09f),
+                ("Moonlight_Mend", .05f, 5, 2f, .09f), ("Time_Undo", .15f, 5, 2f, .15f) })
+            {
+                var patient = Patient();
+                var loss = new TestBloodLoss { def = HediffDefOf.BloodLoss, pawn = patient, Severity = .7f };
+                patient.health.hediffSet.hediffs.Add(loss);
+                var run = Cast("MO_Spell_" + spell, patient);
+                run.level = rank;
+                run.potency = potency;
+                var wound = Wound(patient, 80f, 0);
+                var heal = new SpellEffect_Heal { bloodLoss = before, amount = 3f, tend = true };
+                heal.Apply(run, new SpellMoment { thing = patient });
+                check(Near(loss.Severity, .7f - expected), spell + " blood loss at rank " + rank);
+                check(Near(wound.Severity, rank == 1 ? 77f : 69.2f) && wound.TendCalls == 1 &&
+                    Near(heal.bloodLoss, before), spell + " preserves original injury healing, tending and shared effect");
+            }
+        }
+        finally { HediffDefOf.BloodLoss = old; }
+    }
+
+    private sealed class TestBloodLoss : Hediff
+    {
+        public override float Severity { get; set; }
+        public override bool TendableNow(bool ignoreTimer = false) => false;
     }
 
     private static void TestNutrition(Action<bool, string> check)

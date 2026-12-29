@@ -1,7 +1,0 @@
-{
-  "mod": "RimWorld",
-  "packageId": "manaether.aetherion.manaodysseycombat",
-  "status": "experimental",
-  "covers": "Set damage by spell tier. 100% keeps the original damage. These sliders scale standard spell damage before armor. Weapons, healing and direct executions are unaffected.",
-  "missing": "Requires Harmony, Royalty and Mana Odyssey. No other Aetherion module is required. Multiplayer synchronization and live playtests are pending."
-}
