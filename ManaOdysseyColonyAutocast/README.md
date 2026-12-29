@@ -1,20 +1,24 @@
 # [Aetherion] Mana Odyssey Rebalance – Colony Autocast
 
-[Français](LISEZ-MOI.md) · Experimental **0.2.0** for RimWorld 1.7 and Mana Odyssey 1.0.5.1
+[Français](LISEZ-MOI.md) · Experimental **0.2.1** for RimWorld 1.7 and Mana Odyssey 1.0.5.1
 
 Extract `ManaOdysseyColonyAutocast` into RimWorld/Mods. Enable Harmony, Core, Royalty and MANA ODYSSEY before this module. No other Aetherion mod is required. Test on a copy of your save.
 
 Open **Options → Mod settings → [Aetherion] MO · Colony Autocast**. Restart RimWorld after changing settings. Restore defaults affects this page alone.
 
-Each profile is off by default. Switches apply to all eligible mages of the player faction, independently of drafted autocast. Only base spells with the reviewed effect layout are eligible. No generated variants, forged spells or charged items. Work Song, Cheer and social effects are outside this version.
+All five profiles start off. You can enable each independently of drafted autocast. Hover over a spell to read its colony rule. Only the reviewed base spells qualify. Generated variants, forged spells and charged items remain manual.
 
-- **Stanch** prioritizes urgent bleeding and downed patients.
-- **Mend** and **Healing Sap** require at least five points of non-permanent injury.
-- **Quicken** looks for stationary research, construction and crafting work underway for at least 180 ticks.
+- **Stanch** prioritizes bleeding that can be tended. It can also restore blood from 10% blood loss.
+- **Mend** tends bleeding even on small wounds. It also treats at least 10% blood loss or five points of eligible injury.
+- **Healing Sap** requires five points of eligible injury. Hunger alone cannot trigger a cast. The separate Healing Sap module controls its food gain.
+- **Quicken** looks for stationary research, construction and crafting work underway for 180 ticks. It skips an existing buff.
+- **Cheer** needs at least two awake, undrafted colonists at 50% recreation or lower without a recent Cheer memory. The caster can count. The native effect can reach other colonists too, so the entire scaled area must pass ownership checks.
 
-Casters must be idle or wandering, awake, undrafted and free of player orders. The search defaults to 12 cells and requires a legal target and line of sight. Automatic support is limited to free colonists of the same faction on the same map. It pauses during active threats. The default reserve is 40% after a routine cast and 15% for urgent Stanch. The native job handles payment and cooldown. Automatic jobs do not award casting points.
+Idle mages can cast while waiting or wandering. They leave active jobs, queued orders, carried items and combat alone. The search defaults to 12 cells. The routine mana reserve is 40% after payment. Only Stanch on active bleeding can use the 15% emergency threshold. The native job pays mana and starts cooldowns. Automatic jobs earn no casting points. Eligibility is checked again before payment and for delayed effects.
 
-The Healing Sap module is independent. Without it, automatic Sap keeps the original food and cure effects. For a first test, enable just Stanch and Quicken. Keep colony profiles off in live multiplayer until the separate host and ownership checks are validated.
+The [SmartAutoCast Workshop description](https://steamcommunity.com/sharedfiles/filedetails/?id=3856532344) inspired the healing priorities, spell explanations and recreation support. Use one peaceful autocast system at a time to avoid competing decisions. We have not tested running both together.
+
+For ColonyTogether, pair with **MPCompat Mana Odyssey OwnClocks 1.3.2** on every seat before testing. The optional bridge checks host authority and requires matching positive colony owners, including all of Cheer’s possible recipients. Manual allied orders still use the separate Care rules. Without the bridge, the mod can only check faction membership.
 
 ## Multiplayer and development
 

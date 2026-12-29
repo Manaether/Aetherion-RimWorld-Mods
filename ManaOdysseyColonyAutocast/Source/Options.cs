@@ -20,6 +20,7 @@ internal static class Options
     internal static bool Mend { get; set; } = false;
     internal static bool HealingSap { get; set; } = false;
     internal static bool Quicken { get; set; } = false;
+    internal static bool Cheer { get; set; } = false;
     internal static int ReservePercent { get; set; } = 40;
     internal static int EmergencyPercent { get; set; } = 15;
     internal static int Radius { get; set; } = 12;
@@ -31,6 +32,7 @@ internal static class Options
         new("Mend", false, v => Mend = v),
         new("HealingSap", false, v => HealingSap = v),
         new("Quicken", false, v => Quicken = v),
+        new("Cheer", false, v => Cheer = v),
         new("ReservePercent", 40, 0, 95, v => ReservePercent = v, "%"),
         new("EmergencyPercent", 15, 0, 95, v => EmergencyPercent = v, "%"),
         new("Radius", 12, 3, 25, v => Radius = v),

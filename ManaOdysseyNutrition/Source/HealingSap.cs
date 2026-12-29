@@ -14,7 +14,7 @@ namespace Aetherion.ManaOdysseyRebalance.Nutrition;
 
 internal static class HealingSap
 {
-    internal static bool Matches(SpellRun run) => run?.spell?.defName is
+    internal static bool Matches(SpellContext run) => run?.spell?.defName is
         "MO_Spell_Wood_HealingSap" or "MO_Spell_PetrifiedWood_HealingSap" or
         "MO_Spell_Mycelium_HealingSap" or "MO_Spell_Blossom_HealingSap";
 
@@ -27,7 +27,46 @@ internal static class HealingSap
 [HarmonyPatch(typeof(SpellEffect_Feed), nameof(SpellEffect_Feed.Apply))]
 internal static class SapNutrition
 {
-    private static bool Prefix(SpellRun run) => !(Options.Enabled && Options.RemoveFood && HealingSap.Matches(run));
+    // SpellContext.Power already combines effective rank and potency, including a summon's inheritance.
+    internal static float Amount(float original, SpellContext context)
+    {
+        if (!Options.Enabled || !Options.ScaleFood || !HealingSap.Matches(context) || original <= 0f)
+            return original;
+        float value = context.Power(Options.BaseFood / 100f);
+        return float.IsFinite(value) ? Math.Max(0f, value) : 0f;
+    }
+
+    // Replace the amount read by this invocation only. The original effect still chooses
+    // its recipients and clamps their food bars, without mutating the shared definition.
+    private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+    {
+        var nutrition = AccessTools.Field(typeof(SpellEffect_Feed), nameof(SpellEffect_Feed.nutrition));
+        var amount = AccessTools.Method(typeof(SapNutrition), nameof(Amount));
+        int matches = 0;
+        foreach (var instruction in instructions)
+        {
+            yield return instruction;
+            if (instruction.opcode != OpCodes.Ldfld || !Equals(instruction.operand, nutrition)) continue;
+            matches++;
+            yield return new CodeInstruction(OpCodes.Ldarg_1);
+            yield return new CodeInstruction(OpCodes.Call, amount);
+        }
+        if (matches != 1) throw new InvalidOperationException("Unexpected Mana Odyssey nutrition implementation.");
+    }
+}
+
+[HarmonyPatch(typeof(SpellSummary), nameof(SpellSummary.Lines))]
+internal static class SapSummary
+{
+    private static void Postfix(SpellContext ctx, ref List<string> __result)
+    {
+        if (!Options.Enabled || !Options.ScaleFood || !HealingSap.Matches(ctx)) return;
+        var feed = ctx.Cast?.effects?.Find(e => e is SpellEffect_Feed) as SpellEffect_Feed;
+        if (feed == null) return;
+        __result ??= new();
+        string percent = (SapNutrition.Amount(feed.nutrition, ctx) * 100f).ToString("0.#");
+        __result.Add("- " + "Aetherion_MONutrition_Gain".Translate(percent.Named("PERCENT")));
+    }
 }
 
 [HarmonyPatch(typeof(SpellEffect_Heal), nameof(SpellEffect_Heal.Apply))]

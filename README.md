@@ -8,8 +8,8 @@ Standalone RimWorld mods by Manaether. Each top-level mod folder contains a read
 | [Mana Odyssey · Core Mastery 0.2.0](ManaOdysseyRebalance/README.md) | 1.7 | Harmony, Royalty and Mana Odyssey 1.0.5.1. | [English](ManaOdysseyRebalance/README.md) · [Français](ManaOdysseyRebalance/LISEZ-MOI.md) |
 | [Mana Odyssey · Combat 0.2.0](ManaOdysseyCombat/README.md) | 1.7 | Harmony, Royalty and Mana Odyssey 1.0.5.1. | [English](ManaOdysseyCombat/README.md) · [Français](ManaOdysseyCombat/LISEZ-MOI.md) |
 | [Mana Odyssey · Resources 0.2.0](ManaOdysseyResources/README.md) | 1.7 | Harmony, Royalty and Mana Odyssey 1.0.5.1. | [English](ManaOdysseyResources/README.md) · [Français](ManaOdysseyResources/LISEZ-MOI.md) |
-| [Mana Odyssey · Healing Sap 0.2.0](ManaOdysseyNutrition/README.md) | 1.7 | Harmony, Royalty and Mana Odyssey 1.0.5.1. | [English](ManaOdysseyNutrition/README.md) · [Français](ManaOdysseyNutrition/LISEZ-MOI.md) |
-| [Mana Odyssey · Colony Autocast 0.2.0](ManaOdysseyColonyAutocast/README.md) | 1.7 | Harmony, Royalty and Mana Odyssey 1.0.5.1. | [English](ManaOdysseyColonyAutocast/README.md) · [Français](ManaOdysseyColonyAutocast/LISEZ-MOI.md) |
+| [Mana Odyssey · Healing Sap 0.2.1](ManaOdysseyNutrition/README.md) | 1.7 | Harmony, Royalty and Mana Odyssey 1.0.5.1. | [English](ManaOdysseyNutrition/README.md) · [Français](ManaOdysseyNutrition/LISEZ-MOI.md) |
+| [Mana Odyssey · Colony Autocast 0.2.1](ManaOdysseyColonyAutocast/README.md) | 1.7 | Harmony, Royalty and Mana Odyssey 1.0.5.1. | [English](ManaOdysseyColonyAutocast/README.md) · [Français](ManaOdysseyColonyAutocast/LISEZ-MOI.md) |
 
 ## Installation
 

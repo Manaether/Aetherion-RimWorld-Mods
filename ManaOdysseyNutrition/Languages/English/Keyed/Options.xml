@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <Aetherion_MONutrition_Name>Healing Sap</Aetherion_MONutrition_Name>
-  <Aetherion_MONutrition_Intro>Choose which effects of Healing Sap to keep. The food setting applies to direct casts, Sproutlings and divergent Wood variants.</Aetherion_MONutrition_Intro>
-  <Aetherion_MONutrition_Help>The optional summon limit shares the wait across healers. Direct healing keeps Mana Odyssey’s original scaling.</Aetherion_MONutrition_Help>
+  <Aetherion_MONutrition_Intro>Healing Sap restores 10% of the food bar at normal rank-one power by default. Rank and potency, including equipment bonuses, scale the gain without a per-cast cap.</Aetherion_MONutrition_Intro>
+  <Aetherion_MONutrition_Help>Set the base to zero to remove food gain. Turn off scaling for original feeding. Sproutlings inherit the power of their summoning spell.</Aetherion_MONutrition_Help>
   <Aetherion_MONutrition_Note>Restart RimWorld after changing these settings. In multiplayer, use the same modules and values on every machine.</Aetherion_MONutrition_Note>
   <Aetherion_MONutrition_Reset>Restore defaults</Aetherion_MONutrition_Reset>
   <Aetherion_MONutrition_Running>Active this session</Aetherion_MONutrition_Running>
@@ -10,9 +10,11 @@
   <Aetherion_MONutrition_Pending>Changes pending · restart RimWorld</Aetherion_MONutrition_Pending>
   <Aetherion_MONutrition_Failed>Failed to load · check the log</Aetherion_MONutrition_Failed>
   <Aetherion_MONutrition_Enabled>Enable this mod’s rules</Aetherion_MONutrition_Enabled>
-  <Aetherion_MONutrition_RemoveFood>Remove food gain from Healing Sap</Aetherion_MONutrition_RemoveFood>
+  <Aetherion_MONutrition_ScaleFood>Scale Healing Sap food with spell power</Aetherion_MONutrition_ScaleFood>
   <Aetherion_MONutrition_LimitSummons>Limit Sproutling healing to recent injuries</Aetherion_MONutrition_LimitSummons>
   <Aetherion_MONutrition_SummonHeal>Maximum healing per treatment</Aetherion_MONutrition_SummonHeal>
   <Aetherion_MONutrition_PatientSeconds>Wait per patient in simulation seconds</Aetherion_MONutrition_PatientSeconds>
   <Aetherion_MONutrition_ManualCureOnly>Require a paid manual cast to cure food poisoning</Aetherion_MONutrition_ManualCureOnly>
+  <Aetherion_MONutrition_BaseFood>Base food gain</Aetherion_MONutrition_BaseFood>
+  <Aetherion_MONutrition_Gain>Food gain · {PERCENT}% of a full bar</Aetherion_MONutrition_Gain>
 </LanguageData>

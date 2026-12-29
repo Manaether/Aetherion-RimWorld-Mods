@@ -17,13 +17,16 @@ public static class NutritionTests
 
     public static void Run(Action<bool, string> check)
     {
-        var oldOptions = (Options.Enabled, Options.RemoveFood, Options.LimitSummons, Options.ManualCureOnly,
-            Options.SummonHeal, Options.PatientSeconds);
+        var oldOptions = (Options.Enabled, Options.ScaleFood, Options.LimitSummons, Options.ManualCureOnly,
+            Options.SummonHeal, Options.PatientSeconds, Options.BaseFood);
         Game oldGame = Current.Game;
         try
         {
             Options.Enabled = true;
-            Options.RemoveFood = true;
+            check(Options.ScaleFood && Options.BaseFood == 10,
+                "Default nutrition scales from 10% with spell power");
+            Options.ScaleFood = true;
+            Options.BaseFood = 10;
             Options.LimitSummons = false;
             Options.ManualCureOnly = false;
             Options.SummonHeal = 3;
@@ -35,8 +38,8 @@ public static class NutritionTests
         }
         finally
         {
-            (Options.Enabled, Options.RemoveFood, Options.LimitSummons, Options.ManualCureOnly,
-                Options.SummonHeal, Options.PatientSeconds) = oldOptions;
+            (Options.Enabled, Options.ScaleFood, Options.LimitSummons, Options.ManualCureOnly,
+                Options.SummonHeal, Options.PatientSeconds, Options.BaseFood) = oldOptions;
             Current.Game = oldGame;
         }
     }
@@ -51,19 +54,49 @@ public static class NutritionTests
         var direct = Cast(Sap, patient);
         var drop = new SpellMoment { thing = patient };
 
+        foreach (bool summoned in new[] { false, true })
+        {
+            direct.source = summoned ? new Pawn { kindDef = new PawnKindDef { defName = Sproutling } } : null;
+            foreach (int rank in new[] { 1, 2, 3, 4, 5 })
+            {
+                direct.level = rank;
+                foreach (float power in new[] { .5f, 1f, 1.5f, 2f, 5f })
+                {
+                    direct.potency = power;
+                    direct.damage = 10f;
+                    food.CurLevelPercentage = .05f;
+                    feed.Apply(direct, drop);
+                    float expected = .10f * power * (1f + .2f * (rank - 1));
+                    check(Near(food.CurLevelPercentage, .05f + expected),
+                        $"Native power applied once, rank {rank}, potency {power}, summon {summoned}");
+                }
+            }
+        }
+        check(Near(feed.nutrition, .9f), "Shared native effect remains unchanged");
+        food.CurLevelPercentage = .96f;
         feed.Apply(direct, drop);
-        check(Near(food.CurLevelPercentage, .05f), "default disables mana caster Healing Sap nutrition");
-        direct.source = new Pawn { kindDef = new PawnKindDef { defName = Sproutling } };
+        check(Near(food.CurLevelPercentage, 1f), "Stop at a full stomach");
+        Options.BaseFood = 0;
+        food.CurLevelPercentage = .05f;
         feed.Apply(direct, drop);
-        check(Near(food.CurLevelPercentage, .05f), "default disables a saved Sproutling spell's nutrition");
+        check(Near(food.CurLevelPercentage, .05f), "Zero base opts out of food");
+        Options.BaseFood = 10;
+        direct.level = 5;
+        direct.potency = 2f;
+        feed.Apply(direct, drop);
+        check(Near(food.CurLevelPercentage, .41f), "Rank five at double potency restores 36 percentage points");
+        direct.potency = 10f;
+        check(Near(SapNutrition.Amount(.9f, direct), 1.8f), "No rebalance ceiling, even above a full bar");
+        feed.Apply(direct, drop);
+        check(Near(food.CurLevelPercentage, 1f), "The original Feed effect stops overflow");
 
         food.CurLevelPercentage = .05f;
-        Options.RemoveFood = false;
+        Options.ScaleFood = false;
         feed.Apply(direct, drop);
         check(Near(food.CurLevelPercentage, .95f), "food option restores native nutrition on the same spell instance");
 
         food.CurLevelPercentage = .05f;
-        Options.RemoveFood = true;
+        Options.ScaleFood = true;
         feed.Apply(Cast("MO_Spell_Other_Feed", patient), drop);
         check(Near(food.CurLevelPercentage, .95f), "unrelated spells continue providing nutrition");
 
@@ -91,7 +124,7 @@ public static class NutritionTests
             var run = Cast("MO_Spell_" + name + "_HealingSap", patient, source);
             feed.Apply(run, new SpellMoment());
             heal.Apply(run, new SpellMoment());
-            check(Near(patient.needs.food.CurLevelPercentage, .05f), name + " Healing Sap cannot restore nutrition");
+            check(Near(patient.needs.food.CurLevelPercentage, .15f), name + " Healing Sap grants scaled nutrition");
             check(Near(injury.Severity, 7f), name + " Sproutling's variant spell is eligible for the shared cap");
         }
         Options.LimitSummons = false;

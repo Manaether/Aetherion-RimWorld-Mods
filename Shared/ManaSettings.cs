@@ -26,6 +26,7 @@ internal sealed class Rule
     internal readonly int min, max, initial;
     internal readonly bool toggle;
     internal int value;
+    internal string SaveKey { get; init; }
     internal readonly Action<int> publish;
 
     internal Rule(string key, int initial, int min, int max, Action<int> publish, string unit = "", string parent = null)
@@ -47,12 +48,12 @@ internal sealed class Rule
         if (toggle)
         {
             bool yes = value > 0;
-            Scribe_Values.Look(ref yes, key, initial > 0);
+            Scribe_Values.Look(ref yes, SaveKey ?? key, initial > 0);
             value = yes ? 1 : 0;
         }
         else
         {
-            Scribe_Values.Look(ref value, key, initial);
+            Scribe_Values.Look(ref value, SaveKey ?? key, initial);
             value = Math.Clamp(value, min, max);
         }
     }
@@ -96,7 +97,8 @@ public abstract class StandaloneMod : Mod
         try
         {
             harmony.PatchAll(typeof(StandaloneMod).Assembly);
-            Log.Message("[Aetherion] " + Options.Id + " 0.2.0 active.");
+            var version = typeof(StandaloneMod).Assembly.GetName().Version;
+            Log.Message($"[Aetherion] {Options.Id} {version.ToString(3)} active.");
         }
         catch (Exception ex)
         {

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <Aetherion_MONutrition_Name>Sève curative</Aetherion_MONutrition_Name>
-  <Aetherion_MONutrition_Intro>Choisissez les effets de Healing Sap. Le réglage de nourriture concerne les sorts directs, les Sproutlings et les variantes du bois.</Aetherion_MONutrition_Intro>
-  <Aetherion_MONutrition_Help>Avec la limite facultative, les invocations partagent le délai par patient. Les soins directs gardent la progression de Mana Odyssey.</Aetherion_MONutrition_Help>
+  <Aetherion_MONutrition_Intro>Par défaut, Healing Sap remplit 10 % de la barre de nourriture au rang 1 à puissance normale. Le rang et la puissance, équipement compris, augmentent ce gain sans plafond par sort.</Aetherion_MONutrition_Intro>
+  <Aetherion_MONutrition_Help>Réglez la base à zéro pour supprimer le gain. Désactivez la modulation pour retrouver l’effet d’origine. Les Sproutlings héritent de la puissance du sort d’invocation.</Aetherion_MONutrition_Help>
   <Aetherion_MONutrition_Note>Redémarrez RimWorld après modification. En multijoueur, utilisez les mêmes modules et valeurs sur chaque machine.</Aetherion_MONutrition_Note>
   <Aetherion_MONutrition_Reset>Valeurs par défaut</Aetherion_MONutrition_Reset>
   <Aetherion_MONutrition_Running>Actif pour cette session</Aetherion_MONutrition_Running>
@@ -10,9 +10,11 @@
   <Aetherion_MONutrition_Pending>Modifications en attente · redémarrez RimWorld</Aetherion_MONutrition_Pending>
   <Aetherion_MONutrition_Failed>Échec du chargement · consultez le journal</Aetherion_MONutrition_Failed>
   <Aetherion_MONutrition_Enabled>Activer les règles de ce mod</Aetherion_MONutrition_Enabled>
-  <Aetherion_MONutrition_RemoveFood>Supprimer le gain de nourriture de Healing Sap</Aetherion_MONutrition_RemoveFood>
+  <Aetherion_MONutrition_ScaleFood>Moduler l’apport alimentaire selon la puissance du sort</Aetherion_MONutrition_ScaleFood>
   <Aetherion_MONutrition_LimitSummons>Limiter le soin du Sproutling aux blessures récentes</Aetherion_MONutrition_LimitSummons>
   <Aetherion_MONutrition_SummonHeal>Soin maximal par traitement</Aetherion_MONutrition_SummonHeal>
   <Aetherion_MONutrition_PatientSeconds>Délai par patient en secondes de simulation</Aetherion_MONutrition_PatientSeconds>
   <Aetherion_MONutrition_ManualCureOnly>Exiger un lancer manuel payé pour guérir une intoxication</Aetherion_MONutrition_ManualCureOnly>
+  <Aetherion_MONutrition_BaseFood>Gain de nourriture de base</Aetherion_MONutrition_BaseFood>
+  <Aetherion_MONutrition_Gain>Nourriture gagnée · {PERCENT} % de la barre</Aetherion_MONutrition_Gain>
 </LanguageData>

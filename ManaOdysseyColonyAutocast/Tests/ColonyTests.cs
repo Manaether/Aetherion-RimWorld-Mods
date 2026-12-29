@@ -1,4 +1,7 @@
 using System;
+using System.IO;
+using System.Linq;
+using System.Xml.Linq;
 using ManaOdyssey;
 using Verse.AI;
 using Aetherion.ManaOdysseyRebalance.Colony;
@@ -18,7 +21,7 @@ public static class ColonyTests
         var registered = (System.Runtime.CompilerServices.ConditionalWeakTable<SpellContext, object>)
             HarmonyLib.AccessTools.Field(typeof(ColonyCasting), "Automatic").GetValue(null);
         var map = (Verse.Map)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(Verse.Map));
-        foreach (var mark in new[] { "mend", "drop" })
+        foreach (var mark in new[] { "mend", "drop", "cheer" })
         {
             var effect = new ImpactProbe { on = mark };
             var spell = new SpellDef { steps = [], cast = new SpellCast { effects = [effect] } };
@@ -32,14 +35,54 @@ public static class ColonyTests
         }
     }
 
-    public static void Run(Action<bool, string> check)
+    // Populate the native types from the real XML fields consumed by Profile.
+    // Def cross-references only need their stable names in this isolated fixture.
+    private static void InstalledSpells(string root, Action<bool, string> check)
     {
-        var before = (Options.Enabled, Options.Stanch, Options.Mend, Options.HealingSap, Options.Quicken,
+        var spells = Directory.EnumerateFiles(Path.Combine(root, "Defs", "Spells"), "*.xml", SearchOption.AllDirectories)
+            .SelectMany(file => XDocument.Load(file).Root.Elements())
+            .Where(s => RuleKey((string)s.Element("defName")) != null).ToList();
+        check(spells.Count == 5, "All five native colony spell definitions present");
+        foreach (var node in spells)
+        {
+            var cast = node.Element("cast");
+            var spell = new SpellDef { defName = (string)node.Element("defName"),
+                cast = new SpellCast { aim = Enum.Parse<SpellAim>((string)cast.Element("aim")), effects = [] } };
+            if (cast.Element("who") is { } who) spell.cast.who = Enum.Parse<SpellWho>(who.Value);
+            foreach (var action in cast.Element("effects").Elements())
+            {
+                var type = typeof(SpellEffect).Assembly.GetType((string)action.Attribute("Class"), true);
+                var effect = (SpellEffect)Activator.CreateInstance(type);
+                foreach (var field in action.Elements())
+                {
+                    var member = type.GetField(field.Name.LocalName);
+                    if (member == null) continue;
+                    var ft = member.FieldType;
+                    if (ft == typeof(bool)) member.SetValue(effect, (bool)field);
+                    if (ft == typeof(float)) member.SetValue(effect, (float)field);
+                    if (ft == typeof(string)) member.SetValue(effect, field.Value);
+                    if (ft.IsEnum) member.SetValue(effect, Enum.Parse(ft, field.Value));
+                    if (typeof(Verse.Def).IsAssignableFrom(ft))
+                    {
+                        var def = (Verse.Def)Activator.CreateInstance(ft);
+                        def.defName = field.Value;
+                        member.SetValue(effect, def);
+                    }
+                }
+                spell.cast.effects.Add(effect);
+            }
+            check(Profile(spell).ToString() == RuleKey(spell.defName), "Native profile " + spell.defName);
+        }
+    }
+
+    public static void Run(string root, Action<bool, string> check)
+    {
+        var before = (Options.Enabled, Options.Stanch, Options.Mend, Options.HealingSap, Options.Quicken, Options.Cheer,
             Options.ReservePercent, Options.EmergencyPercent);
         try
         {
             Options.Enabled = true;
-            Options.Stanch = Options.Mend = Options.HealingSap = Options.Quicken = false;
+            Options.Stanch = Options.Mend = Options.HealingSap = Options.Quicken = Options.Cheer = false;
             Options.ReservePercent = 40;
             Options.EmergencyPercent = 15;
 
@@ -49,6 +92,8 @@ public static class ColonyTests
                 { aim = SpellAim.Thing, who = SpellWho.Allies, effects = [heal] } };
             check(Profile(spell) == Aid.None, "Colony settings off leave native combat choices alone");
             Options.Mend = true;
+            check(Profile(spell) == Aid.None, "An immediate Mend cannot evade the delayed impact check");
+            heal.on = "mend";
             check(Profile(spell) == Aid.Mend, "Mend can be enabled by itself");
             spell.cast.melee = true;
             check(Profile(spell) == Aid.None, "Never walk into range");
@@ -60,12 +105,16 @@ public static class ColonyTests
             check(Profile(spell) == Aid.None, "Reject a patched area heal");
             heal.radius = 0;
             spell.defName = "MO_Spell_Wood_HealingSap";
-            spell.cast.effects = [new SpellEffect_Feed(), heal];
+            heal.on = "drop";
+            heal.tend = false;
+            spell.cast.effects = [new SpellEffect_Feed { on = "drop" }, heal];
             check(Profile(spell) == Aid.None, "Mend does not enable Healing Sap");
             Options.HealingSap = true;
             check(Profile(spell) == Aid.HealingSap, "Healing Sap supports a meal alongside healing");
             spell.defName = "MO_Spell_Blood_Stanch";
             var buff = new SpellEffect_Hediff { hediff = new() { defName = "MO_Blood_Sealed" } };
+            heal.on = null;
+            heal.tend = true;
             spell.cast.effects = [heal, buff];
             Options.Stanch = true;
             check(Profile(spell) == Aid.Stanch, "Stanch supports the blood seal");
@@ -98,12 +147,40 @@ public static class ColonyTests
             check(Need(Aid.Quicken, 0, 0, false, false) == 0 && Need(Aid.Quicken, 0, 0, true, true) == 0,
                 "No Quicken on idle or already quickened targets");
             check(Need(Aid.HealingSap, 0, 4.99f, false, false) == 0 &&
-                  Need(Aid.Mend, .2f, 4, false, false) == 0, "Five recoverable HP required for recovery spells");
+                  Need(Aid.Mend, 0, 4, false, false) == 0, "Five recoverable HP required for recovery spells");
             check(!Affordable(Aid.Mend, 25, 100, 10, true), "Only Stanch may consume emergency funds");
             check(Need(Aid.Stanch, .2f, 0, false, false) > Need(Aid.Mend, .2f, 8, false, false), "Stanch outranks routine recovery");
             check(Working(new Job { def = new() { defName = "DoBill" }, startTick = 0,
                 bill = (RimWorld.Bill_Production)System.Runtime.CompilerServices.RuntimeHelpers.GetUninitializedObject(typeof(RimWorld.Bill_Production)) },
                 900, false) == false, "Unknown bills cannot trigger Quicken");
+            check(Need(Aid.Mend, .2f, 4, false, false) > Need(Aid.Mend, 0, 9, false, false),
+                "Mend can tend a small bleeding wound before routine healing");
+            check(Need(Aid.Mend, 0, 0, false, false, .12f) > 0 &&
+                Need(Aid.Mend, 0, 0, false, false, .09f) == 0, "Significant treatable blood loss qualifies");
+            check(Need(Aid.HealingSap, 0, 0, false, false, .3f) == 0, "Sap cannot replace lost blood");
+            check(Need(Aid.Stanch, 0, 0, false, false, .2f) > 0, "Stanch can restore missing blood");
+            check(!EligibleWound(90, 1, false) && EligibleWound(60, 1, false) &&
+                !EligibleWound(0, 0, true) && EligibleWound(50000, 0, false), "Native injury age and scar rules");
+            check(!WantsCheer(.51f, false, true) && !WantsCheer(.1f, true, true) &&
+                !WantsCheer(.3f, false, false) && WantsCheer(.5f, false, true), "Cheer checks need, memory and wakefulness");
+            check(!GroupReady(1, false) && GroupReady(2, false) && !GroupReady(3, true),
+                "Cheer needs two eligible listeners and no overlapping cast");
+            var song = new SpellEffect_Thought { thought = new() { defName = "MO_Love_Cheered" },
+                at = SpellAnchor.Caster, on = "cheer", radius = 8, joy = .15f };
+            var cheer = new SpellDef { defName = "MO_Spell_Love_Cheer",
+                cast = new SpellCast { aim = SpellAim.Self, effects = [song] } };
+            check(Profile(cheer) == Aid.None, "Cheer is opt-in");
+            Options.Cheer = true;
+            check(Profile(cheer) == Aid.Cheer, "Recognize native Cheer");
+            InstalledSpells(root, check);
+            song.on = "cast";
+            check(Profile(cheer) == Aid.None, "Unreviewed immediate Cheer cannot bypass the audience recheck");
+            song.on = "cheer";
+            song.radius = 30;
+            check(Profile(cheer) == Aid.None, "An expanded area does not inherit approval");
+            song.radius = 8;
+            cheer.cast.effects.Add(heal);
+            check(Profile(cheer) == Aid.None, "Mixed effects cannot opt in");
             var close = new Rank(3, 0.3f, 4, Aid.Mend, 9, 10);
             check(close.CompareTo(new Rank(3, 0.3f, 4, Aid.Mend, 16, 5)) > 0, "Nearer equally hurt patient comes first");
             check(close.CompareTo(new Rank(3, 0.3f, 4, Aid.Mend, 9, 11)) > 0, "Equal targets resolve by stable pawn ID");
@@ -131,7 +208,7 @@ public static class ColonyTests
         }
         finally
         {
-            (Options.Enabled, Options.Stanch, Options.Mend, Options.HealingSap, Options.Quicken,
+            (Options.Enabled, Options.Stanch, Options.Mend, Options.HealingSap, Options.Quicken, Options.Cheer,
                 Options.ReservePercent, Options.EmergencyPercent) = before;
         }
     }

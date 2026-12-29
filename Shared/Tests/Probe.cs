@@ -57,8 +57,8 @@ internal static class Probe
                 "CoreMod" => new Dictionary<string, int> { ["Enabled"] = 0 },
                 "CombatMod" => new Dictionary<string, int> { ["Novice"] = 73, ["LimitBomb"] = 1 },
                 "ResourcesMod" => new Dictionary<string, int> { ["EarlyYield"] = 11 },
-                "NutritionMod" => new Dictionary<string, int> { ["RemoveFood"] = 0, ["LimitSummons"] = 1 },
-                "ColonyMod" => new Dictionary<string, int> { ["Stanch"] = 1, ["Mend"] = 1, ["HealingSap"] = 1, ["Quicken"] = 1 },
+                "NutritionMod" => new Dictionary<string, int> { ["ScaleFood"] = 0, ["BaseFood"] = 7, ["LimitSummons"] = 1 },
+                "ColonyMod" => new Dictionary<string, int> { ["Stanch"] = 1, ["Mend"] = 1, ["HealingSap"] = 1, ["Quicken"] = 1, ["Cheer"] = 1 },
                 _ => throw new Exception(type.Name)
             };
             bool enabled = !Reload || type.Name != "CoreMod";
@@ -84,7 +84,7 @@ internal static class Probe
             {
                 var colony = type.Assembly.GetType(type.Namespace + ".ColonyCasting", true);
                 var get = AccessTools.Method(colony, "Profile");
-                foreach (var name in new[] { "Blood_Stanch", "Light_Mend", "Wood_HealingSap", "Time_Quicken" })
+                foreach (var name in new[] { "Blood_Stanch", "Light_Mend", "Wood_HealingSap", "Time_Quicken", "Love_Cheer" })
                 {
                     var spell = DefDatabase<SpellDef>.GetNamed("MO_Spell_" + name);
                     Check(get.Invoke(null, new object[] { spell }).ToString() != "None", "eligible native profile " + name);

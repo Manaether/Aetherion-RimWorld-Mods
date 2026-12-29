@@ -35,7 +35,7 @@ internal static class Program
         }
         else Console.WriteLine("Running against the installed unpatched game assemblies.");
         int failures = 0, checks = 0;
-        ColonyTests.Run((pass, name) =>
+        ColonyTests.Run(args[2], (pass, name) =>
         {
             checks++;
             if (!pass) { Console.Error.WriteLine("FAIL " + name); failures++; }
