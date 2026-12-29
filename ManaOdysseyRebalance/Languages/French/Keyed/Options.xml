@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Aetherion_MOCore_Name>Maîtrise du noyau</Aetherion_MOCore_Name>
+  <Aetherion_MOCore_Intro>Les niveaux acquis restent enregistrés. Le noyau permanent fixe le niveau utilisable et le prochain achat. Les seuils plus stricts de Mana Odyssey restent actifs.</Aetherion_MOCore_Intro>
+  <Aetherion_MOCore_Help>Avec les deux seuils actifs, le rang novice suit les noyaux noir, rouge et orange. Chaque rang décale ces seuils d’une couleur. Empereur utilise les stades 15, 16 et 17. Au stade 17, tous les niveaux divins sont accessibles.</Aetherion_MOCore_Help>
+  <Aetherion_MOCore_Note>Redémarrez RimWorld après modification. En multijoueur, utilisez les mêmes modules et valeurs sur chaque machine.</Aetherion_MOCore_Note>
+  <Aetherion_MOCore_Reset>Valeurs par défaut</Aetherion_MOCore_Reset>
+  <Aetherion_MOCore_Running>Actif pour cette session</Aetherion_MOCore_Running>
+  <Aetherion_MOCore_Inactive>Désactivé pour cette session</Aetherion_MOCore_Inactive>
+  <Aetherion_MOCore_Pending>Modifications en attente · redémarrez RimWorld</Aetherion_MOCore_Pending>
+  <Aetherion_MOCore_Failed>Échec du chargement · consultez le journal</Aetherion_MOCore_Failed>
+  <Aetherion_MOCore_Enabled>Activer les règles de ce mod</Aetherion_MOCore_Enabled>
+  <Aetherion_MOCore_Middle>Exiger une progression pour les niveaux 3 et 4</Aetherion_MOCore_Middle>
+  <Aetherion_MOCore_Mastery>Exiger le dernier palier de maîtrise au niveau 5</Aetherion_MOCore_Mastery>
+  <Aetherion_MOCore_Borrowed>Autoriser les stades empruntés pour débloquer les niveaux</Aetherion_MOCore_Borrowed>
+</LanguageData>

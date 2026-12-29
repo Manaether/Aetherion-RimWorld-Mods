@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Aetherion_MO_NeedsCore>Requires a permanent {CORE} core (stage {STAGE}).</Aetherion_MO_NeedsCore>
+  <Aetherion_MO_Stored>Learned {KNOWN} · Usable {USABLE}</Aetherion_MO_Stored>
+</LanguageData>

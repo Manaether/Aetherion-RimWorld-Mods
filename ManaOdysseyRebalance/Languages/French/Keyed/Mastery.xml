@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Aetherion_MO_NeedsCore>Noyau permanent requis au stade {STAGE} ({CORE}).</Aetherion_MO_NeedsCore>
+  <Aetherion_MO_Stored>Acquis {KNOWN} · Utilisable {USABLE}</Aetherion_MO_Stored>
+</LanguageData>

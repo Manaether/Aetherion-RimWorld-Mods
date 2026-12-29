@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Aetherion_MOCore_Name>Core Mastery</Aetherion_MOCore_Name>
+  <Aetherion_MOCore_Intro>Keep earned ranks. The permanent core controls the usable rank and the next purchase. Higher tier requirements set in Mana Odyssey still apply.</Aetherion_MOCore_Intro>
+  <Aetherion_MOCore_Help>With both gates enabled, Novice opens at Black, Red and Orange. Each higher spell tier shifts those steps up one color. Emperor uses White 15, 16 and 17. God allows all ranks at 17.</Aetherion_MOCore_Help>
+  <Aetherion_MOCore_Note>Restart RimWorld after changing these settings. In multiplayer, use the same modules and values on every machine.</Aetherion_MOCore_Note>
+  <Aetherion_MOCore_Reset>Restore defaults</Aetherion_MOCore_Reset>
+  <Aetherion_MOCore_Running>Active this session</Aetherion_MOCore_Running>
+  <Aetherion_MOCore_Inactive>Disabled this session</Aetherion_MOCore_Inactive>
+  <Aetherion_MOCore_Pending>Changes pending · restart RimWorld</Aetherion_MOCore_Pending>
+  <Aetherion_MOCore_Failed>Failed to load · check the log</Aetherion_MOCore_Failed>
+  <Aetherion_MOCore_Enabled>Enable this mod’s rules</Aetherion_MOCore_Enabled>
+  <Aetherion_MOCore_Middle>Require advancement for levels 3 and 4</Aetherion_MOCore_Middle>
+  <Aetherion_MOCore_Mastery>Require the final mastery step for level 5</Aetherion_MOCore_Mastery>
+  <Aetherion_MOCore_Borrowed>Allow borrowed stages to count toward rank unlocks</Aetherion_MOCore_Borrowed>
+</LanguageData>

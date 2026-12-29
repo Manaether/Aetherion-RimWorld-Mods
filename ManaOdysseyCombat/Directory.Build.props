@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(RW_GAME)</RimWorldDir>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldDir>
+    <RW_WS Condition="'$(RW_WS)' == ''">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100</RW_WS>
+    <HarmonyDir Condition="'$(HarmonyDir)' == ''">$(RW_WS)\2009463077\1.7\Assemblies</HarmonyDir>
+    <OdysseyDir Condition="'$(OdysseyDir)' == ''">$(RW_WS)\3846855664</OdysseyDir>
+    <TargetFramework>net10.0</TargetFramework>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp" HintPath="$(RimWorldDir)\Assembly-CSharp.dll" Private="false"/>
+    <Reference Include="UnityStubs" HintPath="$(RimWorldDir)\UnityStubs.dll" Private="false"/>
+    <Reference Include="0Harmony" HintPath="$(HarmonyDir)\0Harmony.dll" Private="false"/>
+    <Reference Include="AManaOdyssey" HintPath="$(OdysseyDir)\Assemblies\AManaOdyssey.dll" Private="false"/>
+  </ItemGroup>
+</Project>

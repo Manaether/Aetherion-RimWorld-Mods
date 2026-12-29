@@ -1,0 +1,245 @@
+using System;
+using System.Collections.Generic;
+using System.Runtime.CompilerServices;
+using HarmonyLib;
+using ManaOdyssey;
+using ManaOdyssey.Artefacts;
+using RimWorld;
+using Verse;
+using Verse.AI;
+
+namespace Aetherion.ManaOdysseyRebalance.Nutrition;
+
+public static class NutritionTests
+{
+    private const string Sap = "MO_Spell_Wood_HealingSap";
+    private const string Sproutling = "MO_Summon_Sproutling";
+
+    public static void Run(Action<bool, string> check)
+    {
+        var oldOptions = (Options.Enabled, Options.RemoveFood, Options.LimitSummons, Options.ManualCureOnly,
+            Options.SummonHeal, Options.PatientSeconds);
+        Game oldGame = Current.Game;
+        try
+        {
+            Options.Enabled = true;
+            Options.RemoveFood = true;
+            Options.LimitSummons = false;
+            Options.ManualCureOnly = false;
+            Options.SummonHeal = 3;
+            Options.PatientSeconds = 20;
+            TestNutrition(check);
+            TestVariants(check);
+            TestSummonHealing(check);
+            TestManualCure(check);
+        }
+        finally
+        {
+            (Options.Enabled, Options.RemoveFood, Options.LimitSummons, Options.ManualCureOnly,
+                Options.SummonHeal, Options.PatientSeconds) = oldOptions;
+            Current.Game = oldGame;
+        }
+    }
+
+    private static void TestNutrition(Action<bool, string> check)
+    {
+        var feed = new SpellEffect_Feed { nutrition = .9f };
+        var patient = Patient();
+        patient.needs = new Pawn_NeedsTracker { food = (Need_Food)RuntimeHelpers.GetUninitializedObject(typeof(TestNeedFood)) };
+        var food = patient.needs.food;
+        food.CurLevelPercentage = .05f;
+        var direct = Cast(Sap, patient);
+        var drop = new SpellMoment { thing = patient };
+
+        feed.Apply(direct, drop);
+        check(Near(food.CurLevelPercentage, .05f), "default disables mana caster Healing Sap nutrition");
+        direct.source = new Pawn { kindDef = new PawnKindDef { defName = Sproutling } };
+        feed.Apply(direct, drop);
+        check(Near(food.CurLevelPercentage, .05f), "default disables a saved Sproutling spell's nutrition");
+
+        food.CurLevelPercentage = .05f;
+        Options.RemoveFood = false;
+        feed.Apply(direct, drop);
+        check(Near(food.CurLevelPercentage, .95f), "food option restores native nutrition on the same spell instance");
+
+        food.CurLevelPercentage = .05f;
+        Options.RemoveFood = true;
+        feed.Apply(Cast("MO_Spell_Other_Feed", patient), drop);
+        check(Near(food.CurLevelPercentage, .95f), "unrelated spells continue providing nutrition");
+
+        food.CurLevelPercentage = .05f;
+        Options.Enabled = false;
+        feed.Apply(direct, drop);
+        check(Near(food.CurLevelPercentage, .95f), "master switch restores native nutrition");
+        Options.Enabled = true;
+    }
+
+    private static void TestVariants(Action<bool, string> check)
+    {
+        var feed = new SpellEffect_Feed { nutrition = .9f };
+        var heal = new SpellEffect_Heal { amount = 5f };
+        var source = new Pawn { kindDef = new PawnKindDef { defName = Sproutling } };
+        Current.Game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+        Current.Game.tickManager = new TickManager();
+        Options.LimitSummons = true;
+        foreach (string name in new[] { "PetrifiedWood", "Mycelium", "Blossom" })
+        {
+            var patient = Patient();
+            patient.needs = new Pawn_NeedsTracker { food = (Need_Food)RuntimeHelpers.GetUninitializedObject(typeof(TestNeedFood)) };
+            patient.needs.food.CurLevelPercentage = .05f;
+            var injury = Wound(patient, 10f, 0);
+            var run = Cast("MO_Spell_" + name + "_HealingSap", patient, source);
+            feed.Apply(run, new SpellMoment());
+            heal.Apply(run, new SpellMoment());
+            check(Near(patient.needs.food.CurLevelPercentage, .05f), name + " Healing Sap cannot restore nutrition");
+            check(Near(injury.Severity, 7f), name + " Sproutling's variant spell is eligible for the shared cap");
+        }
+        Options.LimitSummons = false;
+    }
+    private static void TestSummonHealing(Action<bool, string> check)
+    {
+        Current.Game = (Game)RuntimeHelpers.GetUninitializedObject(typeof(Game));
+        Current.Game.tickManager = new TickManager();
+        var clock = Current.Game.tickManager;
+        clock.DebugSetTicksGame(1000);
+        var patient = Patient();
+        var firstWound = Wound(patient, 10f, 60000);
+        var secondWound = Wound(patient, 15f, 60001);
+        var otherPatient = Patient();
+        var otherWound = Wound(otherPatient, 10f, 1);
+        var poison = new HediffDef { defName = "FoodPoisoning" };
+        var condition = new TestPoison { def = poison, pawn = patient };
+        patient.health.hediffSet.hediffs.Add(condition);
+
+        var sourceA = new Pawn { kindDef = new PawnKindDef { defName = Sproutling } };
+        var sourceB = new Pawn { kindDef = sourceA.kindDef };
+        var native = new SpellEffect_Heal { amount = 5f, cure = new List<HediffDef> { poison }, tend = true };
+        var first = Cast(Sap, patient, sourceA);
+        var second = Cast("MO_Spell_Blossom_HealingSap", patient, sourceB);
+
+        Options.LimitSummons = true;
+        Options.ManualCureOnly = false;
+        first.level = 4;
+        first.potency = 2f;
+        native.Apply(first, new SpellMoment { thing = patient });
+        check(Near(firstWound.Severity, 7f), "limited Sproutling heals three recent HP, independent of rank and potency");
+        check(Near(secondWound.Severity, 15f), "limited Sproutling excludes injuries older than one in-game day");
+        check(!condition.CureAttempted, "limited Sproutling does not cure food poisoning");
+        check(firstWound.TendCalls == 0, "limited Sproutling does not tend");
+
+        clock.DebugSetTicksGame(2199);
+        native.Apply(second, new SpellMoment());
+        check(Near(firstWound.Severity, 7f), "different Sproutlings share a patient's cooldown up to the exact boundary");
+        native.Apply(Cast(Sap, otherPatient, sourceB), new SpellMoment());
+        check(Near(otherWound.Severity, 7f), "another patient has an independent cooldown");
+
+        clock.DebugSetTicksGame(2200);
+        native.Apply(second, new SpellMoment());
+        check(Near(firstWound.Severity, 4f), "the patient can receive another heal after 1200 ticks");
+        check(native.cure.Count == 1 && native.tend && native.amount == 5f, "the native heal effect remains intact");
+    }
+
+    private static void TestManualCure(Action<bool, string> check)
+    {
+        Options.LimitSummons = false;
+        Options.ManualCureOnly = true;
+        var patient = Patient();
+        var wound = Wound(patient, 20f, 0);
+        var poison = new TestPoison { def = new HediffDef { defName = "FoodPoisoning" }, pawn = patient };
+        patient.health.hediffSet.hediffs.Add(poison);
+        var native = new SpellEffect_Heal { amount = 5f, cure = new List<HediffDef> { poison.def } };
+        var impact = new SpellMoment { thing = patient };
+
+        var automatic = Cast(Sap, patient);
+        check(!AttemptsCure(native, automatic, impact, poison), "automatic Healing Sap cannot cure poisoning");
+        check(Near(wound.Severity, 15f), "restricting automatic cure preserves the native five point direct heal");
+
+        var unfunded = Cast(Sap, patient);
+        var release = AccessTools.Method(typeof(SapPayment), "Release");
+        var manual = new Job { playerForced = true };
+        release.Invoke(null, new object[] { unfunded, manual, (Action)(() => {}) });
+        check(!AttemptsCure(native, unfunded, impact, poison), "manual Healing Sap with no payment cannot cure poisoning");
+
+        var direct = Cast(Sap, patient);
+        var charm = new CompArtefact();
+        charm.Initialize(new CompProperties_Artefact { charges = 1, spells = new List<SpellDef> { direct.spell } });
+        release.Invoke(null, new object[] { direct, manual, (Action)(() => check(charm.Spend(), "artefact decrements its charge")) });
+        check(AttemptsCure(native, direct, impact, poison), "paid direct manual cast can cure at its delayed impact");
+
+        var echo = Cast(Sap, patient);
+        echo.echo = true;
+        check(!AttemptsCure(native, echo, impact, poison), "an echo receives no payment evidence from the original");
+        var summon = Cast(Sap, patient, new Pawn { kindDef = new PawnKindDef { defName = Sproutling } });
+        check(!AttemptsCure(native, summon, impact, poison), "manual-cure option also covers an unlimited Sproutling");
+
+        Options.ManualCureOnly = false;
+        check(AttemptsCure(native, automatic, impact, poison), "disabling the optional cure setting restores the native cure");
+    }
+
+    private static bool AttemptsCure(SpellEffect_Heal effect, SpellRun run, SpellMoment impact, TestPoison poison)
+    {
+        poison.CureAttempted = false;
+        try
+        {
+            effect.Apply(run, impact);
+        }
+        catch (TestPoisonRemoval)
+        {
+            return poison.CureAttempted;
+        }
+        return false;
+    }
+    private static SpellRun Cast(string name, Pawn patient, Thing source = null) =>
+        new() { spell = new SpellDef { defName = name }, source = source, targetThing = patient, level = 1, potency = 1f };
+
+    private static Pawn Patient()
+    {
+        var patient = new Pawn { def = new ThingDef { race = new RaceProperties() } };
+        patient.health = new Pawn_HealthTracker(patient);
+        return patient;
+    }
+
+    private static TrackedInjury Wound(Pawn pawn, float severity, int age)
+    {
+        var injury = new TrackedInjury
+        {
+            pawn = pawn,
+            def = new HediffDef { defName = "NutritionTestInjury" },
+            ageTicks = age,
+            Severity = severity
+        };
+        pawn.health.hediffSet.hediffs.Add(injury);
+        return injury;
+    }
+
+    private static bool Near(float actual, float expected) => Math.Abs(actual - expected) < .001f;
+
+    // Retain the game's hediff and SpellEffect_Heal logic without bootstrapping maps, stats or assets.
+    // Stop at the native removal boundary so the fixture does not need a map or body.
+    private sealed class TestPoisonRemoval : Exception { }
+
+    private sealed class TestPoison : HediffWithComps
+    {
+        public bool CureAttempted { get; set; }
+        public override void PreRemoved()
+        {
+            CureAttempted = true;
+            throw new TestPoisonRemoval();
+        }
+    }
+    private sealed class TestNeedFood : Need_Food
+    {
+        private TestNeedFood(Pawn pawn) : base(pawn) { }
+        public override float MaxLevel => 1f;
+    }
+
+    private sealed class TrackedInjury : Hediff_Injury
+    {
+        public override float Severity { get; set; }
+        public int TendCalls { get; private set; }
+        public override float BleedRate => .1f;
+        public override bool TendableNow(bool ignoreTimer = false) => true;
+        public override void Tended(float quality, float maxQuality, int batchPosition = 0) => TendCalls++;
+        public override void Heal(float amount) => Severity -= amount;
+    }
+}

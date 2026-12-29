@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Aetherion_MOColony_Name>Colony Autocast</Aetherion_MOColony_Name>
+  <Aetherion_MOColony_Intro>Opt into peaceful support for idle mages. Each profile is independent of drafted autocast. Only nearby members of the caster’s own faction qualify.</Aetherion_MOColony_Intro>
+  <Aetherion_MOColony_Help>All four profiles start off. Enable the spells you want. The Healing Sap module controls food gain independently.</Aetherion_MOColony_Help>
+  <Aetherion_MOColony_Note>Restart RimWorld after changing these settings. In multiplayer, use the same modules and values on every machine.</Aetherion_MOColony_Note>
+  <Aetherion_MOColony_Reset>Restore defaults</Aetherion_MOColony_Reset>
+  <Aetherion_MOColony_Running>Active this session</Aetherion_MOColony_Running>
+  <Aetherion_MOColony_Inactive>Disabled this session</Aetherion_MOColony_Inactive>
+  <Aetherion_MOColony_Pending>Changes pending · restart RimWorld</Aetherion_MOColony_Pending>
+  <Aetherion_MOColony_Failed>Failed to load · check the log</Aetherion_MOColony_Failed>
+  <Aetherion_MOColony_Enabled>Enable this mod’s rules</Aetherion_MOColony_Enabled>
+  <Aetherion_MOColony_Stanch>Stanch · urgent bleeding</Aetherion_MOColony_Stanch>
+  <Aetherion_MOColony_Mend>Mend · treat injuries</Aetherion_MOColony_Mend>
+  <Aetherion_MOColony_HealingSap>Healing Sap · treat injuries</Aetherion_MOColony_HealingSap>
+  <Aetherion_MOColony_Quicken>Quicken · sustained work</Aetherion_MOColony_Quicken>
+  <Aetherion_MOColony_ReservePercent>Routine mana reserve</Aetherion_MOColony_ReservePercent>
+  <Aetherion_MOColony_EmergencyPercent>Emergency mana reserve</Aetherion_MOColony_EmergencyPercent>
+  <Aetherion_MOColony_Radius>Search radius in cells</Aetherion_MOColony_Radius>
+</LanguageData>

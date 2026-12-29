@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>Aetherion.ManaOdysseyColonyAutocast</AssemblyName>
+    <Version>0.2.0</Version>
+    <OutputPath>..\Assemblies\</OutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DefineConstants>$(DefineConstants);AE_Colony</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="../../Shared/ManaSettings.cs" Link="ManaSettings.cs" /></ItemGroup>
+</Project>

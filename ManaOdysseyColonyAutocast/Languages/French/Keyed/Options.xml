@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <Aetherion_MOColony_Name>Sorts automatiques de colonie</Aetherion_MOColony_Name>
+  <Aetherion_MOColony_Intro>Activez les soins et bonus hors combat pour les mages inoccupés. Ces choix sont indépendants du combat. Seuls les membres proches de la même faction sont éligibles.</Aetherion_MOColony_Intro>
+  <Aetherion_MOColony_Help>Les quatre profils sont désactivés par défaut. Activez les sorts souhaités. Le module de sève curative contrôle séparément le gain de nourriture.</Aetherion_MOColony_Help>
+  <Aetherion_MOColony_Note>Redémarrez RimWorld après modification. En multijoueur, utilisez les mêmes modules et valeurs sur chaque machine.</Aetherion_MOColony_Note>
+  <Aetherion_MOColony_Reset>Valeurs par défaut</Aetherion_MOColony_Reset>
+  <Aetherion_MOColony_Running>Actif pour cette session</Aetherion_MOColony_Running>
+  <Aetherion_MOColony_Inactive>Désactivé pour cette session</Aetherion_MOColony_Inactive>
+  <Aetherion_MOColony_Pending>Modifications en attente · redémarrez RimWorld</Aetherion_MOColony_Pending>
+  <Aetherion_MOColony_Failed>Échec du chargement · consultez le journal</Aetherion_MOColony_Failed>
+  <Aetherion_MOColony_Enabled>Activer les règles de ce mod</Aetherion_MOColony_Enabled>
+  <Aetherion_MOColony_Stanch>Stanch · hémorragie urgente</Aetherion_MOColony_Stanch>
+  <Aetherion_MOColony_Mend>Mend · soigner les blessures</Aetherion_MOColony_Mend>
+  <Aetherion_MOColony_HealingSap>Healing Sap · soigner les blessures</Aetherion_MOColony_HealingSap>
+  <Aetherion_MOColony_Quicken>Quicken · travail prolongé</Aetherion_MOColony_Quicken>
+  <Aetherion_MOColony_ReservePercent>Réserve de mana ordinaire</Aetherion_MOColony_ReservePercent>
+  <Aetherion_MOColony_EmergencyPercent>Réserve de mana en urgence</Aetherion_MOColony_EmergencyPercent>
+  <Aetherion_MOColony_Radius>Rayon de recherche en cases</Aetherion_MOColony_Radius>
+</LanguageData>

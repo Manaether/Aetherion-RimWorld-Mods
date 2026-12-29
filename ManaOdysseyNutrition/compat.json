@@ -1,0 +1,7 @@
+{
+  "mod": "RimWorld",
+  "packageId": "manaether.aetherion.manaodysseynutrition",
+  "status": "experimental",
+  "covers": "Choose which effects of Healing Sap to keep. The food setting applies to direct casts, Sproutlings and divergent Wood variants.",
+  "missing": "Requires Harmony, Royalty and Mana Odyssey. No other Aetherion module is required. Multiplayer synchronization and live playtests are pending."
+}

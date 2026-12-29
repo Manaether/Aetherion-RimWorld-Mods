@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Aetherion.ColonyTests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup><Compile Remove="Probe/**/*.cs"/></ItemGroup>
+  <ItemGroup><ProjectReference Include="../Source/ManaOdysseyColonyAutocast.csproj" Private="false"/></ItemGroup>
+</Project>

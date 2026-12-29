@@ -1,0 +1,7 @@
+{
+  "mod": "RimWorld",
+  "packageId": "manaether.aetherion.manaodysseyrebalance",
+  "status": "experimental",
+  "covers": "Keep earned ranks. The permanent core controls the usable rank and the next purchase. Higher tier requirements set in Mana Odyssey still apply.",
+  "missing": "Requires Harmony, Royalty and Mana Odyssey. No other Aetherion module is required. Multiplayer synchronization and live playtests are pending."
+}

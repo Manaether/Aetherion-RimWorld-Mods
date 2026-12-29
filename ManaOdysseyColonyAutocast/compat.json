@@ -1,0 +1,7 @@
+{
+  "mod": "RimWorld",
+  "packageId": "manaether.aetherion.manaodysseycolonyautocast",
+  "status": "experimental",
+  "covers": "Opt into peaceful support for idle mages. Each profile is independent of drafted autocast. Only nearby members of the caster’s own faction qualify.",
+  "missing": "Requires Harmony, Royalty and Mana Odyssey. No other Aetherion module is required. Multiplayer synchronization and live playtests are pending."
+}
