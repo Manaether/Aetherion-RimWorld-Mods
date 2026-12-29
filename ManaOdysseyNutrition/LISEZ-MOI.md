@@ -6,7 +6,7 @@
 
 1. Fermez RimWorld et mettez à jour Healing Sap dans RimWebSort. Le mod s’appelle désormais **Spell Balance**. Il garde le dossier `ManaOdysseyNutrition`, l’identifiant `manaether.aetherion.manaodysseynutrition` et les réglages de la sève.
 2. Désactivez les anciens modules **Combat** et **Resources** avant de relancer le jeu. Leurs fonctions sont intégrées. Si une ancienne DLL reste chargée, elle garde la priorité pour les règles communes et un avertissement apparaît dans le journal.
-3. Chargez le mod après Harmony, Core, Royalty et MANA ODYSSEY. La maîtrise du noyau et les sorts automatiques de colonie restent indépendants. Les sorts de mécas nécessitent Biotech. Testez sur une copie de votre sauvegarde.
+3. Chargez le mod après Harmony, Core, Royalty et MANA ODYSSEY. La maîtrise du noyau reste facultative. Les sorts de mécas nécessitent Biotech. Testez sur une copie de votre sauvegarde.
 4. Ouvrez **Options → Paramètres des mods → [Aetherion] MO · Équilibrage des sorts**. Redémarrez après modification. L’interrupteur général et la réinitialisation concernent les six onglets. Désactiver la règle d’un sort rétablit son fonctionnement d’origine.
 
 L’ancien interrupteur général de Sève curative contrôle désormais uniquement la sève. Un refus explicite de la règle alimentaire en 0.2.0 reste valable. Les paramètres des anciens modules Combat et Resources repartent des nouvelles valeurs par défaut. Reportez vos réglages personnalisés si nécessaire. Pour retrouver les anciens rendements du bois, désactivez la progression par puissance et gardez les trois paliers à 6, 8 et 10.
@@ -39,7 +39,7 @@ Deux options de la sève sont désactivées par défaut. La première limite les
 
 ## Multijoueur et essais
 
-Utilisez les mêmes versions, réglages et ordre de chargement sur chaque poste. Avec ColonyTogether 0.63, installez [MPCompat Mana Odyssey OwnClocks 1.3.3](https://github.com/Manaether/ColonyTogether-MPCompat/tree/main/MPCompat_ManaOdysseyOwnClocks). Les correctifs d’horloge, d’autorité de l’hôte et de sélection des patients restent dans MPCompat. La validation en vraie partie multijoueur reste à faire.
+Utilisez les mêmes versions, réglages et ordre de chargement sur chaque poste. Avec ColonyTogether 0.63, installez [MPCompat Mana Odyssey OwnClocks 1.3.4](https://github.com/Manaether/ColonyTogether-MPCompat/tree/main/MPCompat_ManaOdysseyOwnClocks). MPCompat gère les transferts entre horloges et les autorisations de l’hôte. La validation en vraie partie multijoueur reste à faire.
 
 Comparez le même mage avec et sans équipement de puissance. Essayez un champ fraîchement semé et des aliments déjà entamés par la dégradation. Vérifiez après sauvegarde, rechargement, transfert entre colonies à des vitesses différentes et reconnexion. Un ordre invité doit produire un seul effet et un seul délai.
 

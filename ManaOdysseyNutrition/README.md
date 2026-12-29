@@ -6,7 +6,7 @@
 
 1. Close RimWorld and update the Healing Sap package in RimWebSort. Its display name is now **Spell Balance**. The folder `ManaOdysseyNutrition`, package ID `manaether.aetherion.manaodysseynutrition` and settings identity stay the same.
 2. Disable the old **Combat** and **Resources** modules before launching. The new package includes both. If a retired DLL is still loaded, its overlapping rules take priority and Spell Balance logs a warning.
-3. Load after Harmony, Core, Royalty and MANA ODYSSEY. Core Mastery and Colony Autocast are independent choices. Mech spells require Biotech. Test on a copy of the save.
+3. Load after Harmony, Core, Royalty and MANA ODYSSEY. Core Mastery is optional. Mech spells require Biotech. Test on a copy of the save.
 4. Open **Options → Mod settings → [Aetherion] MO · Spell Balance**. Changes apply after restarting the game. The master switch and reset button affect all six tabs. The individual spell switches restore the corresponding native behavior when off.
 
 Healing Sap retains its previous settings, including an explicit opt-out from 0.2.0. Its old master switch controls the Sap tab only. The new Combat and Resources controls start at their new defaults. Re-enter any custom values from those separate modules. To use the previous Timber schedule, disable wood scaling and set the three rank bands to 6, 8 and 10.
@@ -39,7 +39,7 @@ Optional Sap rules start off. The Sproutling setting limits injury healing per p
 
 ## Multiplayer and testing
 
-Use the same versions, load order and settings on every machine. For ColonyTogether 0.63 use [MPCompat Mana Odyssey OwnClocks 1.3.3](https://github.com/Manaether/ColonyTogether-MPCompat/tree/main/MPCompat_ManaOdysseyOwnClocks). Clock transfers, host authority and automatic care ownership belong in MPCompat. Live multiplayer validation is pending.
+Use the same versions, load order and settings on every machine. For ColonyTogether 0.63 use [MPCompat Mana Odyssey OwnClocks 1.3.4](https://github.com/Manaether/ColonyTogether-MPCompat/tree/main/MPCompat_ManaOdysseyOwnClocks). MPCompat handles clock transfers and host authorization. Live multiplayer validation is pending.
 
 Compare the same mage before and after equipping potency gear. Try a newly sown field and partially spoiled food. Recheck after saving and loading, moving between colonies with different clocks, and reconnecting a guest. Check that a guest order produces one effect and one cooldown. Keep a backup of your pre-upgrade save.
 

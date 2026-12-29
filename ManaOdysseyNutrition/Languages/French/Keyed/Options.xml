@@ -45,7 +45,7 @@
   <Aetherion_MONutrition_EngineeringIntro>Ajustez les valeurs de base par cible. Les bonus de puissance, de durée et de zone restent actifs. Les délais sont en secondes de simulation.</Aetherion_MONutrition_EngineeringIntro>
   <Aetherion_MONutrition_EngineeringHelp>Charge et Arc Weld produisent deux impulsions par seconde. Chaque cible dans la zone en bénéficie. Field Weld ignore les séquelles permanentes. Jumpstart nécessite un méca consommant de l’énergie.</Aetherion_MONutrition_EngineeringHelp>
   <Aetherion_MONutrition_CareIntro>Les loisirs suivent la puissance avant tolérance. Les souvenirs restent inchangés. La récupération de sang ne modifie ni les soins aux blessures ni les pansements.</Aetherion_MONutrition_CareIntro>
-  <Aetherion_MONutrition_CareHelp>Une base de 50‰ retire 0,050 de perte de sang avant les bonus de puissance et de soin. Une base de 25‰ retire 0,025. Les ordres automatiques restent dans Colony Autocast.</Aetherion_MONutrition_CareHelp>
+  <Aetherion_MONutrition_CareHelp>Une base de 50‰ retire 0,050 de perte de sang avant les bonus de puissance et de soin. Une base de 25‰ retire 0,025.</Aetherion_MONutrition_CareHelp>
   <Aetherion_MONutrition_CombatIntro>Chaque palier multiplie une seule fois les dégâts magiques. Les armes et les soins restent indépendants. À 100 %, les dégâts sont inchangés.</Aetherion_MONutrition_CombatIntro>
   <Aetherion_MONutrition_CombatHelp>Stone Fangs traverse au plus deux cibles avant la maîtrise et huit à la maîtrise. Crescent Wave en traverse une, deux ou trois selon le rang. La limite facultative de Mana Bomb ne peut pas augmenter sa portée.</Aetherion_MONutrition_CombatHelp>
   <Aetherion_MONutrition_Timber>Rééquilibrer Timber Harvest et ses variantes</Aetherion_MONutrition_Timber>

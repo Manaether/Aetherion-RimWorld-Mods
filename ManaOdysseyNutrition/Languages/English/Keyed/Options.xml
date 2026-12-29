@@ -45,7 +45,7 @@
   <Aetherion_MONutrition_EngineeringIntro>Set the base amount per target. Native power, duration and area bonuses still apply. Cooldowns use simulation seconds.</Aetherion_MONutrition_EngineeringIntro>
   <Aetherion_MONutrition_EngineeringHelp>Charge and Arc Weld pulse twice per second. Clustered targets receive separate pulses. Field Weld ignores permanent damage. Jumpstart requires a mech with an energy need.</Aetherion_MONutrition_EngineeringHelp>
   <Aetherion_MONutrition_CareIntro>Recreation scales with spell power before tolerance. Mood memories stay unchanged. Blood recovery affects only blood loss. Injury healing and tending keep their normal values.</Aetherion_MONutrition_CareIntro>
-  <Aetherion_MONutrition_CareHelp>A base of 50‰ removes 0.050 blood loss severity before power and healing bonuses. A base of 25‰ removes 0.025. Colony Autocast controls automatic orders separately.</Aetherion_MONutrition_CareHelp>
+  <Aetherion_MONutrition_CareHelp>A base of 50‰ removes 0.050 blood loss severity before power and healing bonuses. A base of 25‰ removes 0.025.</Aetherion_MONutrition_CareHelp>
   <Aetherion_MONutrition_CombatIntro>Each tier scales native spell damage once. Weapon damage and healing are independent. At 100% the original damage stays intact.</Aetherion_MONutrition_CombatIntro>
   <Aetherion_MONutrition_CombatHelp>Stone Fangs passes through at most two targets before mastery and eight at mastery. Crescent Wave allows one, two or three as the spell advances. The optional Mana Bomb limit never extends its range.</Aetherion_MONutrition_CombatHelp>
   <Aetherion_MONutrition_Timber>Rebalance Timber Harvest and all variants</Aetherion_MONutrition_Timber>

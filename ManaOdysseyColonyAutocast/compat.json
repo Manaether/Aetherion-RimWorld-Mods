@@ -1,7 +1,0 @@
-{
-  "mod": "RimWorld",
-  "packageId": "manaether.aetherion.manaodysseycolonyautocast",
-  "status": "experimental",
-  "covers": "Optional idle mage support with Stanch, Mend, Healing Sap, Quicken and Cheer. Spell tooltips explain each rule.",
-  "missing": "Requires Harmony, Royalty and Mana Odyssey. No other Aetherion module is required. Use MPCompat Mana Odyssey OwnClocks 1.3.2 for ownership checks with ColonyTogether. Live testing is pending."
-}

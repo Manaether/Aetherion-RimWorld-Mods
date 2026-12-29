@@ -9,8 +9,6 @@ using Verse;
 namespace Aetherion.ManaOdysseyRebalance;
 #elif AE_Nutrition
 namespace Aetherion.ManaOdysseyRebalance.Nutrition;
-#elif AE_Colony
-namespace Aetherion.ManaOdysseyRebalance.Colony;
 #else
 #error Missing module identifier
 #endif

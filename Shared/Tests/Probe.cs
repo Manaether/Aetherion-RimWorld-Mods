@@ -47,7 +47,7 @@ internal static class Probe
     static void Verify()
     {
         var mods = LoadedModManager.ModHandles.Where(m => m.GetType().Namespace?.StartsWith("Aetherion.ManaOdysseyRebalance") == true).ToArray();
-        Check(mods.Length == 3 && mods.Select(m => m.SettingsCategory()).Distinct().Count() == 3, "three independent settings categories");
+        Check(mods.Length == 2 && mods.Select(m => m.SettingsCategory()).Distinct().Count() == 2, "two independent settings categories");
         foreach (var m in mods)
         {
             var type = m.GetType();
@@ -58,7 +58,6 @@ internal static class Probe
                 "NutritionMod" => new Dictionary<string, int> {
                     ["Novice"] = 73, ["LimitBomb"] = 1, ["TimberBase"] = 11, ["ScaleFood"] = 0,
                     ["BaseFood"] = 7, ["LimitSummons"] = 1, ["RipenDaysPercent"] = 55, ["JumpstartEnergy"] = 7, ["CheerBase"] = 9 },
-                "ColonyMod" => new Dictionary<string, int> { ["Stanch"] = 1, ["Mend"] = 1, ["HealingSap"] = 1, ["Quicken"] = 1, ["Cheer"] = 1 },
                 _ => throw new Exception(type.Name)
             };
             bool enabled = !Reload || type.Name != "CoreMod";
@@ -113,16 +112,6 @@ internal static class Probe
                     if (expected.TryGetValue((string)Field(rule, "key"), out int value))
                         AccessTools.Field(rule.GetType(), "value").SetValue(rule, value);
                 m.WriteSettings();
-            }
-            if (Reload && type.Name == "ColonyMod")
-            {
-                var colony = type.Assembly.GetType(type.Namespace + ".ColonyCasting", true);
-                var get = AccessTools.Method(colony, "Profile");
-                foreach (var name in new[] { "Blood_Stanch", "Light_Mend", "Wood_HealingSap", "Time_Quicken", "Love_Cheer" })
-                {
-                    var spell = DefDatabase<SpellDef>.GetNamed("MO_Spell_" + name);
-                    Check(get.Invoke(null, new object[] { spell }).ToString() != "None", "eligible native profile " + name);
-                }
             }
         }
         var bolt = new SpellContext { spell = DefDatabase<SpellDef>.GetNamed("MO_Spell_Mana_ManaBolt"), level = 1 };
