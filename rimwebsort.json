@@ -976,7 +976,7 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_LfsAssign",
-      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "commit": "a1a522c8dc4aa16036c7e6b9edd70c8ef3b66fe8",
       "source": "multiplayer"
     },
     {
@@ -1012,7 +1012,7 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_LfsHistory",
-      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "commit": "a1a522c8dc4aa16036c7e6b9edd70c8ef3b66fe8",
       "source": "multiplayer"
     },
     {
@@ -1149,8 +1149,8 @@
       "name": "Resource Readout+",
       "source": "workshop",
       "workshopId": "3844147232",
-      "manifest": "2081368387183754766",
-      "version": "261229"
+      "manifest": "5626917560271323590",
+      "version": "261231"
     },
     {
       "packageId": "wemd.realisticdarkness",
@@ -1197,7 +1197,7 @@
       "name": "Cinders of the Embergarden",
       "source": "workshop",
       "workshopId": "3421959154",
-      "manifest": "7179833009273752558"
+      "manifest": "5474948782531383192"
     },
     {
       "packageId": "aoba.deadmanswitch.ancientcorps",
@@ -1485,15 +1485,6 @@
       "source": "multiplayer"
     },
     {
-      "packageId": "mpcompat.walktheworld",
-      "name": "[AE-MPCompat] - Walk the World",
-      "repo": "Manaether/ColonyTogether-MPCompat",
-      "branch": "main",
-      "folderName": "MPCompat_WalkTheWorld",
-      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
-      "source": "multiplayer"
-    },
-    {
       "packageId": "lazyfridaystudio.uirethemed.gizmos",
       "name": "[LFS] UI Rethemed - Gizmos",
       "source": "workshop",
@@ -1522,6 +1513,15 @@
       "workshopId": "3014915404",
       "manifest": "5400164109345354887",
       "version": "1.7.2537 rev31438"
+    },
+    {
+      "packageId": "mpcompat.walktheworld",
+      "name": "[AE-MPCompat] - Walk the World",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_WalkTheWorld",
+      "commit": "a1a522c8dc4aa16036c7e6b9edd70c8ef3b66fe8",
+      "source": "multiplayer"
     },
     {
       "packageId": "duz.almosttherefork",
@@ -1638,7 +1638,7 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_ColonyCleanup",
-      "commit": "d2f35ef935464563c27d6d16a6a151e18e62bcc2",
+      "commit": "a1a522c8dc4aa16036c7e6b9edd70c8ef3b66fe8",
       "source": "multiplayer"
     },
     {
@@ -1647,7 +1647,7 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_CaravanPlanning",
-      "commit": "6a70b570d1b2550461e84d8685387ae11829b53d",
+      "commit": "a1a522c8dc4aa16036c7e6b9edd70c8ef3b66fe8",
       "source": "multiplayer"
     },
     {
@@ -1670,6 +1670,15 @@
       "source": "workshop",
       "workshopId": "3203274131",
       "manifest": "1244208390181442939"
+    },
+    {
+      "packageId": "mpcompat.spirits",
+      "name": "[AE-MPCompat] - Spirits",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_Spirits",
+      "commit": "a1a522c8dc4aa16036c7e6b9edd70c8ef3b66fe8",
+      "source": "multiplayer"
     }
   ]
 }
