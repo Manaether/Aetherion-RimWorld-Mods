@@ -1566,6 +1566,13 @@
       "manifest": "7075091850866235862"
     },
     {
+      "packageId": "chaotic.rvinterior",
+      "name": "Vehicle Interior Framework",
+      "source": "workshop",
+      "workshopId": "3184281714",
+      "manifest": "6027846624991629898"
+    },
+    {
       "packageId": "vanillaexpanded.temperature",
       "name": "Vanilla Temperature Expanded",
       "source": "workshop",
@@ -1648,6 +1655,15 @@
       "branch": "main",
       "folderName": "MPCompat_CaravanPlanning",
       "commit": "ea3af01724225cf5a6ef46030070b4c381e78924",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.vehicleinteriorframework",
+      "name": "[AE-MPCompat] - Vehicle Interior Framework",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_VehicleInteriorFramework",
+      "commit": "dd5530854780313593ea6aeb1f40f1f9e29121fd",
       "source": "multiplayer"
     },
     {
