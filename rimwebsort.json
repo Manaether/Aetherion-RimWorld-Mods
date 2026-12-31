@@ -712,15 +712,6 @@
       "manifest": "5051925217094086587"
     },
     {
-      "packageId": "manaether.aetherion.alphaskillsexpertiseonly",
-      "name": "[AE] - Alpha Skills Expertise Only",
-      "repo": "Manaether/Aetherion-RimWorld-Mods",
-      "branch": "main",
-      "folderName": "AlphaSkillsExpertiseOnly",
-      "commit": "715fa9e7fdb2c24c9246238e7e9f574c5de1ed33",
-      "source": "local"
-    },
-    {
       "packageId": "localghost.betterselectnext",
       "name": "Better Select Next",
       "source": "workshop",
@@ -1206,7 +1197,7 @@
       "name": "Cinders of the Embergarden",
       "source": "workshop",
       "workshopId": "3421959154",
-      "manifest": "5474948782531383192"
+      "manifest": "6749713318269974716"
     },
     {
       "packageId": "aoba.deadmanswitch.ancientcorps",
@@ -1688,6 +1679,15 @@
       "folderName": "MPCompat_Spirits",
       "commit": "27729e803f6c0b40331432197a84044f7358666d",
       "source": "multiplayer"
+    },
+    {
+      "packageId": "manaether.aetherion.alphaskillsexpertiseonly",
+      "name": "[AE] - Alpha Skills Expertise Only",
+      "repo": "Manaether/Aetherion-RimWorld-Mods",
+      "branch": "main",
+      "folderName": "AlphaSkillsExpertiseOnly",
+      "commit": "1194f9665f6eb35195229d08722d85a3e9702a81",
+      "source": "local"
     }
   ]
 }
