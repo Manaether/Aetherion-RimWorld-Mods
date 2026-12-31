@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <NuGetAudit>false</NuGetAudit>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(RW_GAME)</RimWorldDir>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldDir>
+    <RW_WS Condition="'$(RW_WS)' == ''">C:\Program Files (x86)\Steam\steamapps\workshop\content\294100</RW_WS>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp" HintPath="$(RimWorldDir)\Assembly-CSharp.dll" Private="false"/>
+    <Reference Include="UnityStubs" HintPath="$(RimWorldDir)\UnityStubs.dll" Private="false"/>
+    <Reference Include="0Harmony" HintPath="$(RW_WS)\2009463077\1.7\Assemblies\0Harmony.dll" Private="false"/>
+    <Reference Include="VSE" HintPath="$(RW_WS)\3400246558\1.7\Assemblies\VSE.dll" Private="false"/>
+  </ItemGroup>
+</Project>
