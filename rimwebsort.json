@@ -1529,7 +1529,7 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_WalkTheWorld",
-      "commit": "a1a522c8dc4aa16036c7e6b9edd70c8ef3b66fe8",
+      "commit": "27729e803f6c0b40331432197a84044f7358666d",
       "source": "multiplayer"
     },
     {
@@ -1647,7 +1647,7 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_ColonyCleanup",
-      "commit": "a1a522c8dc4aa16036c7e6b9edd70c8ef3b66fe8",
+      "commit": "27729e803f6c0b40331432197a84044f7358666d",
       "source": "multiplayer"
     },
     {
@@ -1656,7 +1656,7 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_CaravanPlanning",
-      "commit": "a1a522c8dc4aa16036c7e6b9edd70c8ef3b66fe8",
+      "commit": "27729e803f6c0b40331432197a84044f7358666d",
       "source": "multiplayer"
     },
     {
@@ -1686,7 +1686,7 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_Spirits",
-      "commit": "a1a522c8dc4aa16036c7e6b9edd70c8ef3b66fe8",
+      "commit": "27729e803f6c0b40331432197a84044f7358666d",
       "source": "multiplayer"
     }
   ]
