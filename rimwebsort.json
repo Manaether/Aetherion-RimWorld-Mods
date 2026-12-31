@@ -1,0 +1,1684 @@
+{
+  "format": "rimwebsort-sync-v1",
+  "name": "Aetherion Multiplayer",
+  "gameVersion": "1.7",
+  "mods": [
+    {
+      "packageId": "brrainz.harmony",
+      "name": "Harmony",
+      "source": "workshop",
+      "workshopId": "2009463077",
+      "manifest": "2123993332821278711",
+      "version": "3.0.5.0"
+    },
+    {
+      "packageId": "ilyvion.loadingprogress",
+      "name": "Loading Progress",
+      "source": "workshop",
+      "workshopId": "3535481557",
+      "manifest": "4948447585499497663",
+      "version": "0.21.4"
+    },
+    {
+      "packageId": "ludeon.rimworld",
+      "name": "Core",
+      "source": "official"
+    },
+    {
+      "packageId": "ludeon.rimworld.royalty",
+      "name": "Royalty",
+      "source": "official"
+    },
+    {
+      "packageId": "ludeon.rimworld.ideology",
+      "name": "Ideology",
+      "source": "official"
+    },
+    {
+      "packageId": "ludeon.rimworld.biotech",
+      "name": "Biotech",
+      "source": "official"
+    },
+    {
+      "packageId": "ludeon.rimworld.anomaly",
+      "name": "Anomaly",
+      "source": "official"
+    },
+    {
+      "packageId": "ludeon.rimworld.odyssey",
+      "name": "Odyssey",
+      "source": "official"
+    },
+    {
+      "packageId": "imranfish.xmlextensions",
+      "name": "XML Extensions",
+      "source": "workshop",
+      "workshopId": "2574315206",
+      "manifest": "6311977447873220196"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.core",
+      "name": "[LFS] UI Rethemed - Core",
+      "source": "workshop",
+      "workshopId": "3832843406",
+      "manifest": "1972082087467190270",
+      "version": "1.51.2"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.animals",
+      "name": "[LFS] UI Rethemed - Animals",
+      "source": "workshop",
+      "workshopId": "3831602102",
+      "manifest": "8721132473287661202",
+      "version": "1.8.0"
+    },
+    {
+      "packageId": "com.bymarcin.architecticons",
+      "name": "Architect Icons",
+      "source": "workshop",
+      "workshopId": "1195427067",
+      "manifest": "4814654737112374113"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.architect",
+      "name": "[LFS] UI Rethemed - Architect",
+      "source": "workshop",
+      "workshopId": "3830054994",
+      "manifest": "6045917057563061779",
+      "version": "1.16.0"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.assign",
+      "name": "[LFS] UI Rethemed - Assign",
+      "source": "workshop",
+      "workshopId": "3852278467",
+      "manifest": "6365062344277027063",
+      "version": "1.4.0"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.colonistcard",
+      "name": "[LFS] UI Rethemed - Colonist Card",
+      "source": "workshop",
+      "workshopId": "3828206639",
+      "manifest": "3524020865241894240",
+      "version": "1.20.0"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.colonistportrait",
+      "name": "[LFS] UI Rethemed - Colonist Portrait",
+      "source": "workshop",
+      "workshopId": "3847790828",
+      "manifest": "1236587603625873160",
+      "version": "1.9.0"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.factions",
+      "name": "[LFS] UI Rethemed - Factions",
+      "source": "workshop",
+      "workshopId": "3832850311",
+      "manifest": "1559068580260398121",
+      "version": "1.4.0"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.history",
+      "name": "[LFS] UI Rethemed - History",
+      "source": "workshop",
+      "workshopId": "3830774158",
+      "manifest": "8360672454469198628",
+      "version": "1.3.0"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.ideology",
+      "name": "[LFS] UI Rethemed - Ideology",
+      "source": "workshop",
+      "workshopId": "3834172773",
+      "manifest": "8927995202822977191",
+      "version": "1.7.0"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.infocard",
+      "name": "[LFS] UI Rethemed - Info Card",
+      "source": "workshop",
+      "workshopId": "3843294270",
+      "manifest": "7518994341917852562",
+      "version": "1.3.0"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.inspectortabs",
+      "name": "[LFS] UI Rethemed - Inspector Tabs",
+      "source": "workshop",
+      "workshopId": "3825029855",
+      "manifest": "7268762120431835244",
+      "version": "2.8.0"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.loadingscreen",
+      "name": "[LFS] UI Rethemed - Loading Screen",
+      "source": "workshop",
+      "workshopId": "3850563963",
+      "manifest": "962630296384305519",
+      "version": "1.6.1"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.mainbar",
+      "name": "[LFS] UI Rethemed - Main Bar",
+      "source": "workshop",
+      "workshopId": "3826865706",
+      "manifest": "4826855331060576319",
+      "version": "1.14.2"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.notifications",
+      "name": "[LFS] UI Rethemed - Notifications",
+      "source": "workshop",
+      "workshopId": "3827650605",
+      "manifest": "787102958516978245",
+      "version": "1.10.0"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.plants",
+      "name": "[LFS] UI Rethemed - Plants",
+      "source": "workshop",
+      "workshopId": "3854696459",
+      "manifest": "6763822245013237159",
+      "version": "1.6.0"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.quests",
+      "name": "[LFS] UI Rethemed - Quests",
+      "source": "workshop",
+      "workshopId": "3829391880",
+      "manifest": "4212454349097740465",
+      "version": "1.5.0"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.relationships",
+      "name": "[LFS] UI Rethemed - Relationships",
+      "source": "workshop",
+      "workshopId": "3840876824",
+      "manifest": "5157580741327220766",
+      "version": "1.1.2"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.research",
+      "name": "[LFS] UI Rethemed - Research",
+      "source": "workshop",
+      "workshopId": "3856674104",
+      "manifest": "6369959393682215687",
+      "version": "1.12.0"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.saves",
+      "name": "[LFS] UI Rethemed - Saves",
+      "source": "workshop",
+      "workshopId": "3853842975",
+      "manifest": "5249784227560041202",
+      "version": "1.3.3"
+    },
+    {
+      "packageId": "unon.noburnmetal",
+      "name": "No Burn Metal",
+      "source": "workshop",
+      "workshopId": "1923990111",
+      "manifest": "1166070194457357379"
+    },
+    {
+      "packageId": "mehni.pickupandhaul",
+      "name": "Pick Up And Haul",
+      "source": "workshop",
+      "workshopId": "1279012058",
+      "manifest": "8415086779356677541"
+    },
+    {
+      "packageId": "peren.diagonalwalls",
+      "name": "Vanilla Diagonal Walls",
+      "source": "workshop",
+      "workshopId": "3815597808",
+      "manifest": "6257013619624671978"
+    },
+    {
+      "packageId": "rabiosus.minesight",
+      "name": "Mine Sight",
+      "source": "workshop",
+      "workshopId": "3769804600",
+      "manifest": "6876883718058272420"
+    },
+    {
+      "packageId": "victor.wallsaresolid",
+      "name": "Walls are solid",
+      "source": "workshop",
+      "workshopId": "2896548513",
+      "manifest": "7223599773045793545"
+    },
+    {
+      "packageId": "petetimessix.simplesidearms",
+      "name": "Simple sidearms",
+      "source": "workshop",
+      "workshopId": "927155256",
+      "manifest": "3392137142838353190"
+    },
+    {
+      "packageId": "costel.stylishdialogs",
+      "name": "Stylish Dialogs",
+      "source": "workshop",
+      "workshopId": "3827006806",
+      "manifest": "5030024207187698826"
+    },
+    {
+      "packageId": "brrainz.achtung",
+      "name": "Achtung!",
+      "source": "workshop",
+      "workshopId": "730936602",
+      "manifest": "7763153298306359437",
+      "version": "4.1.15"
+    },
+    {
+      "packageId": "ferny.nomodlistonloading",
+      "name": "No Modlist on Loading",
+      "source": "workshop",
+      "workshopId": "3618480405",
+      "manifest": "3682093387999427228"
+    },
+    {
+      "packageId": "dubwise.dubsmintminimap",
+      "name": "Dubs Mint Minimap",
+      "source": "workshop",
+      "workshopId": "1662119905",
+      "manifest": "9214491100345345794",
+      "version": "1.3.821"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.schedule",
+      "name": "[LFS] UI Rethemed - Schedule",
+      "source": "workshop",
+      "workshopId": "3844746798",
+      "manifest": "4122183188927509992",
+      "version": "1.6.0"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.wildlife",
+      "name": "[LFS] UI Rethemed - Wildlife",
+      "source": "workshop",
+      "workshopId": "3828731834",
+      "manifest": "7628481300790663819",
+      "version": "1.7.0"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.work",
+      "name": "[LFS] UI Rethemed - Work",
+      "source": "workshop",
+      "workshopId": "3835296643",
+      "manifest": "5703482066209067560",
+      "version": "1.11.0"
+    },
+    {
+      "packageId": "jellycreative.amanaodyssey",
+      "name": "MANA ODYSSEY",
+      "source": "workshop",
+      "workshopId": "3846855664",
+      "manifest": "240899096281136760",
+      "version": "1.0.5.1"
+    },
+    {
+      "packageId": "nals.facialanimation",
+      "name": "[NL] Facial Animation - WIP",
+      "source": "workshop",
+      "workshopId": "1635901197",
+      "manifest": "3790954864086054279"
+    },
+    {
+      "packageId": "nals.facialanimationexperimentals",
+      "name": "[NL] Facial Animation - Experimentals",
+      "source": "workshop",
+      "workshopId": "2581693737",
+      "manifest": "2624589980888742404"
+    },
+    {
+      "packageId": "adaptive.storage.framework",
+      "name": "Adaptive Storage Framework",
+      "source": "workshop",
+      "workshopId": "3854181992",
+      "manifest": "1448367278614790226"
+    },
+    {
+      "packageId": "sbz.neatstoragefridge",
+      "name": "[sbz] Fridge",
+      "source": "workshop",
+      "workshopId": "3486264784",
+      "manifest": "2614314397564441856"
+    },
+    {
+      "packageId": "sbz.gravshipstorage",
+      "name": "[sbz] Gravship Storage",
+      "source": "workshop",
+      "workshopId": "3537905298",
+      "manifest": "7993229158176426381"
+    },
+    {
+      "packageId": "sbz.neatstorage",
+      "name": "[sbz] Neat Storage",
+      "source": "workshop",
+      "workshopId": "3416243474",
+      "manifest": "7002697978679501469"
+    },
+    {
+      "packageId": "oskarpotocki.vanillafactionsexpanded.core",
+      "name": "Vanilla Expanded Framework",
+      "source": "workshop",
+      "workshopId": "2023507013",
+      "manifest": "8504234514368186877"
+    },
+    {
+      "packageId": "sarg.alphabiomes",
+      "name": "Alpha Biomes",
+      "source": "workshop",
+      "workshopId": "1841354677",
+      "manifest": "3504038161516125313"
+    },
+    {
+      "packageId": "sarg.alphabooks",
+      "name": "Alpha Books",
+      "source": "workshop",
+      "workshopId": "3403180654",
+      "manifest": "4925754275190505708"
+    },
+    {
+      "packageId": "sarg.alphacrafts",
+      "name": "Alpha Crafts",
+      "source": "workshop",
+      "workshopId": "3382446150",
+      "manifest": "2926062932545636222"
+    },
+    {
+      "packageId": "sarg.alphamemes",
+      "name": "Alpha Memes",
+      "source": "workshop",
+      "workshopId": "2661356814",
+      "manifest": "4838935552233506101"
+    },
+    {
+      "packageId": "telardo.dragselect",
+      "name": "DragSelect",
+      "source": "workshop",
+      "workshopId": "2599942235",
+      "manifest": "6078822941544809473",
+      "version": "1.7.0.2"
+    },
+    {
+      "packageId": "caesarv6.damageindicators",
+      "name": "Damage Indicators [1.7]",
+      "source": "workshop",
+      "workshopId": "2016331497",
+      "manifest": "4793732821032762535"
+    },
+    {
+      "packageId": "hawkwood.floorsarealmostworthless",
+      "name": "Floors Are (Absolutely) Worthless",
+      "source": "workshop",
+      "workshopId": "2960126462",
+      "manifest": "2320174828854522371"
+    },
+    {
+      "packageId": "m00nl1ght.geologicallandforms",
+      "name": "Geological Landforms",
+      "source": "workshop",
+      "workshopId": "2773943594",
+      "manifest": "6440257757492998097"
+    },
+    {
+      "packageId": "assssssqwww.visualtweaks",
+      "name": "More Shader Visuals",
+      "source": "workshop",
+      "workshopId": "3835938747",
+      "manifest": "3914847459999706143"
+    },
+    {
+      "packageId": "arkymn.moretraitslots",
+      "name": "More Trait Slots",
+      "source": "workshop",
+      "workshopId": "3639215530",
+      "manifest": "2704389814881338385"
+    },
+    {
+      "packageId": "oels.nanamefloors",
+      "name": "NANAME Floors",
+      "source": "workshop",
+      "workshopId": "3293767181",
+      "manifest": "2662131137585761316"
+    },
+    {
+      "packageId": "chaoticenrico.smoothterrain",
+      "name": "Smooth Terrain",
+      "source": "workshop",
+      "workshopId": "3502765685",
+      "manifest": "1173528892166130909"
+    },
+    {
+      "packageId": "zal.personaldoors",
+      "name": "Personal Doors (Continued)",
+      "source": "workshop",
+      "workshopId": "3592669060",
+      "manifest": "1683267054029262340",
+      "version": "1.0.3"
+    },
+    {
+      "packageId": "dhultgren.smarterconstruction",
+      "name": "Smarter Construction",
+      "source": "workshop",
+      "workshopId": "2202185773",
+      "manifest": "3355610644864053477"
+    },
+    {
+      "packageId": "carnysenpai.traitraritycolors",
+      "name": "Trait Rarity Colors",
+      "source": "workshop",
+      "workshopId": "1751884355",
+      "manifest": "2329618271358189752"
+    },
+    {
+      "packageId": "memegoddess.runandgun",
+      "name": "RunAndGun - Continued",
+      "source": "workshop",
+      "workshopId": "3562365100",
+      "manifest": "2338818523161962788"
+    },
+    {
+      "packageId": "nephlite.orbitaltradecolumn",
+      "name": "Utility Columns",
+      "source": "workshop",
+      "workshopId": "2013476665",
+      "manifest": "1980340170080679362"
+    },
+    {
+      "packageId": "lucifer.realisticrooms",
+      "name": "Realistic Rooms Rewritten",
+      "source": "workshop",
+      "workshopId": "2558042766",
+      "manifest": "6165631451469798685"
+    },
+    {
+      "packageId": "dawnsglow.qualcolor",
+      "name": "Quality Colors (Continued)",
+      "source": "workshop",
+      "workshopId": "3513846773",
+      "manifest": "3709508317908650919"
+    },
+    {
+      "packageId": "rebuild.cotr.doorsandcorners",
+      "name": "ReBuild: Doors and Corners",
+      "source": "workshop",
+      "workshopId": "3262718980",
+      "manifest": "7044592254516841865",
+      "version": "1.6-Miller-rev2"
+    },
+    {
+      "packageId": "rebuild.embrasures",
+      "name": "Rebuild: Embrasures",
+      "source": "workshop",
+      "workshopId": "3500482839",
+      "manifest": "5678336981023772926",
+      "version": "1"
+    },
+    {
+      "packageId": "lordfelix.layeredwalldestructionfork",
+      "name": "Layered Wall Destruction Fork",
+      "source": "workshop",
+      "workshopId": "3832512386",
+      "manifest": "6349298921958088866",
+      "version": "0.1.0"
+    },
+    {
+      "packageId": "memegoddess.giddyup",
+      "name": "Giddy-Up 2 - Continued",
+      "source": "workshop",
+      "workshopId": "3674332861",
+      "manifest": "8731132415861411377",
+      "version": "2.2.5"
+    },
+    {
+      "packageId": "vanillaexpanded.gravship",
+      "name": "Vanilla Gravship Expanded - Chapter 1",
+      "source": "workshop",
+      "workshopId": "3609835606",
+      "manifest": "1697247990624203163"
+    },
+    {
+      "packageId": "vanillaracesexpanded.customicons",
+      "name": "Vanilla Races Expanded - Custom Icons",
+      "source": "workshop",
+      "workshopId": "2917311689",
+      "manifest": "3098256960633059438"
+    },
+    {
+      "packageId": "vanillaracesexpanded.fungoid",
+      "name": "Vanilla Races Expanded - Fungoid",
+      "source": "workshop",
+      "workshopId": "3042690053",
+      "manifest": "8101757589093471843"
+    },
+    {
+      "packageId": "vanillaracesexpanded.genie",
+      "name": "Vanilla Races Expanded - Genie",
+      "source": "workshop",
+      "workshopId": "2901424072",
+      "manifest": "6868504500543173530"
+    },
+    {
+      "packageId": "vanillaracesexpanded.highmate",
+      "name": "Vanilla Races Expanded - Highmate",
+      "source": "workshop",
+      "workshopId": "2995385834",
+      "manifest": "4319211478706236111"
+    },
+    {
+      "packageId": "vanillaracesexpanded.hussar",
+      "name": "Vanilla Races Expanded - Hussar",
+      "source": "workshop",
+      "workshopId": "2893586390",
+      "manifest": "844276605767110102"
+    },
+    {
+      "packageId": "vanillaracesexpanded.lycanthrope",
+      "name": "Vanilla Races Expanded - Lycanthrope",
+      "source": "workshop",
+      "workshopId": "3114453100",
+      "manifest": "7586228364939270522"
+    },
+    {
+      "packageId": "vanillaracesexpanded.phytokin",
+      "name": "Vanilla Races Expanded - Phytokin",
+      "source": "workshop",
+      "workshopId": "2927323805",
+      "manifest": "1704630671400059905"
+    },
+    {
+      "packageId": "vanillaracesexpanded.pigskin",
+      "name": "Vanilla Races Expanded - Pigskin",
+      "source": "workshop",
+      "workshopId": "3164798809",
+      "manifest": "3651093653757900446"
+    },
+    {
+      "packageId": "vanillaracesexpanded.sanguophage",
+      "name": "Vanilla Races Expanded - Sanguophage",
+      "source": "workshop",
+      "workshopId": "2963116383",
+      "manifest": "1028641705197599060"
+    },
+    {
+      "packageId": "vanillaracesexpanded.saurid",
+      "name": "Vanilla Races Expanded - Saurid",
+      "source": "workshop",
+      "workshopId": "2880990495",
+      "manifest": "3737877003187456633"
+    },
+    {
+      "packageId": "vanillaracesexpanded.starjack",
+      "name": "Vanilla Races Expanded - Starjack",
+      "source": "workshop",
+      "workshopId": "3531912428",
+      "manifest": "926546702039130931"
+    },
+    {
+      "packageId": "vanillaracesexpanded.waster",
+      "name": "Vanilla Races Expanded - Waster",
+      "source": "workshop",
+      "workshopId": "2983471725",
+      "manifest": "3055157492374418718"
+    },
+    {
+      "packageId": "addvans.walktheworld",
+      "name": "Walk the World",
+      "source": "workshop",
+      "workshopId": "3546716725",
+      "manifest": "5879141440344071627"
+    },
+    {
+      "packageId": "vanillaexpanded.recycling",
+      "name": "Vanilla Recycling Expanded",
+      "source": "workshop",
+      "workshopId": "3155781848",
+      "manifest": "4359570922284147934"
+    },
+    {
+      "packageId": "vanillaracesexpanded.android",
+      "name": "Vanilla Races Expanded - Android",
+      "source": "workshop",
+      "workshopId": "2975771801",
+      "manifest": "2710571130810763436",
+      "version": "1.1.0"
+    },
+    {
+      "packageId": "sarg.alphamechs",
+      "name": "Alpha Mechs",
+      "source": "workshop",
+      "workshopId": "2973169158",
+      "manifest": "7986414362300110791"
+    },
+    {
+      "packageId": "vanillaracesexpanded.archon",
+      "name": "Vanilla Races Expanded - Archon",
+      "source": "workshop",
+      "workshopId": "3067715093",
+      "manifest": "4910863743087934370"
+    },
+    {
+      "packageId": "vanillaexpanded.vanillabackstoriesexpanded",
+      "name": "Vanilla Backstories Expanded",
+      "source": "workshop",
+      "workshopId": "2861806869",
+      "manifest": "3394449330011037832"
+    },
+    {
+      "packageId": "ferny.replacelib",
+      "name": "ReplaceLib",
+      "source": "workshop",
+      "workshopId": "3417393194",
+      "manifest": "7778278776663066153"
+    },
+    {
+      "packageId": "vanillaexpanded.vfepropsanddecor",
+      "name": "Vanilla Furniture Expanded - Props and Decor",
+      "source": "workshop",
+      "workshopId": "2102143149",
+      "manifest": "3323128651162343441"
+    },
+    {
+      "packageId": "ferny.propscore",
+      "name": "More Prop Categories",
+      "source": "workshop",
+      "workshopId": "3167021055",
+      "manifest": "7660970061848218442"
+    },
+    {
+      "packageId": "ferny.progressionstorage",
+      "name": "Progression: Storage",
+      "source": "workshop",
+      "workshopId": "3292746186",
+      "manifest": "7451615484612542690"
+    },
+    {
+      "packageId": "vanillaexpanded.skills",
+      "name": "Vanilla Skills Expanded",
+      "source": "workshop",
+      "workshopId": "3400246558",
+      "manifest": "2563598315258715538"
+    },
+    {
+      "packageId": "sarg.alphaskills",
+      "name": "Alpha Skills",
+      "source": "workshop",
+      "workshopId": "3448953006",
+      "manifest": "5051925217094086587"
+    },
+    {
+      "packageId": "localghost.betterselectnext",
+      "name": "Better Select Next",
+      "source": "workshop",
+      "workshopId": "3214148704",
+      "manifest": "7727689320850474202"
+    },
+    {
+      "packageId": "vanillaexpanded.vnutriente",
+      "name": "Vanilla Nutrient Paste Expanded",
+      "source": "workshop",
+      "workshopId": "2920385763",
+      "manifest": "6976108757145696070"
+    },
+    {
+      "packageId": "vanillaquestsexpanded.ancients",
+      "name": "Vanilla Quests Expanded - Ancients",
+      "source": "workshop",
+      "workshopId": "3618306875",
+      "manifest": "5739256429735655250"
+    },
+    {
+      "packageId": "vanillaquestsexpanded.cryptoforge",
+      "name": "Vanilla Quests Expanded - Cryptoforge",
+      "source": "workshop",
+      "workshopId": "3461526070",
+      "manifest": "1163159963364526758"
+    },
+    {
+      "packageId": "vanillaquestsexpanded.deadlife",
+      "name": "Vanilla Quests Expanded - Deadlife",
+      "source": "workshop",
+      "workshopId": "3497226454",
+      "manifest": "2500280181488214558"
+    },
+    {
+      "packageId": "vanillaquestsexpanded.dronefactory",
+      "name": "Vanilla Quests Expanded - Drone Factory",
+      "source": "workshop",
+      "workshopId": "3733951755",
+      "manifest": "4730192629806439663"
+    },
+    {
+      "packageId": "vanillaquestsexpanded.generator",
+      "name": "Vanilla Quests Expanded - The Generator",
+      "source": "workshop",
+      "workshopId": "3411401573",
+      "manifest": "2920636030533473074"
+    },
+    {
+      "packageId": "vanillaexpanded.vchemfuele",
+      "name": "Vanilla Chemfuel Expanded",
+      "source": "workshop",
+      "workshopId": "2792917473",
+      "manifest": "1064332165976596119"
+    },
+    {
+      "packageId": "quartz.floorstoragetanks",
+      "name": "Floor-Mounted Fuel Tanks",
+      "source": "workshop",
+      "workshopId": "3625783623",
+      "manifest": "1539381265181606351"
+    },
+    {
+      "packageId": "battiebear.battiepatch.lockdown",
+      "name": "BattIePatch: Lockdown!",
+      "source": "workshop",
+      "workshopId": "3512202115",
+      "manifest": "1501296351820043688"
+    },
+    {
+      "packageId": "andromeda.nicebilltab",
+      "name": "Nice Bill Tab",
+      "source": "workshop",
+      "workshopId": "3520130671",
+      "manifest": "8747170358935443164"
+    },
+    {
+      "packageId": "mlie.runandhide",
+      "name": "Run and Hide (Continued)",
+      "source": "workshop",
+      "workshopId": "2022480344",
+      "manifest": "7393603468260525840",
+      "version": "1.7.1"
+    },
+    {
+      "packageId": "evileyeguy.weatherreimagined",
+      "name": "Weather Reimagined",
+      "source": "workshop",
+      "workshopId": "3838111458",
+      "manifest": "4977151106448864648"
+    },
+    {
+      "packageId": "vanillaracesexpanded.insector",
+      "name": "Vanilla Races Expanded - Insector",
+      "source": "workshop",
+      "workshopId": "3260509684",
+      "manifest": "2024531538515269233"
+    },
+    {
+      "packageId": "vanillaexpanded.gravship2",
+      "name": "Vanilla Gravship Expanded - Chapter 2",
+      "source": "workshop",
+      "workshopId": "3799737423",
+      "manifest": "6315676466885611667"
+    },
+    {
+      "packageId": "sarg.alphaanimals",
+      "name": "Alpha Animals",
+      "source": "workshop",
+      "workshopId": "1541721856",
+      "manifest": "8952515331501429926"
+    },
+    {
+      "packageId": "ih.clean.textures",
+      "name": "Clean Textures",
+      "source": "workshop",
+      "workshopId": "2865361569",
+      "manifest": "3490733254467540052"
+    },
+    {
+      "packageId": "sarg.alphagenes",
+      "name": "Alpha Genes",
+      "source": "workshop",
+      "workshopId": "2891845502",
+      "manifest": "1460009500873184974"
+    },
+    {
+      "packageId": "frozensnowfox.betterexplorationloot",
+      "name": "[FSF] Better Exploration Loot",
+      "source": "workshop",
+      "workshopId": "3526957922",
+      "manifest": "9098467466746426220"
+    },
+    {
+      "packageId": "vanillaexpanded.vmemese",
+      "name": "Vanilla Ideology Expanded - Memes and Structures",
+      "source": "workshop",
+      "workshopId": "2636329500",
+      "manifest": "4464707461485806407"
+    },
+    {
+      "packageId": "redaquasurfer.spirits",
+      "name": "Spirits",
+      "source": "workshop",
+      "workshopId": "3472437470",
+      "manifest": "7294405082414152567"
+    },
+    {
+      "packageId": "ghxx.techadvancing",
+      "name": "Tech Advancing",
+      "source": "workshop",
+      "workshopId": "735268789",
+      "manifest": "7592194049702790667"
+    },
+    {
+      "packageId": "ferny.progressiongravship",
+      "name": "Progression: Gravship",
+      "source": "workshop",
+      "workshopId": "3522893553",
+      "manifest": "5701575124202564122"
+    },
+    {
+      "packageId": "vanillaexpanded.vee",
+      "name": "Vanilla Events Expanded",
+      "source": "workshop",
+      "workshopId": "1938420742",
+      "manifest": "6915869305749377436"
+    },
+    {
+      "packageId": "oskarpotocki.vfe.empire",
+      "name": "Vanilla Factions Expanded - Empire",
+      "source": "workshop",
+      "workshopId": "2938820380",
+      "manifest": "3417201117127457836"
+    },
+    {
+      "packageId": "vanillaexpanded.vplantsemushrooms",
+      "name": "Vanilla Plants Expanded - Mushrooms",
+      "source": "workshop",
+      "workshopId": "3006389281",
+      "manifest": "1783393050034590834"
+    },
+    {
+      "packageId": "ferny.progressionagriculture",
+      "name": "Progression: Agriculture",
+      "source": "workshop",
+      "workshopId": "3418017359",
+      "manifest": "4383772508123652841"
+    },
+    {
+      "packageId": "avilmask.commonsense",
+      "name": "Common Sense",
+      "source": "workshop",
+      "workshopId": "1561769193",
+      "manifest": "3509214851507018209"
+    },
+    {
+      "packageId": "steve524.tradingspot",
+      "name": "Trading Spot",
+      "source": "workshop",
+      "workshopId": "3860160432",
+      "manifest": "39233639496919573",
+      "version": "1.7.0"
+    },
+    {
+      "packageId": "vanillaexpanded.vexploratione",
+      "name": "Vanilla Landmarks Expanded",
+      "source": "workshop",
+      "workshopId": "3656316229",
+      "manifest": "714414978291795180"
+    },
+    {
+      "packageId": "vanillaexpanded.vanillatraitsexpanded",
+      "name": "Vanilla Traits Expanded",
+      "source": "workshop",
+      "workshopId": "2296404655",
+      "manifest": "2282174066887392406"
+    },
+    {
+      "packageId": "ferny.progressionpower",
+      "name": "Progression: Power",
+      "source": "workshop",
+      "workshopId": "3841675689",
+      "manifest": "4530397174333690827"
+    },
+    {
+      "packageId": "cabbage.rimcities",
+      "name": "RimCities",
+      "source": "workshop",
+      "workshopId": "1775170117",
+      "manifest": "5439111812984935500"
+    },
+    {
+      "packageId": "rimworld.multiplayer",
+      "name": "RimWorld Multiplayer",
+      "source": "workshop",
+      "workshopId": "3825809806",
+      "manifest": "3964309925509809054",
+      "version": "0.64"
+    },
+    {
+      "packageId": "mpcompat.lfs.core",
+      "name": "[AE-MPCompat] - [LFS] UI Rethemed - Core",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_LfsCore",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.lfs.animals",
+      "name": "[AE-MPCompat] - [LFS] UI Rethemed - Animals",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_LfsAnimals",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.lfs.assign",
+      "name": "[AE-MPCompat] - [LFS] UI Rethemed - Assign",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_LfsAssign",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.lfs.colonistcard",
+      "name": "[AE-MPCompat] - [LFS] UI Rethemed - Colonist Card",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_LfsColonistCard",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.lfs.colonistportrait",
+      "name": "[AE-MPCompat] - [LFS] UI Rethemed - Colonist Portrait",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_LfsColonistPortrait",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.lfs.factions",
+      "name": "[AE-MPCompat] - [LFS] UI Rethemed - Factions",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_LfsFactions",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.lfs.history",
+      "name": "[AE-MPCompat] - [LFS] UI Rethemed - History",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_LfsHistory",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.lfs.ideology",
+      "name": "[AE-MPCompat] - [LFS] UI Rethemed - Ideology",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_LfsIdeology",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.lfs.inspectortabs",
+      "name": "[AE-MPCompat] - [LFS] UI Rethemed - Inspector Tabs",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_LfsInspectorTabs",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.lfs.mainbar",
+      "name": "[AE-MPCompat] - [LFS] UI Rethemed - Main Bar",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_LfsMainBar",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.lfs.quests",
+      "name": "[AE-MPCompat] - [LFS] UI Rethemed - Quests",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_LfsQuests",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.lfs.research",
+      "name": "[AE-MPCompat] - [LFS] UI Rethemed - Research",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_LfsResearch",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.achtung",
+      "name": "[AE-MPCompat] - Achtung!",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_Achtung",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.lfs.notifications",
+      "name": "[AE-MPCompat] - [LFS] UI Rethemed - Notifications",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_LfsNotifications",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.lfs.wildlife",
+      "name": "[AE-MPCompat] - [LFS] UI Rethemed - Wildlife",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_LfsWildlife",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.lfs.work",
+      "name": "[AE-MPCompat] - [LFS] UI Rethemed - Work",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_LfsWork",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.lfs.plants",
+      "name": "[AE-MPCompat] - [LFS] UI Rethemed - Plants",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_LfsPlants",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "aoba.framework",
+      "name": "Fortified Features Framework",
+      "source": "workshop",
+      "workshopId": "3498575851",
+      "manifest": "8065863569311865800"
+    },
+    {
+      "packageId": "aoba.exosuit.framework",
+      "name": "Exosuit Framework",
+      "source": "workshop",
+      "workshopId": "3352894993",
+      "manifest": "333389828045973640"
+    },
+    {
+      "packageId": "emitbreaker.mim.wh40k.core",
+      "name": "MIM - WH40k Core",
+      "source": "workshop",
+      "workshopId": "3092884094",
+      "manifest": "5186670348771359603",
+      "version": "378.1.0"
+    },
+    {
+      "packageId": "emitbreaker.mim.wh40k.am.core",
+      "name": "MIM Warhammer 40k Cult Mechanicus Core",
+      "source": "workshop",
+      "workshopId": "3858291720",
+      "manifest": "5651974476166208489",
+      "version": "45.0.9"
+    },
+    {
+      "packageId": "mpcompat.wh40k",
+      "name": "[AE-MPCompat] - MIM - WH40k Core",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_WH40k",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "cruesoe.resourcereadoutplus",
+      "name": "Resource Readout+",
+      "source": "workshop",
+      "workshopId": "3844147232",
+      "manifest": "2081368387183754766",
+      "version": "261229"
+    },
+    {
+      "packageId": "wemd.realisticdarkness",
+      "name": "Realistic Darkness 1.7 - Private Port",
+      "source": "workshop",
+      "workshopId": "3854622717",
+      "manifest": "7407294891399846664",
+      "version": "1.7.0.1"
+    },
+    {
+      "packageId": "holocenehorror.realisticrivers",
+      "name": "Realistic Water",
+      "source": "workshop",
+      "workshopId": "3836456822",
+      "manifest": "5380237605014990766",
+      "version": "1.7.7"
+    },
+    {
+      "packageId": "mpcompat.realisticwater",
+      "name": "[AE-MPCompat] - Realistic Water",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_RealisticWater",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "senilia.bulletsounds",
+      "name": "Bullet Sounds",
+      "source": "workshop",
+      "workshopId": "3806470380",
+      "manifest": "7755084092197232966"
+    },
+    {
+      "packageId": "aoba.deadmanswitch.core",
+      "name": "The Dead Man's Switch",
+      "source": "workshop",
+      "workshopId": "3819799478",
+      "manifest": "7449110138617685575",
+      "version": "2.0.5"
+    },
+    {
+      "packageId": "memegoddess.searchanddestroy",
+      "name": "Search and Destroy (Continued)",
+      "source": "workshop",
+      "workshopId": "3232242247",
+      "manifest": "5316962328437943415"
+    },
+    {
+      "packageId": "breadmo.cinders",
+      "name": "Cinders of the Embergarden",
+      "source": "workshop",
+      "workshopId": "3421959154",
+      "manifest": "7179833009273752558"
+    },
+    {
+      "packageId": "aoba.deadmanswitch.ancientcorps",
+      "name": "The Dead Man's Switch - AncientCorps",
+      "source": "workshop",
+      "workshopId": "3469398006",
+      "manifest": "1028773048300149144",
+      "version": "2.0.0"
+    },
+    {
+      "packageId": "aoba.deadmanswitch.expedition",
+      "name": "The Dead Man's Switch - Expedition",
+      "source": "workshop",
+      "workshopId": "3689879335",
+      "manifest": "8307932519831185681",
+      "version": "0.7"
+    },
+    {
+      "packageId": "aoba.deadmanswitch.mobiledragoon",
+      "name": "The Dead Man's Switch - MobileDragoon",
+      "source": "workshop",
+      "workshopId": "3377130226",
+      "manifest": "3242334419344811771"
+    },
+    {
+      "packageId": "aoba.deadmanswitch.synthetic",
+      "name": "The Dead Man's Switch - Synthetic",
+      "source": "workshop",
+      "workshopId": "3374615241",
+      "manifest": "4237900289533475664"
+    },
+    {
+      "packageId": "cephalopod.deadmanswitch.synthriada",
+      "name": "The Dead Man's Switch - Synthriada",
+      "source": "workshop",
+      "workshopId": "3835512735",
+      "manifest": "4264097984843367707"
+    },
+    {
+      "packageId": "mpcompat.deadmanswitch",
+      "name": "[AE-MPCompat] - The Dead Man's Switch",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_DeadManSwitch",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "ferny.progressionbionics",
+      "name": "Progression: Bionics",
+      "source": "workshop",
+      "workshopId": "3819707781",
+      "manifest": "5947441693839988201"
+    },
+    {
+      "packageId": "ferny.progressionrobotics2",
+      "name": "Progression: Robotics",
+      "source": "workshop",
+      "workshopId": "3736402055",
+      "manifest": "6804407689887052646"
+    },
+    {
+      "packageId": "ferny.progressionproduction",
+      "name": "Progression: Production",
+      "source": "workshop",
+      "workshopId": "3453408412",
+      "manifest": "105294670220912136"
+    },
+    {
+      "packageId": "zal.researchspot",
+      "name": "Research Spot (Continued)",
+      "source": "workshop",
+      "workshopId": "2961577800",
+      "manifest": "4922434898800988252",
+      "version": "1.0.3"
+    },
+    {
+      "packageId": "ferny.progressionkitchen",
+      "name": "Progression: Kitchen",
+      "source": "workshop",
+      "workshopId": "3424640315",
+      "manifest": "5046312598085718178"
+    },
+    {
+      "packageId": "groovy.visualprogression.framework",
+      "name": "Visual Progression Framework",
+      "source": "workshop",
+      "workshopId": "3834891951",
+      "manifest": "4399453279475579209",
+      "version": "1.8"
+    },
+    {
+      "packageId": "rimworks.rimlogging",
+      "name": "RimLogging",
+      "source": "workshop",
+      "workshopId": "3733484696",
+      "manifest": "2067715858923345545"
+    },
+    {
+      "packageId": "mpcompat.progressionrobotics",
+      "name": "[AE-MPCompat] - Progression: Robotics - Research Tags",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_ProgressionRobotics",
+      "commit": "d2f35ef935464563c27d6d16a6a151e18e62bcc2",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.progressionagriculture",
+      "name": "[AE-MPCompat] - Progression: Agriculture",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_ProgressionAgriculture",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.lfs.playerpreferences",
+      "name": "[AE-MPCompat] - [LFS] UI Rethemed - Architect",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_LfsPlayerPreferences",
+      "commit": "d2f35ef935464563c27d6d16a6a151e18e62bcc2",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "chaoticenrico.bettertrees",
+      "name": "Better Trees",
+      "source": "workshop",
+      "workshopId": "3539609975",
+      "manifest": "3377007427112454586"
+    },
+    {
+      "packageId": "mpcompat.runandgun.feedback",
+      "name": "[AE-MPCompat] - RunAndGun - Continued",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_RunAndGunFeedback",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.bulletsounds",
+      "name": "[AE-MPCompat] - Bullet Sounds",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_BulletSounds",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.searchanddestroy.feedback",
+      "name": "[AE-MPCompat] - Search and Destroy (Continued)",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_SearchAndDestroyFeedback",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "pb3n.simplewarrants",
+      "name": "Simple Warrants",
+      "source": "workshop",
+      "workshopId": "2676828755",
+      "manifest": "5462597607141550376"
+    },
+    {
+      "packageId": "jelheb.rusticmealretexture",
+      "name": "Rustic Meal Retexture",
+      "source": "workshop",
+      "workshopId": "3453364177",
+      "manifest": "5726461289697032383"
+    },
+    {
+      "packageId": "sirvan.hemogentexture",
+      "name": "Van's Retexture : Hemogen Vials",
+      "source": "workshop",
+      "workshopId": "3453224032",
+      "manifest": "9024836941606497594"
+    },
+    {
+      "packageId": "hexacon.chemretext",
+      "name": "Chemfuel Retextured : For Medieval and Tribal",
+      "source": "workshop",
+      "workshopId": "3454176238",
+      "manifest": "2082010107107796682"
+    },
+    {
+      "packageId": "nenahodpati.chemfuel.retexture",
+      "name": "Chemfuel Retexture",
+      "source": "workshop",
+      "workshopId": "3730861087",
+      "manifest": "938566466885500344"
+    },
+    {
+      "packageId": "groovy.visualprogression.medievaloverhaulmeals",
+      "name": "Visual Progression: Meals",
+      "source": "workshop",
+      "workshopId": "3834892583",
+      "manifest": "4008951662956540948",
+      "version": "1.2"
+    },
+    {
+      "packageId": "groovy.visualprogression.vanshemogenvials",
+      "name": "Visual Progression: Van's Hemogen Vials",
+      "source": "workshop",
+      "workshopId": "3836592165",
+      "manifest": "8374936485845015570",
+      "version": "1.1"
+    },
+    {
+      "packageId": "groovy.visualprogression.chemfuel",
+      "name": "Visual Progression: Chemfuel",
+      "source": "workshop",
+      "workshopId": "3837997724",
+      "manifest": "2115844269659027133",
+      "version": "1.1"
+    },
+    {
+      "packageId": "hobtook.tradeui",
+      "name": "Trade UI Revised",
+      "source": "workshop",
+      "workshopId": "2683622537",
+      "manifest": "3039046683600738017"
+    },
+    {
+      "packageId": "cain.mineshaft",
+      "name": "Mines 2.0",
+      "source": "workshop",
+      "workshopId": "2503894706",
+      "manifest": "7160751135670153768"
+    },
+    {
+      "packageId": "manaether.aetherion.mainmenueditors",
+      "name": "[Aetherion] Main Menu Editors",
+      "repo": "Manaether/Aetherion-RimWorld-Mods",
+      "branch": "main",
+      "folderName": "MainMenuEditors",
+      "commit": "f52c3ff891ad6171400054a9e231f84573909de0",
+      "source": "local"
+    },
+    {
+      "packageId": "mpcompat.lfs.saves",
+      "name": "[AE-MPCompat] - [LFS] UI Rethemed - Saves",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_LfsSaves",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.progressionrobotics.quests",
+      "name": "[AE-MPCompat] - Progression: Robotics - Quests",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_ProgressionRoboticsQuests",
+      "commit": "d2f35ef935464563c27d6d16a6a151e18e62bcc2",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.rimcities.questcontext",
+      "name": "[AE-MPCompat] - RimCities",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_RimCitiesQuestContext",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.synthriadagenefarm",
+      "name": "[AE-MPCompat] - The Dead Man's Switch - Synthriada",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_SynthriadaGeneFarm",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.techadvancing",
+      "name": "[AE-MPCompat] - Tech Advancing",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_TechAdvancing",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.visualprogression",
+      "name": "[AE-MPCompat] - Visual Progression Framework",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_VisualProgression",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.walktheworld",
+      "name": "[AE-MPCompat] - Walk the World",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_WalkTheWorld",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "lazyfridaystudio.uirethemed.gizmos",
+      "name": "[LFS] UI Rethemed - Gizmos",
+      "source": "workshop",
+      "workshopId": "3864299640",
+      "manifest": "8585511849958434357",
+      "version": "1.10.0"
+    },
+    {
+      "packageId": "limetreesnake.maintenance",
+      "name": "[LTS]Maintenance",
+      "source": "workshop",
+      "workshopId": "2803673873",
+      "manifest": "5070306534267365822"
+    },
+    {
+      "packageId": "automatic.bionicicons",
+      "name": "Bionic icons",
+      "source": "workshop",
+      "workshopId": "1677616980",
+      "manifest": "6849633402129953775"
+    },
+    {
+      "packageId": "smashphil.vehicleframework",
+      "name": "Vehicle Framework",
+      "source": "workshop",
+      "workshopId": "3014915404",
+      "manifest": "5400164109345354887",
+      "version": "1.7.2537 rev31438"
+    },
+    {
+      "packageId": "duz.almosttherefork",
+      "name": "Almost There! Fork",
+      "source": "workshop",
+      "workshopId": "3515165298",
+      "manifest": "8695568570931137873"
+    },
+    {
+      "packageId": "oskarpotocki.vanillavehiclesexpanded",
+      "name": "Vanilla Vehicles Expanded",
+      "source": "workshop",
+      "workshopId": "3014906877",
+      "manifest": "7686031370426690666"
+    },
+    {
+      "packageId": "ferny.progressionwaste",
+      "name": "Progression: Waste",
+      "source": "workshop",
+      "workshopId": "3841676471",
+      "manifest": "8801432193171955601"
+    },
+    {
+      "packageId": "ferny.progressionwarrants",
+      "name": "Progression: Warrants",
+      "source": "workshop",
+      "workshopId": "3270214529",
+      "manifest": "5534370544213549810"
+    },
+    {
+      "packageId": "oskarpotocki.vanillavehiclesexpandedupgrades",
+      "name": "Vanilla Vehicles Expanded - Upgrades",
+      "source": "workshop",
+      "workshopId": "3302208420",
+      "manifest": "8831827821856519619"
+    },
+    {
+      "packageId": "oskarpotocki.vanillavehiclesexpandedtier3",
+      "name": "Vanilla Vehicles Expanded - Tier 3",
+      "source": "workshop",
+      "workshopId": "3047892432",
+      "manifest": "7075091850866235862"
+    },
+    {
+      "packageId": "vanillaexpanded.temperature",
+      "name": "Vanilla Temperature Expanded",
+      "source": "workshop",
+      "workshopId": "3202046258",
+      "manifest": "4325786273861488176"
+    },
+    {
+      "packageId": "ferny.progressiontemperature",
+      "name": "Progression: Temperature",
+      "source": "workshop",
+      "workshopId": "3253283971",
+      "manifest": "5514299537223939711"
+    },
+    {
+      "packageId": "manaether.aetherion.manaodysseyrebalance",
+      "name": "[Aetherion] Mana Odyssey Rebalance – Core Mastery",
+      "repo": "Manaether/Aetherion-RimWorld-Mods",
+      "branch": "main",
+      "folderName": "ManaOdysseyRebalance",
+      "commit": "5a45d1d0700b460d39cca9a1eb4d24da2be5e499",
+      "source": "local"
+    },
+    {
+      "packageId": "manaether.aetherion.manaodysseynutrition",
+      "name": "[Aetherion] Mana Odyssey Rebalance – Spell Balance",
+      "repo": "Manaether/Aetherion-RimWorld-Mods",
+      "branch": "main",
+      "folderName": "ManaOdysseyNutrition",
+      "commit": "db089e38642ac7b5526cb3b2877520ef4a09cf23",
+      "source": "local"
+    },
+    {
+      "packageId": "justabatya.smartautocast",
+      "name": "SmartAutoCast for MANA ODYSSEY",
+      "source": "workshop",
+      "workshopId": "3856532344",
+      "manifest": "8883595629440229324",
+      "version": "1.1.13"
+    },
+    {
+      "packageId": "mpcompat.manaodyssey.ownclocks",
+      "name": "[AE-MPCompat] - MANA ODYSSEY",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_ManaOdysseyOwnClocks",
+      "commit": "294adacf9426636100f7089e8d065c05c6177c29",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.giddyup",
+      "name": "[AE-MPCompat] - Giddy-Up 2 - Continued",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_GiddyUp",
+      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.pawnmotion",
+      "name": "[AE-MPCompat] - RimWorld Multiplayer - Pawn Motion",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_PawnMotion",
+      "commit": "d2f35ef935464563c27d6d16a6a151e18e62bcc2",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mpcompat.colonycleanup",
+      "name": "[AE-MPCompat] - RimWorld Multiplayer - Colony Cleanup",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_ColonyCleanup",
+      "commit": "d2f35ef935464563c27d6d16a6a151e18e62bcc2",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "manaether.aetherion.caravanplanning",
+      "name": "[AE-MPCompat] - Caravan Planning",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_CaravanPlanning",
+      "commit": "6a70b570d1b2550461e84d8685387ae11829b53d",
+      "source": "multiplayer"
+    },
+    {
+      "packageId": "mrk.architectmenuoptimizer",
+      "name": "Architect Menu Optimizer",
+      "source": "workshop",
+      "workshopId": "3697920753",
+      "manifest": "954101076461750093"
+    },
+    {
+      "packageId": "ferny.betterarchitect",
+      "name": "Better Architect Menu",
+      "source": "workshop",
+      "workshopId": "3563882422",
+      "manifest": "4801261157015807535"
+    }
+  ]
+}
