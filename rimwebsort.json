@@ -712,6 +712,15 @@
       "manifest": "5051925217094086587"
     },
     {
+      "packageId": "manaether.aetherion.alphaskillsexpertiseonly",
+      "name": "[AE] - Alpha Skills Expertise Only",
+      "repo": "Manaether/Aetherion-RimWorld-Mods",
+      "branch": "main",
+      "folderName": "AlphaSkillsExpertiseOnly",
+      "commit": "715fa9e7fdb2c24c9246238e7e9f574c5de1ed33",
+      "source": "local"
+    },
+    {
       "packageId": "localghost.betterselectnext",
       "name": "Better Select Next",
       "source": "workshop",
