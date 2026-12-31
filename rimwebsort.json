@@ -1178,13 +1178,6 @@
       "source": "multiplayer"
     },
     {
-      "packageId": "senilia.bulletsounds",
-      "name": "Bullet Sounds",
-      "source": "workshop",
-      "workshopId": "3806470380",
-      "manifest": "7755084092197232966"
-    },
-    {
       "packageId": "aoba.deadmanswitch.core",
       "name": "The Dead Man's Switch",
       "source": "workshop",
@@ -1343,15 +1336,6 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_RunAndGunFeedback",
-      "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
-      "source": "multiplayer"
-    },
-    {
-      "packageId": "mpcompat.bulletsounds",
-      "name": "[AE-MPCompat] - Bullet Sounds",
-      "repo": "Manaether/ColonyTogether-MPCompat",
-      "branch": "main",
-      "folderName": "MPCompat_BulletSounds",
       "commit": "d063b9e4aacf587225ae5506f8ec7bdabee34978",
       "source": "multiplayer"
     },
@@ -1679,6 +1663,13 @@
       "source": "workshop",
       "workshopId": "3563882422",
       "manifest": "4801261157015807535"
+    },
+    {
+      "packageId": "kikohi.bettergroundpenetratingscanner",
+      "name": "Better ground-penetrating scanner",
+      "source": "workshop",
+      "workshopId": "3203274131",
+      "manifest": "1244208390181442939"
     }
   ]
 }
