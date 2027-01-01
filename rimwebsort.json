@@ -1527,7 +1527,7 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_WalkTheWorld",
-      "commit": "7ffd8a5b7c7ec1b9dc32fa3887e5747cb71afbd1",
+      "commit": "eb8a0931d42826cbc80e9c62fb991513000af33d",
       "source": "multiplayer"
     },
     {
@@ -1679,7 +1679,7 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_VehicleInteriorFramework",
-      "commit": "534829383203f181eff7aeafbb26e8db8c824651",
+      "commit": "eb8a0931d42826cbc80e9c62fb991513000af33d",
       "source": "multiplayer"
     },
     {
