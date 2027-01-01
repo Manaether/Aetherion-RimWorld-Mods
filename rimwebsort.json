@@ -61,8 +61,8 @@
       "name": "[LFS] UI Rethemed - Core",
       "source": "workshop",
       "workshopId": "3832843406",
-      "manifest": "1972082087467190270",
-      "version": "1.51.2"
+      "manifest": "6844707727159299070",
+      "version": "2.0.0"
     },
     {
       "packageId": "lazyfridaystudio.uirethemed.animals",
@@ -164,8 +164,8 @@
       "name": "[LFS] UI Rethemed - Main Bar",
       "source": "workshop",
       "workshopId": "3826865706",
-      "manifest": "4826855331060576319",
-      "version": "1.14.2"
+      "manifest": "6158293620604205945",
+      "version": "1.15.0"
     },
     {
       "packageId": "lazyfridaystudio.uirethemed.notifications",
@@ -204,8 +204,8 @@
       "name": "[LFS] UI Rethemed - Research",
       "source": "workshop",
       "workshopId": "3856674104",
-      "manifest": "6369959393682215687",
-      "version": "1.12.0"
+      "manifest": "7033741668391977288",
+      "version": "1.13.0"
     },
     {
       "packageId": "lazyfridaystudio.uirethemed.saves",
@@ -1204,7 +1204,7 @@
       "name": "Cinders of the Embergarden",
       "source": "workshop",
       "workshopId": "3421959154",
-      "manifest": "6749713318269974716"
+      "manifest": "3429399278862520224"
     },
     {
       "packageId": "aoba.deadmanswitch.ancientcorps",
