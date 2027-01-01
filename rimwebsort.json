@@ -341,6 +341,13 @@
       "manifest": "1448367278614790226"
     },
     {
+      "packageId": "andromeda.stackgap",
+      "name": "Stack gap",
+      "source": "workshop",
+      "workshopId": "3071298014",
+      "manifest": "4100330140650617836"
+    },
+    {
       "packageId": "sbz.neatstoragefridge",
       "name": "[sbz] Fridge",
       "source": "workshop",
@@ -1663,7 +1670,7 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_VehicleInteriorFramework",
-      "commit": "7ffd8a5b7c7ec1b9dc32fa3887e5747cb71afbd1",
+      "commit": "e52aeba784b776b0f1dd58181d2c35fb1b69a265",
       "source": "multiplayer"
     },
     {
