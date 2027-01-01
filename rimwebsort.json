@@ -1520,7 +1520,7 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_WalkTheWorld",
-      "commit": "27729e803f6c0b40331432197a84044f7358666d",
+      "commit": "c79e94ee4d59f169b704c25895230f1679dbb491",
       "source": "multiplayer"
     },
     {
@@ -1663,7 +1663,7 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_VehicleInteriorFramework",
-      "commit": "698f9820fb0fe4d1315cf60dc6eaf525e62e915b",
+      "commit": "c79e94ee4d59f169b704c25895230f1679dbb491",
       "source": "multiplayer"
     },
     {
@@ -1702,7 +1702,7 @@
       "repo": "Manaether/Aetherion-RimWorld-Mods",
       "branch": "main",
       "folderName": "AlphaSkillsExpertiseOnly",
-      "commit": "1194f9665f6eb35195229d08722d85a3e9702a81",
+      "commit": "0e75a507bef9da6aa39bdcab21fca045434b70f0",
       "source": "local"
     }
   ]
