@@ -61,8 +61,8 @@
       "name": "[LFS] UI Rethemed - Core",
       "source": "workshop",
       "workshopId": "3832843406",
-      "manifest": "6844707727159299070",
-      "version": "2.0.0"
+      "manifest": "5673369975342165972",
+      "version": "2.0.1"
     },
     {
       "packageId": "lazyfridaystudio.uirethemed.animals",
@@ -437,7 +437,7 @@
       "name": "More Shader Visuals",
       "source": "workshop",
       "workshopId": "3835938747",
-      "manifest": "3914847459999706143"
+      "manifest": "3649814640981024158"
     },
     {
       "packageId": "arkymn.moretraitslots",
@@ -1117,7 +1117,7 @@
       "name": "Fortified Features Framework",
       "source": "workshop",
       "workshopId": "3498575851",
-      "manifest": "8065863569311865800"
+      "manifest": "7574030325998792618"
     },
     {
       "packageId": "aoba.exosuit.framework",
@@ -1204,7 +1204,7 @@
       "name": "Cinders of the Embergarden",
       "source": "workshop",
       "workshopId": "3421959154",
-      "manifest": "3429399278862520224"
+      "manifest": "1908561130488252057"
     },
     {
       "packageId": "aoba.deadmanswitch.ancientcorps",
@@ -1219,7 +1219,7 @@
       "name": "The Dead Man's Switch - Expedition",
       "source": "workshop",
       "workshopId": "3689879335",
-      "manifest": "8307932519831185681",
+      "manifest": "1015773242744926109",
       "version": "0.7"
     },
     {
@@ -1670,7 +1670,7 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_CaravanPlanning",
-      "commit": "ea3af01724225cf5a6ef46030070b4c381e78924",
+      "commit": "e42fde4e9d684f64da86ed63dbb863c12b055dc1",
       "source": "multiplayer"
     },
     {
@@ -1679,7 +1679,7 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_VehicleInteriorFramework",
-      "commit": "a26f2229e2bc752347f06e3d4bfd31f6f35fcaeb",
+      "commit": "8c2d9fa258bf30b9d75b1cd19984cd3d59ff22d8",
       "source": "multiplayer"
     },
     {
