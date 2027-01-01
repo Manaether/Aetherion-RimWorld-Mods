@@ -55,6 +55,7 @@ static class Program
                     defName = (string)e.Element("defName"), modContentPack = pack,
                     commonality = (float?)e.Element("commonality") ?? 1f,
                     learnRateFactor = (float?)e.Element("learnRateFactor") ?? 1f,
+                    learnRateFactorOther = (float?)e.Element("learnRateFactorOther") ?? 1f,
                     randomForBabies = (bool?)e.Element("randomForBabies") ?? false,
                     isBad = (bool?)e.Element("isBad") ?? false
                 });
@@ -77,52 +78,85 @@ static class Program
         PassionDefOf.Minor = defs.Single(d => d.defName == "Minor");
         PassionDefOf.Major = defs.Single(d => d.defName == "Major");
         var before = PassionManager.Passions.ToArray();
+        var critical = defs.Single(d => d.defName == "VSE_Critical");
+        var apathy = defs.Single(d => d.defName == "VSE_Apathy");
+        var natural = defs.Single(d => d.defName == "VSE_Natural");
+        var allowed = new[] { PassionDefOf.None, PassionDefOf.Minor, PassionDefOf.Major, critical };
+        PassionDefOf.None.passionToIncreaseTo = PassionDefOf.Minor;
+        PassionDefOf.Minor.passionToIncreaseTo = PassionDefOf.Major;
+        PassionDefOf.Major.passionToIncreaseTo = critical;
+        apathy.passionToIncreaseTo = PassionDefOf.None;
+        natural.passionToIncreaseTo = PassionDefOf.Major;
+        other.passionToIncreaseTo = natural;
+        Check(critical.IsCritical && critical.commonality == 0.25f, "VSE Critical definition and default");
         SkillsMod.Settings = new SkillsModSettings();
         var weights = SkillsMod.Settings.PassionCommonalities;
         foreach (var d in defs) weights[d.defName] = d.commonality = 2f;
+        weights[apathy.defName] = apathy.commonality = 0.5f;
+        weights[natural.defName] = natural.commonality = 0f;
+        weights[critical.defName] = critical.commonality = 0f;
         if (dll != null)
         {
             var type = Assembly.LoadFrom(Path.GetFullPath(dll)).GetType("Aetherion.AlphaSkillsExpertiseOnly.Startup", true);
             Check(type.IsDefined(typeof(StaticConstructorOnStartup), false), "automatic startup");
             RuntimeHelpers.RunClassConstructor(type.TypeHandle);
         }
-        Check(defs.Where(d => d.modContentPack == alpha).All(d => d.commonality == 0 && !d.randomForBabies),
-            "Alpha passions must be excluded at startup");
+        Check(defs.Except(allowed).All(d => d.commonality == 0 && !d.randomForBabies),
+            "Only vanilla and Critical passions may spawn at startup");
+        Check(critical.commonality == 0.25f, "Disabled Critical restored to the VSE default at startup");
         var apply = AccessTools.Method(typeof(SkillsMod), "ApplySettings");
         apply.Invoke(null, null);
-        Check(defs.Where(d => d.modContentPack == alpha).All(d => d.commonality == 0), "settings reapplication");
-        Check(defs.Where(d => d.modContentPack != alpha).All(d => d.commonality == 2), "other mods and VSE");
-        Check(weights.Values.All(w => w == 2), "saved preferences intact");
-        Check(before.SequenceEqual(PassionManager.Passions), "save indices intact");
+        Check(defs.Except(allowed).All(d => d.commonality == 0), "Forbidden weights remain disabled after settings reapplication");
+        Check(critical.commonality == 0.25f, "Disabled Critical restored after settings reapplication");
+        Check(allowed.Where(d => d != critical).All(d => d.commonality == 2), "Vanilla preferences apply");
+        Check(weights[apathy.defName] == 0.5f && weights[natural.defName] == 0f &&
+            weights[critical.defName] == 0f && weights[other.defName] == 2f, "Saved preferences remain intact");
+        Check(before.SequenceEqual(PassionManager.Passions), "Save indices remain intact");
+        weights[critical.defName] = 0.75f;
+        apply.Invoke(null, null);
+        Check(critical.commonality == 0.75f, "Positive custom Critical weight is respected");
         Rand.PushState(742);
         try
         {
-            foreach (var choices in new[] { defs.AsEnumerable(), defs.Where(d => !d.isBad), defs.Where(d => d.randomForBabies) })
+            foreach (var choices in new[] { defs.AsEnumerable(), defs.Where(d => !d.isBad), defs.Where(d => !d.isBad && !d.IsCritical) })
             {
-                var draws = Enumerable.Range(0, 1000).Select(_ => choices.RandomElementByWeight(d => d.commonality));
-                Check(draws.All(d => d != null && d.modContentPack != alpha), "weighted draws exclude Alpha");
+                var draws = Enumerable.Range(0, 1000).Select(_ => choices.RandomElementByWeight(d => d.commonality)).ToArray();
+                Check(draws.All(allowed.Contains), "Generation rolls respect the allowlist");
+                Check(draws.Contains(critical) == choices.Contains(critical), "Critical rolls respect the native generation filter");
             }
         }
         finally { Rand.PopState(); }
         foreach (PassionDef d in before)
         {
-            Check(PassionManager.PassionToDef((Passion)d.index) == d, "existing passions resolve");
+            Check(PassionManager.PassionToDef((Passion)d.index) == d, "Existing passions still resolve");
             foreach (int offset in new[] { -1, 1 })
-                Check(PassionManager.PassionToDef(PassionUtilities.ChangePassion((Passion)d.index, offset)).modContentPack != alpha,
-                    "cycle skips Alpha in either direction");
+                Check(allowed.Contains(PassionManager.PassionToDef(PassionUtilities.ChangePassion((Passion)d.index, offset))),
+                    "Cycle skips every excluded passion in either direction");
         }
-        foreach (var d in defs.Where(d => d.modContentPack != alpha)) weights[d.defName] = 0;
+        foreach (var d in allowed)
+            foreach (int offset in new[] { -1, 1 })
+            {
+                int next = (Array.IndexOf(allowed, d) + offset + allowed.Length) % allowed.Length;
+                Check(PassionUtilities.ChangePassion((Passion)d.index, offset) == (Passion)allowed[next].index,
+                    "Allowed passions cycle in native learn-rate order, including Critical");
+            }
+        Check(VSE_ChoiceLetter_GrowthMoment_MakeChoices_Patch.ChooseIncrementedPassion(Passion.Major) == (Passion)critical.index,
+            "Growth can still upgrade Major to Critical");
+        Check(VSE_ChoiceLetter_GrowthMoment_MakeChoices_Patch.ChooseIncrementedPassion((Passion)other.index) == Passion.Major,
+            "Growth falls back to Major when an old passion would be upgraded to an excluded one");
+        foreach (var d in defs) weights[d.defName] = 0;
         apply.Invoke(null, null);
-        Check(PassionDefOf.Minor.commonality > 0, "safe fallback when all regular weights are disabled");
+        Check(PassionDefOf.Minor.commonality == 1f && critical.commonality == 0.25f,
+            "Generation retains an eligible regular weight even after rolling a Critical passion");
         SkillsMod.Settings.GrowthMomentRandomPassionsChance = 100;
         // A missing guard would try to dereference this null letter when there are no eligible passions.
         VSE_ChoiceLetter_GrowthMoment_MakeChoices_Patch.AddRandomBadPassion(null, null);
-        Check(defs.All(d => !d.randomForBabies || d.commonality == 0), "empty growth pool handled");
-        weights["VSE_Apathy"] = 0.25f;
-        weights["Major"] = 1;
+        Check(defs.All(d => !d.randomForBabies || d.commonality == 0), "Empty growth pool handled");
+        weights[apathy.defName] = 0.25f;
+        weights[PassionDefOf.Major.defName] = 1f;
         apply.Invoke(null, null);
-        Check(PassionDefOf.Minor.commonality == 0 && defs.Any(d => d.randomForBabies && d.commonality == 0.25f),
-            "restoring valid VSE settings");
+        Check(PassionDefOf.Minor.commonality == 0 && apathy.commonality == 0 && PassionDefOf.Major.commonality == 1f,
+            "An eligible Major weight disables the fallback without allowing Apathy");
         Console.WriteLine($"Passed {checks} checks with {shipped} Alpha passion definitions and {expertise.Count} expertises.");
     }
 }

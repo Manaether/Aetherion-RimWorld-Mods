@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <AssemblyName>Aetherion.AlphaSkillsExpertiseOnly</AssemblyName>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <OutputPath>../Assemblies/</OutputPath>
     <GenerateDependencyFile>false</GenerateDependencyFile>
   </PropertyGroup>

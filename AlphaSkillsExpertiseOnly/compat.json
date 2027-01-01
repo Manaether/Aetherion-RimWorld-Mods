@@ -2,6 +2,6 @@
   "mod": "RimWorld",
   "packageId": "manaether.aetherion.alphaskillsexpertiseonly",
   "status": "experimental",
-  "covers": "Keep Alpha Skills expertises and exclude its passions from normal generation, growth rolls and cycling in Vanilla Skills Expanded.",
+  "covers": "Keep Alpha Skills expertises and limit normal generation, growth and cycling to None, Minor, Major and Critical in Vanilla Skills Expanded.",
   "missing": "Existing passions stay on pawns. Direct assignments by editors and other mods remain possible. Live multiplayer validation is pending."
 }

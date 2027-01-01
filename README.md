@@ -4,7 +4,7 @@ Standalone RimWorld mods by Manaether. Each top-level mod folder contains a read
 
 | Mod | RimWorld | Requirements | Documentation |
 | --- | --- | --- | --- |
-| [Alpha Skills Expertise Only 1.0.0](AlphaSkillsExpertiseOnly/README.md) | 1.7 | Harmony, Vanilla Expanded Framework, Vanilla Skills Expanded and Alpha Skills. | [English](AlphaSkillsExpertiseOnly/README.md) · [Français](AlphaSkillsExpertiseOnly/LISEZ-MOI.md) |
+| [Alpha Skills Expertise Only 1.1.0](AlphaSkillsExpertiseOnly/README.md) | 1.7 | Harmony, Vanilla Expanded Framework, Vanilla Skills Expanded and Alpha Skills. | [English](AlphaSkillsExpertiseOnly/README.md) · [Français](AlphaSkillsExpertiseOnly/LISEZ-MOI.md) |
 | [Main Menu Editors 0.1.1](MainMenuEditors/README.md) | 1.7 | Harmony. Optional Biotech, Ideology, VRE Android and LFS Ideology theme. | [English](MainMenuEditors/README.md) · [Français](MainMenuEditors/LISEZ-MOI.md) · [Tests](MainMenuEditors/Tests/README.md) |
 | [Mana Odyssey · Core Mastery 0.2.0](ManaOdysseyRebalance/README.md) | 1.7 | Harmony, Royalty and Mana Odyssey 1.0.5.1. | [English](ManaOdysseyRebalance/README.md) · [Français](ManaOdysseyRebalance/LISEZ-MOI.md) |
 | [Mana Odyssey · Spell Balance 0.3.0](ManaOdysseyNutrition/README.md) | 1.7 | Harmony, Royalty and Mana Odyssey 1.0.5.1. | [English](ManaOdysseyNutrition/README.md) · [Français](ManaOdysseyNutrition/LISEZ-MOI.md) |

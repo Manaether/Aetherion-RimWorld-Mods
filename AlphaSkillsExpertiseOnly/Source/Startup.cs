@@ -21,28 +21,33 @@ internal static class Startup
 [HarmonyPatch(typeof(SkillsMod), "ApplySettings")]
 internal static class PassionPolicy
 {
-    internal static bool IsAlpha(PassionDef def)
-    {
-        var pack = def.modContentPack;
-        return string.Equals(pack?.PackageIdPlayerFacing ?? pack?.PackageId,
-            "sarg.alphaskills", StringComparison.OrdinalIgnoreCase);
-    }
+    private const float DefaultCriticalWeight = 0.25f;
+
+    private static bool IsCritical(PassionDef def) => def.defName == "VSE_Critical";
+
+    internal static bool IsAllowed(PassionDef def) =>
+        def == PassionDefOf.None || def == PassionDefOf.Minor || def == PassionDefOf.Major || IsCritical(def);
 
     // VSE reapplies saved weights after loading definitions and when settings change.
     // Leave its settings dictionary, PassionManager indices and all pawn data intact.
     [HarmonyPostfix]
     internal static void Apply()
     {
-        var defs = DefDatabase<PassionDef>.AllDefsListForReading;
-        foreach (var def in defs)
+        foreach (var def in DefDatabase<PassionDef>.AllDefsListForReading)
         {
-            if (!IsAlpha(def)) continue;
-            def.commonality = 0f;
-            def.randomForBabies = false;
+            if (!IsAllowed(def))
+            {
+                def.commonality = 0f;
+                def.randomForBabies = false;
+            }
+            else if (IsCritical(def) && !(def.commonality > 0f))
+            {
+                def.commonality = DefaultCriticalWeight;
+            }
         }
 
-        // VSE needs a positive weight even when it excludes bad and repeated critical passions.
-        if (!defs.Any(d => d.commonality > 0f && !d.isBad && !d.IsCritical))
+        // Generation may exclude both bad passions and a second Critical.
+        if (PassionDefOf.Minor.commonality <= 0f && PassionDefOf.Major.commonality <= 0f)
             PassionDefOf.Minor.commonality = 1f;
     }
 }
@@ -55,6 +60,18 @@ internal static class GrowthPool
     static bool Prefix() => DefDatabase<PassionDef>.AllDefs.Any(d => d.randomForBabies && d.commonality > 0f);
 }
 
+[HarmonyPatch(typeof(VSE_ChoiceLetter_GrowthMoment_MakeChoices_Patch),
+    nameof(VSE_ChoiceLetter_GrowthMoment_MakeChoices_Patch.ChooseIncrementedPassion))]
+internal static class GrowthUpgrade
+{
+    [HarmonyPostfix]
+    static void Postfix(ref Passion __result)
+    {
+        if (!PassionPolicy.IsAllowed(PassionManager.PassionToDef(__result)))
+            __result = Passion.Major;
+    }
+}
+
 [HarmonyPatch(typeof(PassionUtilities), nameof(PassionUtilities.ChangePassion))]
 internal static class CyclePassions
 {
@@ -63,7 +80,7 @@ internal static class CyclePassions
     {
         if (offset == 0) return;
         var selected = PassionManager.PassionToDef(__result);
-        if (!PassionPolicy.IsAlpha(selected)) return;
+        if (PassionPolicy.IsAllowed(selected)) return;
 
         // VSE cycles by learn rate without consulting the generation weights.
         var sorted = PassionManager.Passions.ToList();
@@ -72,7 +89,7 @@ internal static class CyclePassions
         for (int i = 0; i < sorted.Count; i++)
         {
             index = (index + Math.Sign(offset) + sorted.Count) % sorted.Count;
-            if (PassionPolicy.IsAlpha(sorted[index])) continue;
+            if (!PassionPolicy.IsAllowed(sorted[index])) continue;
             __result = (Passion)sorted[index].index;
             return;
         }
