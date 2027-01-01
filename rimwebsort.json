@@ -1670,7 +1670,7 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_CaravanPlanning",
-      "commit": "e42fde4e9d684f64da86ed63dbb863c12b055dc1",
+      "commit": "090e50342270bcb34da092dd2793e3587182fb12",
       "source": "multiplayer"
     },
     {
@@ -1679,7 +1679,7 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_VehicleInteriorFramework",
-      "commit": "8c2d9fa258bf30b9d75b1cd19984cd3d59ff22d8",
+      "commit": "534829383203f181eff7aeafbb26e8db8c824651",
       "source": "multiplayer"
     },
     {
