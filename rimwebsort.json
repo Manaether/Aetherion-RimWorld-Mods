@@ -1656,6 +1656,15 @@
       "source": "multiplayer"
     },
     {
+      "packageId": "mpcompat.multiplayersaveoptimization",
+      "name": "[AE-MPCompat] - RimWorld Multiplayer - Save Optimization",
+      "repo": "Manaether/ColonyTogether-MPCompat",
+      "branch": "main",
+      "folderName": "MPCompat_MultiplayerSaveOptimization",
+      "commit": "a26f2229e2bc752347f06e3d4bfd31f6f35fcaeb",
+      "source": "multiplayer"
+    },
+    {
       "packageId": "manaether.aetherion.caravanplanning",
       "name": "[AE-MPCompat] - Caravan Planning",
       "repo": "Manaether/ColonyTogether-MPCompat",
@@ -1670,7 +1679,7 @@
       "repo": "Manaether/ColonyTogether-MPCompat",
       "branch": "main",
       "folderName": "MPCompat_VehicleInteriorFramework",
-      "commit": "b5f063576a8336f2e9bee0ba0bb6a14b53cdafb6",
+      "commit": "a26f2229e2bc752347f06e3d4bfd31f6f35fcaeb",
       "source": "multiplayer"
     },
     {
